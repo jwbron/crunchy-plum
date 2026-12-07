@@ -12,14 +12,24 @@
 
 Soft, squishy plum surfaces, powdery pastels, and rubbery springs colliding with harsh, sharp 2.5px ink borders and zero-blur offset shadows. **crunchy-plum** is a tactile design language built from four rules:
 
-- **Press loud. Read quiet. Scan hairline.** Primary actions get thick ink borders and hard offset shadows. Reading cards get muted strokes. Dense tables get hairlines and zero shadow.
+- **Press loud. Read quiet. Scan hairline.** Primary actions and focal cards get thick ink borders and hard offset shadows. Reading cards get muted strokes with zero shadow. Dense tables get hairlines and zero shadow.
 - **Fills take plum ink. Text takes its own token.** Every pastel splits into `--<accent>-fill` (always under `#261d38` plum ink) and `--<accent>-text` (adaptive ink, WCAG AA in both themes at 4.85:1 minimum).
-- **Shadows are ink, never fog.** Every shadow is a crisp zero-blur ink offset in `--line-c`, snapping inward on press in 50ms.
+- **Shadows are ink, never fog.** Hard zero-blur ink offsets in `--line-c` belong strictly to the Loud tier, snapping inward on press in 80ms while Quiet and Hairline stay completely shadow-free.
 - **No border, no fill.** A pastel fill never floats naked without an ink contour.
 
 <p align="center">
   <img src="./assets/specimen-preview.svg" alt="crunchy-plum dark plum and light lavender component specimen" width="960">
 </p>
+
+## Motion
+
+### Fast to click, soft to arrive
+
+Imagine pressing a **well-machined titanium button with a long travel**: tactile, firm, and crisp, yet with a weighted, cushioned give from its precision tolerance. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+
+- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel into the collapsed hard shadow rather than a harsh teleport.
+- **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`) using a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring`, so prompts glide up and cards settle without feeling harsh or frantic.
+- **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave) that halts all spatial movement under `prefers-reduced-motion: reduce` while keeping a non-moving opacity cadence on `.working-indicator`.
 
 Zero runtime dependencies. Verified WCAG AA contrast across every pastel fill, adaptive text ink, syntax token, and composited diff line in both dark plum and light lavender themes.
 
@@ -124,9 +134,9 @@ All core CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp
 | `crunchy-plum/tokens.json` | `tokens.json` | Canonical W3C Design Tokens (surfaces, inks, pastels, syntax, 16-slot ANSI) |
 | `crunchy-plum/tokens.css` | `css/tokens.css` | Dark/light custom properties, two-token pastels, three border tiers |
 | `crunchy-plum/base.css` | `css/base.css` | Reset, surface defaults, focus ring, text and border helpers |
-| `crunchy-plum/components.css` | `css/components.css` | Buttons, badges, cards, inputs, banners, toasts, modal drawer/sheet, marks |
-| `crunchy-plum/syntax.css` | `css/syntax.css` | `.prose` markdown, fenced code, `kanagawa-vivid` syntax, diffs |
-| `crunchy-plum/motion.css` | `css/motion.css` | Spring hover/press physics, mark hops, reduced-motion cadence |
+| `crunchy-plum/components.css` | `css/components.css` | Topbar recipes (`.topbar`, `.nav-link`, `.brand`, `.search-field`), buttons, secondary pills, cards, `.instrument-panel`, inputs, banners, toasts, modal drawer/sheet, marks |
+| `crunchy-plum/syntax.css` | `css/syntax.css` | `.prose` markdown, shadow-free fenced code, `kanagawa-vivid` syntax, diffs |
+| `crunchy-plum/motion.css` | `css/motion.css` | Two-speed "fast to click, soft to arrive" physics, mark hops, reduced-motion cadence |
 | `crunchy-plum/motifs.css` | `css/motifs.css` | Opt-in editorial and printmaking accents (`@layer cp.motifs`, excluded from `bundle.css`) |
 | `crunchy-plum/tailwind.css` | `css/tailwind.css` | Tailwind v4 `@theme inline` tokens and `border-loud`/`quiet`/`hairline` utilities |
 | `crunchy-plum/bundle.css` | `dist/bundle.css` | Single-file core bundle (`tokens + base + components + syntax + motion`, excludes opt-in `motifs.css`) |

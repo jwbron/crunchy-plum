@@ -113,14 +113,13 @@
 		font-feature-settings: var(--mono-features);
 	}
 
-	/* Fenced code container (Tier 2 quiet border) */
+	/* Fenced code container (Tier 2 quiet border, shadow-free) */
 
 	.md-code {
 		margin: 12px 0;
 		border: var(--border-quiet-strong);
 		border-radius: var(--radius-small);
 		background: var(--code-bg);
-		box-shadow: var(--shadow-quiet);
 		max-width: 100%;
 	}
 
@@ -156,9 +155,9 @@
 		font-size: 13px;
 		font-weight: 700;
 		transition:
-			background-color 0.15s ease,
-			color 0.15s ease,
-			transform 0.08s ease;
+			background-color var(--duration-hover) ease,
+			color var(--duration-hover) ease,
+			transform var(--duration-press) ease;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

@@ -9,8 +9,14 @@
 		align-items: center;
 		gap: 8px;
 		min-width: 0;
+		min-height: var(--hit);
+		padding: 4px 6px;
+		border-radius: var(--radius-small);
 		text-decoration: none;
 		color: var(--ink);
+		transition:
+			transform var(--duration-hover) var(--ease-spring),
+			color var(--duration-hover) ease;
 	}
 
 	.brand-name {
@@ -117,7 +123,7 @@
 		color: var(--ink-2);
 	}
 
-	/* Top bar */
+	/* Top bar, navigation links, and search field */
 
 	.topbar {
 		display: flex;
@@ -126,6 +132,119 @@
 		padding: 10px var(--gutter);
 		background: var(--bg-2);
 		border-bottom: var(--line);
+	}
+
+	.topbar-nav {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+
+	.topbar-actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-left: auto;
+	}
+
+	.nav-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: var(--hit);
+		padding: 0 12px;
+		border: 1.5px solid transparent;
+		border-radius: var(--radius-small);
+		background: transparent;
+		color: var(--ink-2);
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		box-shadow: none;
+		transition:
+			color var(--duration-hover) ease,
+			background-color var(--duration-hover) ease,
+			border-color var(--duration-hover) ease,
+			transform var(--duration-hover) var(--ease-spring);
+	}
+
+	.nav-link:hover {
+		color: var(--ink);
+		background: var(--card);
+		border-color: var(--line-c);
+	}
+
+	.nav-link[aria-current="page"] {
+		color: var(--ink);
+		background: var(--card);
+		border-color: var(--line-c);
+	}
+
+	.search-field {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: var(--hit);
+		min-width: 0;
+		padding: 0 10px 0 12px;
+		border: var(--line);
+		border-radius: var(--radius-small);
+		background: var(--bg);
+		color: var(--ink);
+		box-shadow: none;
+		cursor: text;
+		transition: background-color var(--duration-hover) ease;
+	}
+
+	.search-field:focus-within {
+		border-color: var(--line-c);
+		background: var(--card);
+		outline: 3px solid var(--cobalt);
+		outline-offset: 2px;
+	}
+
+	.search-field svg {
+		width: 16px;
+		height: 16px;
+		flex: none;
+		fill: none;
+		stroke: var(--ink-2);
+		stroke-width: 2.25;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: stroke var(--duration-hover) ease;
+	}
+
+	.search-field:focus-within svg {
+		stroke: var(--ink);
+	}
+
+	.search-field input {
+		flex: 1;
+		min-width: 0;
+		width: 100%;
+		padding: 6px 0;
+		border: 0;
+		background: transparent;
+		color: var(--ink);
+		font-family: var(--font-body);
+		font-size: 14px;
+		outline: none;
+	}
+
+	.search-field input:focus-visible {
+		outline: none;
+	}
+
+	.search-field input::placeholder {
+		color: var(--ink-2);
+	}
+
+	.search-field .kbd {
+		flex: none;
+		pointer-events: none;
 	}
 
 	/* Tier 1 Loud buttons */
@@ -145,8 +264,8 @@
 		font-weight: 700;
 		text-decoration: none;
 		transition:
-			transform var(--duration-lift) var(--ease-spring),
-			box-shadow var(--duration-lift) var(--ease-spring);
+			transform var(--duration-hover) var(--ease-spring),
+			box-shadow var(--duration-hover) var(--ease-spring);
 	}
 
 	.btn:disabled {
@@ -214,8 +333,8 @@
 		background: var(--card);
 		box-shadow: var(--shadow);
 		transition:
-			transform var(--duration-lift) var(--ease-spring),
-			box-shadow var(--duration-lift) var(--ease-spring);
+			transform var(--duration-hover) var(--ease-spring),
+			box-shadow var(--duration-hover) var(--ease-spring);
 	}
 
 	.icon-btn svg {
@@ -242,8 +361,8 @@
 		background: var(--card);
 		box-shadow: var(--shadow);
 		transition:
-			transform var(--duration-lift) var(--ease-spring),
-			box-shadow var(--duration-lift) var(--ease-spring);
+			transform var(--duration-hover) var(--ease-spring),
+			box-shadow var(--duration-hover) var(--ease-spring);
 	}
 
 	.half-disc {
@@ -263,7 +382,8 @@
 
 	.badge,
 	.pill,
-	.chip {
+	.chip,
+	.pill-secondary {
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
@@ -319,12 +439,15 @@
 		background: var(--coral-fill);
 	}
 
+	/* Canonical secondary and directory pill: 1.5px solid --line-c, zero shadow */
 	.badge[data-tone="neutral"],
 	.pill[data-tone="neutral"],
-	.chip[data-tone="neutral"] {
-		border: var(--border-quiet);
+	.chip[data-tone="neutral"],
+	.pill-secondary {
+		border: 1.5px solid var(--line-c);
 		background: var(--card);
 		color: var(--ink);
+		box-shadow: none;
 	}
 
 	.badge[data-live="true"]::before {
@@ -337,17 +460,22 @@
 	}
 
 	.kbd {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 22px;
 		padding: 1px 6px;
-		border: var(--border-quiet);
+		border: 1.5px solid var(--line-c);
 		border-radius: var(--radius-xs);
-		background: var(--card);
-		box-shadow: 1.5px 1.5px 0 var(--line-muted);
+		background: var(--bg-2);
+		box-shadow: none;
 		font-family: var(--font-mono);
-		font-size: 12.5px;
+		font-size: 12px;
 		font-weight: 700;
+		line-height: 1.2;
 		color: var(--ink);
 		font-feature-settings: var(--mono-features);
+		white-space: nowrap;
 	}
 
 	/* Cards across the three border tiers */
@@ -407,6 +535,41 @@
 		gap: 8px;
 	}
 
+	/* Instrument panel: fixed dark plum recess inside a theme-following Loud frame
+	   for multi-pastel diagrams, maps, and charts that use all 6 pastels as strokes. */
+
+	.instrument-panel {
+		position: relative;
+		overflow: hidden;
+		padding: 16px;
+		border: var(--border-loud);
+		border-radius: var(--radius);
+		background: #1d182b;
+		color: #ece4cd;
+		box-shadow: var(--shadow);
+		color-scheme: dark;
+		--ink: #ece4cd;
+		--ink-2: #b9afcb;
+		--line-muted: #6c618a;
+		--line-subtle: #42375f;
+		--coral-text: #f2a28c;
+		--butter-text: #f2d58c;
+		--mint-text: #9fd6c0;
+		--sakura-text: #efb0c7;
+		--peri-text: #93a6ee;
+		--violet-text: #b8a1e0;
+	}
+
+	.instrument-panel-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding-bottom: 10px;
+		margin-bottom: 12px;
+		border-bottom: 1px solid #42375f;
+	}
+
 	/* Inputs and form controls */
 
 	.field-label {
@@ -427,9 +590,19 @@
 		border-radius: var(--radius-small);
 		background: var(--bg);
 		color: var(--ink);
+		box-shadow: none;
 		font-family: var(--font-mono);
 		font-size: 15px;
 		font-feature-settings: var(--mono-features);
+	}
+
+	.text-input:focus,
+	.text-input:focus-visible,
+	.textarea:focus,
+	.textarea:focus-visible,
+	.select:focus,
+	.select:focus-visible {
+		border-color: var(--line-c);
 	}
 
 	.textarea {

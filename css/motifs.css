@@ -55,8 +55,8 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.link-expressive {
 			transition:
-				text-decoration-color var(--duration-lift) ease,
-				text-underline-offset var(--duration-lift) var(--ease-spring);
+				text-decoration-color var(--duration-hover) ease,
+				text-underline-offset var(--duration-hover) var(--ease-spring);
 		}
 	}
 

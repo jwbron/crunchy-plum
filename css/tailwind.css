@@ -54,12 +54,11 @@
 	--color-syn-operator: var(--syn-operator);
 	--color-syn-property: var(--syn-property);
 
-	/* Shadows (Loud / Quiet vocabulary, plus brutal aliases) */
+	/* Shadows (Loud tier only, plus brutal aliases) */
 	--shadow-loud: var(--shadow);
 	--shadow-loud-hover: var(--shadow-hover);
 	--shadow-loud-press: var(--shadow-press);
 	--shadow-loud-elevated: var(--shadow-elevated);
-	--shadow-quiet: var(--shadow-quiet);
 	--shadow-brutal: var(--shadow);
 	--shadow-brutal-hover: var(--shadow-hover);
 	--shadow-brutal-press: var(--shadow-press);
@@ -79,8 +78,13 @@
 	--font-sans: var(--font-body);
 	--font-mono: var(--font-mono);
 
-	/* Motion */
+	/* Motion: fast to click, soft to arrive */
 	--ease-spring: var(--ease-spring);
+	--ease-arrive: var(--ease-arrive);
+	--duration-press: var(--duration-press);
+	--duration-hover: var(--duration-hover);
+	--duration-enter: var(--duration-enter);
+	--duration-sheet: var(--duration-sheet);
 }
 
 /* Three-tier border utilities matching Loud, Quiet, and Hairline vocabulary. */

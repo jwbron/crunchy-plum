@@ -8,56 +8,9 @@
 }
 
 .spec-nav-links {
-	display: flex;
-	align-items: center;
-	gap: 8px;
 	margin-left: auto;
 	margin-right: 6px;
 	flex-wrap: wrap;
-}
-
-.spec-nav-link {
-	display: inline-flex;
-	align-items: center;
-	min-height: 36px;
-	padding: 4px 12px;
-	border: var(--border-quiet);
-	border-radius: var(--radius-pill);
-	background: var(--card);
-	color: var(--ink);
-	box-shadow: 2px 2px 0 var(--line-muted);
-	font-size: 13px;
-	font-weight: 700;
-	text-decoration: none;
-	transition:
-		transform var(--duration-lift) var(--ease-spring),
-		box-shadow var(--duration-lift) var(--ease-spring),
-		border-color var(--duration-lift) ease;
-}
-
-.spec-nav-link:hover {
-	border-color: var(--line-c);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-	.spec-nav-link:hover {
-		transform: translate(-1px, -1px);
-		box-shadow: 3px 3px 0 var(--line-c);
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.spec-nav-link:active {
-		transform: translate(1.5px, 1.5px);
-		box-shadow: 0.5px 0.5px 0 var(--line-c);
-		transition-duration: var(--duration-press);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.spec-nav-link {
-		transition: none;
-	}
 }
 
 .spec-main {

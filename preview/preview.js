@@ -214,7 +214,7 @@
 	heroPressBtn.addEventListener("click", function () {
 		pressCount += 1;
 		replayHeroMark(document.getElementById("hero-mark-slot"), "crunchy-plum geometric trio");
-		showToast(`Pressed ${pressCount} ${pressCount === 1 ? "time" : "times"}: 50ms snap to 1px ink shadow.`, "success");
+		showToast(`Pressed ${pressCount} ${pressCount === 1 ? "time" : "times"}: 80ms snap to 1px ink shadow.`, "success");
 	});
 
 	// Replay hero hop on click/pointer hover on hero mark demo

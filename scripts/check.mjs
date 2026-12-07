@@ -216,11 +216,53 @@ function checkTokens() {
 	checkThemeScope("light @media", scopes.autoLight, "light");
 	checkThemeScope('light [data-theme="light"]', scopes.explicitLight, "light");
 
+	// Sync mono font stack between tokens.json and css/tokens.css
+	const monoList = tokens.typography?.fontFamily?.mono?.$value;
+	if (!Array.isArray(monoList) || !monoList.includes("MonaspiceNe Nerd Font Mono")) {
+		fail('tokens.json typography.fontFamily.mono missing "MonaspiceNe Nerd Font Mono"');
+	}
+	const cssMono = scopes.dark.get("--font-mono") ?? "";
+	if (Array.isArray(monoList)) {
+		const cssMonoNames = cssMono.split(",").map((part) => part.trim().replace(/^["']|["']$/g, ""));
+		const jsonMonoNames = monoList.map((name) => name.toLowerCase());
+		if (JSON.stringify(cssMonoNames) !== JSON.stringify(jsonMonoNames)) {
+			fail(`css/tokens.css --font-mono (${cssMonoNames.join(", ")}) does not match tokens.json (${jsonMonoNames.join(", ")})`);
+		}
+	}
+
+	// Two-speed motion tokens ("Fast to click, soft to arrive")
+	const formatBezier = (arr) => (Array.isArray(arr) && arr.length === 4 ? `cubic-bezier(${arr.join(", ")})` : "");
+	assertScopeDecl("dark :root", scopes.dark, "--ease-spring", formatBezier(tokens.motion?.easeSpring?.$value));
+	assertScopeDecl("dark :root", scopes.dark, "--ease-arrive", formatBezier(tokens.motion?.easeArrive?.$value));
+	assertScopeDecl("dark :root", scopes.dark, "--duration-press", tokens.motion?.durationPress?.$value ?? "");
+	assertScopeDecl("dark :root", scopes.dark, "--duration-hover", tokens.motion?.durationHover?.$value ?? "");
+	assertScopeDecl("dark :root", scopes.dark, "--duration-enter", tokens.motion?.durationEnter?.$value ?? "");
+	assertScopeDecl("dark :root", scopes.dark, "--duration-sheet", tokens.motion?.durationSheet?.$value ?? "");
+
+	// Loud-only shadow invariant: Quiet tier must stay completely shadow-free
+	if (tokens.border?.tier?.quiet?.shadowOffset?.$value !== "0px") {
+		fail("tokens.json border.tier.quiet.shadowOffset must be 0px (shadows belong to Loud tier only)");
+	}
+	if (tokens.shadow?.quiet) {
+		fail("tokens.json shadow.quiet must be removed (shadows belong to Loud tier only)");
+	}
+	if (scopes.dark.has("--shadow-quiet")) {
+		fail("css/tokens.css must not define --shadow-quiet (Quiet tier is shadow-free)");
+	}
+
 	return { tokens, scopes };
 }
 
 function checkTailwindAliases() {
 	const twCss = readFileSync(join(ROOT, "css", "tailwind.css"), "utf8");
+	if (/--shadow-quiet\s*:/i.test(twCss)) {
+		fail("css/tailwind.css must not expose --shadow-quiet (Quiet tier is shadow-free)");
+	}
+	for (const prop of ["--ease-spring:", "--ease-arrive:", "--duration-press:", "--duration-hover:", "--duration-enter:", "--duration-sheet:"]) {
+		if (!twCss.includes(prop)) {
+			fail(`css/tailwind.css missing motion token ${prop.slice(0, -1)}`);
+		}
+	}
 	for (const accent of ACCENTS) {
 		const bareRe = new RegExp(`--color-${accent}\\s*:`, "i");
 		if (bareRe.test(twCss)) {
@@ -525,10 +567,49 @@ function checkAllContrasts(tokens, scopes) {
 	) {
 		fail("css/syntax.css missing --on-accent inset focus ring override for .md-copy result states");
 	}
+	if (syntaxCss.includes("--shadow-quiet")) {
+		fail("css/syntax.css must keep Quiet code containers shadow-free (found --shadow-quiet)");
+	}
 	checkContrast("copy focus ring on mint fill", onAccent, tokens.color.accent.mint.fill.$value);
 	checkContrast("copy focus ring on coral fill", onAccent, tokens.color.accent.coral.fill.$value);
 
+	// Instrument panel dark canvas (#1d182b) contrast against all 6 pastel strokes and primary/secondary inks
+	const instrumentBg = darkSurf["code-bg"].$value;
+	checkContrast("instrument-panel ink vs #1d182b", darkInk.primary.$value, instrumentBg);
+	checkContrast("instrument-panel ink-2 vs #1d182b", darkInk.secondary.$value, instrumentBg);
+	for (const accent of ACCENTS) {
+		checkContrast(`instrument-panel ${accent} stroke vs #1d182b`, tokens.color.accent[accent].fill.$value, instrumentBg);
+	}
+
 	return summary;
+}
+
+function checkComponentRecipes() {
+	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
+	for (const sel of [
+		".topbar",
+		".nav-link",
+		'.nav-link[aria-current="page"]',
+		".search-field",
+		".pill-secondary",
+		".instrument-panel",
+	]) {
+		if (!componentsCss.includes(sel)) {
+			fail(`css/components.css missing canonical recipe selector ${sel}`);
+		}
+	}
+	if (!/\.pill-secondary\s*\{[^}]*border:\s*1\.5px\s+solid\s+var\(--line-c\)/m.test(componentsCss)) {
+		fail("css/components.css secondary/directory pills must use 1.5px solid var(--line-c)");
+	}
+	if (!/\.search-field\s*\{[^}]*box-shadow:\s*none;/m.test(componentsCss)) {
+		fail("css/components.css .search-field must set box-shadow: none");
+	}
+	if (!/\.text-input,\s*\n\t\.textarea,\s*\n\t\.select\s*\{[^}]*box-shadow:\s*none;/m.test(componentsCss)) {
+		fail("css/components.css .text-input/.textarea/.select must set box-shadow: none");
+	}
+	if (/\.instrument-panel\s*\{[^}]*--line-c\s*:/m.test(componentsCss)) {
+		fail("css/components.css .instrument-panel must not override --line-c (outer Loud border and shadow follow the active theme)");
+	}
 }
 
 function checkDocsHygiene() {
@@ -710,6 +791,7 @@ checkNoStaticDotHtmlSinks();
 checkPreviewCspAndAssets();
 checkThemeRuntimeRegressions();
 checkDocsHygiene();
+checkComponentRecipes();
 checkMotifs(tokenResult?.tokens);
 if (tokenResult) checkThemesAligned(tokenResult.tokens);
 const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
@@ -727,6 +809,7 @@ console.log("  - tokens.json valid and aligned scope-by-scope with css/tokens.cs
 console.log("  - css/tailwind.css exposes explicit -fill and -text tokens only (zero ambiguous bare pastel aliases)");
 console.log("  - dist/bundle.css matches fresh build");
 console.log("  - package.json subpath exports resolved (including opt-in ./motifs.css)");
+console.log("  - css/components.css validated (canonical topbar recipes, 1.5px --line-c secondary pills, shadow-free inputs, and .instrument-panel dark canvas)");
 console.log("  - css/motifs.css validated (@layer cp.motifs, opt-in isolation from components.css/bundle.css, reduced motion, and dark/light WCAG AA contrast)");
 console.log("  - no static dot-access HTML sinks (.innerHTML/.outerHTML/.insertAdjacentHTML/document.write) in js/ or preview/");
 console.log("  - preview/index.html passes strict CSP checks (zero inline scripts, style tags, or style attributes) and SVG assets are valid XML with zero <text> fallback risk");

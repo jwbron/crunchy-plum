@@ -34,12 +34,11 @@
 		--border-quiet-strong: 2px solid var(--line-muted);
 		--border-hairline: 1px solid var(--line-subtle);
 
-		/* Zero-blur hard offset shadows */
+		/* Zero-blur hard offset shadows (Loud tier only) */
 		--shadow: 3px 3px 0 var(--line-c);
 		--shadow-hover: 4.5px 4.5px 0 var(--line-c);
 		--shadow-press: 1px 1px 0 var(--line-c);
 		--shadow-elevated: 5px 5px 0 var(--line-c);
-		--shadow-quiet: 2px 2px 0 var(--line-muted);
 
 		/* Geometry and touch rhythm */
 		--radius: 14px;
@@ -50,11 +49,15 @@
 		--gutter: 16px;
 		--hit: 44px;
 
-		/* Motion */
+		/* Motion: fast to click, soft to arrive */
 		--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
-		--duration-lift: 0.14s;
-		--duration-press: 0.05s;
-		--duration-theme: 0.25s;
+		--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1);
+		--duration-press: 110ms;
+		--duration-hover: 220ms;
+		--duration-lift: var(--duration-hover);
+		--duration-enter: 320ms;
+		--duration-sheet: 320ms;
+		--duration-theme: 250ms;
 
 		/* Default dark theme: warm plum-ink surfaces and kanagawa-vivid accents. */
 		--bg: #251e37;

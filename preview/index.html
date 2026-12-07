@@ -22,14 +22,14 @@
 				<span id="nav-mark-slot"></span>
 				<span class="brand-name">crunchy-plum</span>
 			</a>
-			<nav class="spec-nav-links" aria-label="Specimen sections">
-				<a class="spec-nav-link" href="#borders">Borders</a>
-				<a class="spec-nav-link" href="#contrast">Pastels</a>
-				<a class="spec-nav-link" href="#palette">Surfaces</a>
-				<a class="spec-nav-link" href="#components">Components</a>
-				<a class="spec-nav-link" href="#syntax">Syntax</a>
-				<a class="spec-nav-link" href="#marks">Marks</a>
-				<a class="spec-nav-link" href="#motifs">Motifs</a>
+			<nav class="topbar-nav spec-nav-links" aria-label="Specimen sections">
+				<a class="nav-link" href="#borders" aria-current="page">Borders</a>
+				<a class="nav-link" href="#contrast">Pastels</a>
+				<a class="nav-link" href="#palette">Surfaces</a>
+				<a class="nav-link" href="#components">Components</a>
+				<a class="nav-link" href="#syntax">Syntax</a>
+				<a class="nav-link" href="#marks">Marks</a>
+				<a class="nav-link" href="#motifs">Motifs</a>
 			</nav>
 			<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Light theme" aria-pressed="false">
 				<span class="half-disc" aria-hidden="true"></span>
@@ -79,7 +79,7 @@
 							<h3 class="card-title">Tier 2 · Quiet</h3>
 							<span class="pill" data-tone="neutral">0.6S muted</span>
 						</div>
-						<p class="text-muted">Muted 1.5px <code>--line-muted</code> border with no loud shadow. Used for static cards, disclosures, and fenced code blocks.</p>
+						<p class="text-muted">Muted 1.5px <code>--line-muted</code> border with zero shadow. Used for static cards, disclosures, and fenced code blocks.</p>
 						<div class="card-foot">
 							<span class="mono text-peri spec-token-label">--border-quiet</span>
 						</div>
@@ -216,7 +216,7 @@
 			<section class="spec-section" id="components">
 				<div class="spec-section-head">
 					<h2 class="display">Interactive Components</h2>
-					<p>Spring hover lift, 50ms press collapse, 44px touch targets, and native modal dialogs</p>
+					<p>Fast to click (80ms press snap), soft to arrive (300ms glide), 44px touch targets, and native modal dialogs</p>
 				</div>
 				<div class="spec-grid-2">
 					<div class="card spec-stack">
@@ -246,7 +246,15 @@
 					</div>
 
 					<div class="card spec-stack">
-						<h3 class="card-title">Inputs, Banners, and Disclosures</h3>
+						<h3 class="card-title">Inputs, Search Field, Banners, and Disclosures</h3>
+						<div>
+							<label class="field-label" for="demo-search">Topbar Search Field</label>
+							<label class="search-field" for="demo-search">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+								<input id="demo-search" type="search" placeholder="Filter tokens, components, or themes">
+								<kbd class="kbd">⌘ K</kbd>
+							</label>
+						</div>
 						<div>
 							<label class="field-label" for="demo-input">Monospace Field</label>
 							<input id="demo-input" class="text-input" type="text" value="crunchy-plum --theme=dark">

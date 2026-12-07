@@ -75,20 +75,26 @@ Neo-brutalism breaks down when every nested box screams at maximum stroke weight
 
 | Tier | Stroke | Color | Shadow | Use For |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Loud** | `1.0S` | `--line-c` | `1.2S` rest, `1.8S` hover, `0.4S` press, `2.0S` floating sheet, `2.0S 0 0` edge drawer | Primary buttons, icon buttons, theme toggle, hero cards, modal dialogs, banners, inputs |
-| **Tier 2: Quiet** | `0.6S` | `--line-muted` | None (optional `0.8S` muted shadow on fenced code blocks) | Reading cards, collapsible disclosures, fenced code blocks, neutral pills, side panels |
+| **Tier 1: Loud** | `1.0S` | `--line-c` | `1.2S` rest, `1.8S` hover, `0.4S` press, `2.0S` floating sheet, `2.0S 0 0` edge drawer | Primary buttons, icon buttons, theme toggle, hero cards, modal dialogs, banners, instrument panels |
+| **Tier 2: Quiet** | `0.6S` | `--line-muted` | None, ever | Reading cards, collapsible disclosures, fenced code blocks, side panels |
 | **Tier 3: Hairline** | `0.4S` | `--line-subtle` | None, ever | Table gridlines, dense list separators, inline code chips, section rules, card footers |
 
 ### Base Stroke `S` by Medium
 
 | Medium | Base `S` | Loud (`1.0S` + `1.2S` rest / `2.0S` float) | Quiet (`0.6S`) | Hairline (`0.4S`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Web (CSS)** | `2.5px` | `2.5px` + `3px 3px 0` (hover `4.5px`, press `1px`, sheet `5px 5px 0`, edge drawer `5px 0 0`) | `1.5px` (`2px` on fenced code) | `1px` |
+| **Web (CSS)** | `2.5px` | `2.5px` + `3px 3px 0` (hover `4.5px`, press `1px`, sheet `5px 5px 0`, edge drawer `5px 0 0`) | `1.5px` (`2px` stroke on fenced code, zero shadow) | `1px` |
 | **Slides (1920x1080)** | `4px` | `4px` + `5px 5px 0` (`8px` focal float) | `2.5px` | `1.5px` |
 | **Native iOS / Android** | `2.5pt` / `2.5dp` | `2.5pt/dp` + `3pt/dp` duplicate offset shape | `1.5pt/dp` | `1pt/dp` |
 | **Print (300 DPI)** | `1pt` | `1pt` + `1.2pt` hard offset | `0.6pt` | `0.4pt` |
 
 **Nesting rule**: never nest a Tier 1 Loud container inside another Tier 1 Loud container unless the inner element is an actionable button or input. Quiet containers sit comfortably inside Loud containers, and Hairline dividers live inside Quiet containers.
+
+### Loud Budget, Secondary Pills, and Input Focus
+
+- **Loud budget**: hard offset shadows belong strictly to Tier 1 Loud elements (primary focal cards, topbar actions, primary buttons, banners, instrument panels, and floating overlays). Keep Quiet and Hairline elements completely shadow-free, and never attach muted offset shadows to metadata strips, directory rows, secondary nav links, fenced code blocks, keycaps, or small tags so Loud shadows stay crisp and never look muddy.
+- **Secondary and directory pills**: style neutral tags, directory chips, and keycaps with `1.5px solid var(--line-c)` and zero shadow (`.pill-secondary`, `[data-tone="neutral"]`, `.kbd`). That keeps small labels crisp in ink without muddy muted shadows or washed-out 1px subtle borders.
+- **Text inputs and search fields**: `.text-input`, `.textarea`, `.select`, and `.search-field` take a Loud `2.5px solid var(--line-c)` border with `box-shadow: none`, keep `border-color: var(--line-c)` on `:focus` and `:focus-visible`, and rely solely on the outer `3px solid var(--cobalt)` focus ring (`outline-offset: 2px`). Never add an offset shadow to a text input or swap its border color to `--cobalt`: `outline-offset` wraps the border box rather than the offset shadow (making focus outlines look lopsided on the bottom and right), and swapping border color creates a double-ring clash.
 
 ---
 
@@ -123,7 +129,7 @@ The signature **crunchy-plum** mark is a horizontal Bauhaus triad of three equal
 
 - **Display (`--font-display`)**: `Unbounded` (weights 500, 700, 800) with `-0.02em` tracking. Used for brand lockups, hero titles, section headings, and display numerals. Keep display strings concise so wide geometric letterforms breathe.
 - **Body (`--font-body`)**: `Schibsted Grotesk` (weights 400, 500, 600, 700) at `16px` base size and `1.5` to `1.65` line height for editorial prose and UI labels.
-- **Monospace (`--font-mono`)**: `Monaspace Neon` (with `ui-monospace` fallback) with OpenType features `"calt" 1, "liga" 1, "cv11" 1` enabled across code blocks, diffs, inline code, keycaps, and mono pills.
+- **Monospace (`--font-mono`)**: `Monaspace Neon` with `MonaspiceNe Nerd Font Mono` and `ui-monospace` fallbacks, enabling OpenType features `"calt" 1, "liga" 1, "cv11" 1` across code blocks, diffs, inline code, keycaps, and mono pills.
 
 ### Two Palettes: Pastels vs Kanagawa Syntax
 
@@ -131,14 +137,15 @@ Pastels are for fills you can touch. Kanagawa inks are for type on the code rece
 
 Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mode (`comment #918f87` at 5.32:1, `keyword #957fb8`, `function #7e9cd8`, `string #98bb6c`, `number #d27e99`, `type #7aa89f`, `operator #9cabca`, `property #7fb4ca`) and AA-tuned print inks on `#f4effa` in light mode (`comment #6e6a7a`, `keyword #6f42c1`, `function #2c58b8`, `string #2a6b31`, `number #b03060`, `type #1d7569`, `operator #56607d`, `property #1f6282`).
 
-### Tactile Spring Physics and Restraint
+### Motion: Fast to Click, Soft to Arrive
 
-- **Spring curve**: `cubic-bezier(0.34, 1.35, 0.64, 1)` (`--ease-spring`) gives controls a lively overshoot without wobbling.
-- **Pointer hover lift** (`@media (hover: hover) and (prefers-reduced-motion: no-preference)`): Loud buttons translate `(-1.5px, -1.5px)` while their hard shadow expands to `4.5px 4.5px 0 var(--line-c)` over `140ms`.
-- **Universal press collapse** (`@media (prefers-reduced-motion: no-preference)`): controls snap down `(2px, 2px)` and compress their shadow to `1px 1px 0 var(--line-c)` in `50ms`, mirroring a physical mechanical switch.
-- **Calm defaults (WCAG 2.2.2)**: the hero geometric mark hops once on load (`3.6s`) instead of looping endlessly (add `.is-looping` to opt into a continuous wave). Live badge dots pulse 3 times (`4.2s`). Infinite loops are reserved for `.working-indicator` busy states, which also support `.is-paused`.
+Think of pressing a **well-machined titanium button with a long travel**: warm matte, tactile, firm, and crisp, yet with a weighted, cushioned give from its precision tolerance (never a twitchy micro-switch and never a mushy rubber dome). Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+
+- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`). Under `@media (prefers-reduced-motion: no-preference)`, Loud controls travel smoothly down `(2px, 2px)` into their `1px 1px 0 var(--line-c)` collapsed shadow so you feel real weight and travel rather than a harsh teleport.
+- **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`). Entrances and floating sheets pair with a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)` for weighted hover lifts (`(-1.5px, -1.5px)` with `4.5px 4.5px 0 var(--line-c)` shadow under `@media (hover: hover)`), so prompts glide up and cards settle without feeling harsh or frantic.
+- **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave). The hero geometric mark hops once on load (`3.6s`, add `.is-looping` to loop) and live badge dots breathe gently across `2.4s` twice (`4.8s`, honoring the WCAG 2.2.2 5-second cap). Infinite loops are reserved for `.working-indicator` busy states, which also support `.is-paused`.
 - **Minimum touch target**: every interactive control honors `--hit: 44px` in both axes.
-- **Reduced motion (`@media (prefers-reduced-motion: reduce)`)**: all spatial hops, hover lifts, press translations, half-disc hover rotations, slides, and transitions halt completely. Only `.working-shape` keeps a calm, non-moving opacity step cadence (`0.35` to `1.0` across `1.8s`, staggered by `0.6s` per shape).
+- **Reduced motion (`@media (prefers-reduced-motion: reduce)`)**: all spatial hops, hover lifts, press translations, half-disc hover rotations, slides, sheets, and transitions halt completely. Only `.working-shape` keeps a calm, non-moving opacity step cadence (`0.35` to `1.0` across `1.8s`, staggered by `0.6s` per shape).
 
 ---
 
@@ -158,6 +165,13 @@ Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mod
 - Draw bars, slices, and area blocks with pastel fills and a crisp Loud ink outline (`--line-c`), never soft gradient fades or borderless flat bars.
 - Use a fixed categorical series order across every deck and dashboard: **1. peri** (`#93a6ee`), **2. mint** (`#9fd6c0`), **3. butter** (`#f2d58c`), **4. coral** (`#f2a28c`), **5. violet** (`#b8a1e0`), **6. sakura** (`#efb0c7`).
 - Gridlines and axis ticks use Hairline strokes (`--line-subtle`), zero-line rules use Quiet strokes (`--line-muted`), and data labels use `--ink` or `--<accent>-text`.
+
+### Instrument Panels (`.instrument-panel`)
+
+When a diagram, map, network graph, or multi-series chart needs all six pastels simultaneously as luminous strokes, nodes, or plotted paths, switching its interior canvas to light lavender paper washes out raw pastel strokes. Use `.instrument-panel` to lock the interior canvas to the deep plum recess (`#1d182b`) while its outer frame follows the active theme's Loud border (`--border-loud`) and hard offset shadow (`--shadow`).
+
+- All six pastel strokes hold **7.33:1 to 12.05:1** directly against `#1d182b`, with `#ece4cd` primary labels at **13.59:1** and `#b9afcb` muted annotations at **8.26:1**.
+- `.instrument-panel` scopes interior `--ink`, `--ink-2`, `--line-muted`, `--line-subtle`, and `--<accent>-text` to dark-canvas constants without overriding `--line-c`, so the outer border and shadow still switch seamlessly between dark plum and light lavender themes.
 
 ### Architecture Diagrams (Mermaid, Excalidraw, Draw.io, SVG)
 
@@ -182,7 +196,7 @@ flowchart LR
 
 - Map `tokens.json` directly into SwiftUI `Color` assets or Jetpack Compose `ColorScheme` values with `S = 2.5pt` / `2.5dp`.
 - Express Loud borders with `2.5pt` / `2.5dp` strokes and an explicit offset duplicate shape drawn behind the button (avoid platform Gaussian elevation shadows, which blur the edge).
-- Pair the `50ms` press collapse with light impact haptic feedback (`UIImpactFeedbackGenerator(.light)` or `HapticFeedbackConstants.KEYBOARD_TAP`) and honor `UIAccessibility.isReduceMotionEnabled` / `Settings.Global.ANIMATOR_DURATION_SCALE` by swapping spatial bounces for the stepped opacity pulse.
+- Pair the `80ms` press collapse with light impact haptic feedback (`UIImpactFeedbackGenerator(.light)` or `HapticFeedbackConstants.KEYBOARD_TAP`) and honor `UIAccessibility.isReduceMotionEnabled` / `Settings.Global.ANIMATOR_DURATION_SCALE` by swapping spatial bounces for the stepped opacity pulse.
 
 ### CLI and Terminal Themes
 
