@@ -1,0 +1,391 @@
+/* crunchy-plum optional editorial and printmaking motifs. Opt-in layer after cp.motion. */
+@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion, cp.motifs;
+
+@layer cp.motifs {
+	:root {
+		--motif-crisp: 4px;
+		--motif-sweep: 32px;
+		--motif-stripe-a: var(--line-muted);
+		--motif-stripe-b: var(--bg-2);
+		--motif-ticket-cutout: var(--bg);
+	}
+
+	/* Asymmetric corner radius utilities (crisp 4px corners paired with one sweeping editorial corner) */
+
+	.corner-sweep-tr {
+		border-radius: var(--motif-crisp) var(--motif-sweep) var(--motif-crisp) var(--motif-crisp);
+	}
+
+	.corner-sweep-tl {
+		border-radius: var(--motif-sweep) var(--motif-crisp) var(--motif-crisp) var(--motif-crisp);
+	}
+
+	.corner-sweep-br {
+		border-radius: var(--motif-crisp) var(--motif-crisp) var(--motif-sweep) var(--motif-crisp);
+	}
+
+	.corner-sweep-bl {
+		border-radius: var(--motif-crisp) var(--motif-crisp) var(--motif-crisp) var(--motif-sweep);
+	}
+
+	/* Expressive editorial links: 2px --cobalt underline shifting down and flipping to coral ink on hover.
+	   Uses --coral-text (#f2a28c dark, #a8361c light) so the hover underline holds WCAG AA in both themes. */
+
+	.link-expressive {
+		color: var(--ink);
+		font-weight: 600;
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--cobalt);
+		text-underline-offset: 3px;
+		text-decoration-skip-ink: auto;
+		overflow-wrap: anywhere;
+	}
+
+	.link-expressive:focus-visible {
+		text-decoration-color: var(--coral-text);
+	}
+
+	@media (hover: hover) {
+		.link-expressive:hover {
+			text-decoration-color: var(--coral-text);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.link-expressive {
+			transition:
+				text-decoration-color var(--duration-lift) ease,
+				text-underline-offset var(--duration-lift) var(--ease-spring);
+		}
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.link-expressive:hover {
+			text-underline-offset: 6px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.link-expressive {
+			transition: none;
+		}
+	}
+
+	/* Organic highlighter mark (butter 11.16:1 and mint 9.77:1 with #261d38 --on-accent ink) */
+
+	.highlight {
+		padding: 0.06em 0.36em;
+		border: 1px solid color-mix(in srgb, var(--on-accent) 28%, transparent);
+		border-radius: 0.2em 0.6em 0.2em 0.6em;
+		background: var(--butter-fill);
+		color: var(--on-accent);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.highlight[data-tone="butter"] {
+		background: var(--butter-fill);
+	}
+
+	.highlight[data-tone="mint"] {
+		background: var(--mint-fill);
+	}
+
+	.highlight a:not(.btn) {
+		color: var(--on-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 2px;
+		text-decoration-color: var(--on-accent);
+	}
+
+	.highlight a:not(.btn):focus-visible {
+		outline-color: var(--on-accent);
+	}
+
+	/* Cycling 4-shape Bauhaus geometric list markers:
+	   1. coral circle, 2. tilted butter square, 3. mint arch, 4. peri (or sakura) leaf */
+
+	.list-geometric {
+		list-style: none;
+		margin: 0 0 12px;
+		padding-left: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.list-geometric > li {
+		position: relative;
+		margin: 0;
+		padding-left: 24px;
+	}
+
+	.list-geometric > li::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 0.42em;
+		width: 11px;
+		height: 11px;
+		border: 1.5px solid var(--line-c);
+	}
+
+	.list-geometric > li:nth-child(4n + 1)::before {
+		background: var(--coral-fill);
+		border-radius: 50%;
+	}
+
+	.list-geometric > li:nth-child(4n + 2)::before {
+		background: var(--butter-fill);
+		border-radius: 2px;
+		transform: rotate(15deg);
+	}
+
+	.list-geometric > li:nth-child(4n + 3)::before {
+		background: var(--mint-fill);
+		border-radius: 999px 999px 2px 2px;
+	}
+
+	.list-geometric > li:nth-child(4n + 4)::before {
+		background: var(--peri-fill);
+		border-radius: 999px 2px 999px 2px;
+	}
+
+	.list-geometric[data-leaf="sakura"] > li:nth-child(4n + 4)::before {
+		background: var(--sakura-fill);
+	}
+
+	/* Print accent 1: subtle diagonal stripe edge (edge band only, never behind body text) */
+
+	.accent-stripe-edge {
+		position: relative;
+		overflow: hidden;
+		padding-left: 28px;
+	}
+
+	.accent-stripe-edge::before {
+		content: "";
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 12px;
+		border-right: var(--border-hairline);
+		background: repeating-linear-gradient(
+			-45deg,
+			var(--motif-stripe-a) 0 4px,
+			var(--motif-stripe-b) 4px 8px
+		);
+		pointer-events: none;
+	}
+
+	.accent-stripe-edge[data-tone="coral"] {
+		--motif-stripe-a: var(--coral-text);
+	}
+
+	.accent-stripe-edge[data-tone="butter"] {
+		--motif-stripe-a: var(--butter-text);
+	}
+
+	.accent-stripe-edge[data-tone="mint"] {
+		--motif-stripe-a: var(--mint-text);
+	}
+
+	.accent-stripe-edge[data-tone="peri"] {
+		--motif-stripe-a: var(--peri-text);
+	}
+
+	.accent-stripe-edge[data-tone="sakura"] {
+		--motif-stripe-a: var(--sakura-text);
+	}
+
+	.accent-stripe-edge[data-tone="violet"] {
+		--motif-stripe-a: var(--violet-text);
+	}
+
+	/* Print accent 2: tonal risograph polka-dot patch (preserves background-color;
+	   --ink holds 8.51:1 dark / 10.44:1 light and --ink-2 holds 5.18:1 dark / 4.66:1 light over dot pigment) */
+
+	.accent-dots {
+		background-image:
+			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px),
+			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px);
+		background-position:
+			0 0,
+			8px 8px;
+		background-size: 16px 16px;
+	}
+
+	/* Print accent 3: perforated ticket CTA container with pure-CSS semicircular inked notches */
+
+	.ticket {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: stretch;
+		border: var(--border-loud);
+		border-radius: var(--radius);
+		background: var(--card);
+		color: var(--ink);
+		box-shadow: var(--shadow);
+	}
+
+	.ticket-main {
+		min-width: 0;
+		padding: 18px 20px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 6px;
+		border-radius: calc(var(--radius) - 2.5px) 0 0 calc(var(--radius) - 2.5px);
+	}
+
+	.ticket-stub {
+		position: relative;
+		padding: 18px 22px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		border-left: 2px dashed var(--line-muted);
+		border-radius: 0 calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px) 0;
+		background: var(--bg-2);
+		color: var(--ink);
+	}
+
+	.ticket-stub::before,
+	.ticket-stub::after {
+		content: "";
+		position: absolute;
+		left: -10px;
+		width: 18px;
+		height: 9px;
+		background: var(--motif-ticket-cutout);
+		border: var(--border-loud);
+		pointer-events: none;
+	}
+
+	.ticket-stub::before {
+		top: -2.5px;
+		border-top: 0;
+		border-radius: 0 0 18px 18px;
+	}
+
+	.ticket-stub::after {
+		bottom: -2.5px;
+		border-bottom: 0;
+		border-radius: 18px 18px 0 0;
+	}
+
+	.ticket[data-tone="butter"] .ticket-stub {
+		background: var(--butter-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="mint"] .ticket-stub {
+		background: var(--mint-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="coral"] .ticket-stub {
+		background: var(--coral-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="peri"] .ticket-stub {
+		background: var(--peri-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="sakura"] .ticket-stub {
+		background: var(--sakura-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket[data-tone="violet"] .ticket-stub {
+		background: var(--violet-fill);
+		color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		.text-muted {
+		color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		a:not(.btn) {
+		color: var(--on-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 2px;
+		text-decoration-color: var(--on-accent);
+	}
+
+	.ticket:is(
+			[data-tone="butter"],
+			[data-tone="mint"],
+			[data-tone="coral"],
+			[data-tone="peri"],
+			[data-tone="sakura"],
+			[data-tone="violet"]
+		)
+		.ticket-stub
+		:focus-visible {
+		outline-color: var(--on-accent);
+	}
+
+	@media (max-width: 600px) {
+		.ticket {
+			grid-template-columns: 1fr;
+		}
+
+		.ticket-main {
+			border-radius: calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px) 0 0;
+		}
+
+		.ticket-stub {
+			border-left: 0;
+			border-top: 2px dashed var(--line-muted);
+			border-radius: 0 0 calc(var(--radius) - 2.5px) calc(var(--radius) - 2.5px);
+		}
+
+		.ticket-stub::before,
+		.ticket-stub::after {
+			top: -10px;
+			bottom: auto;
+			width: 9px;
+			height: 18px;
+		}
+
+		.ticket-stub::before {
+			left: -2.5px;
+			border-top: var(--border-loud);
+			border-left: 0;
+			border-radius: 0 18px 18px 0;
+		}
+
+		.ticket-stub::after {
+			left: auto;
+			right: -2.5px;
+			border-bottom: var(--border-loud);
+			border-right: 0;
+			border-radius: 18px 0 0 18px;
+		}
+	}
+}

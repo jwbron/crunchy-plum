@@ -250,6 +250,9 @@ function checkBundleFreshness() {
 
 function checkExports() {
 	const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+	if (pkg.exports?.["./motifs.css"] !== "./css/motifs.css") {
+		fail('package.json missing expected "./motifs.css": "./css/motifs.css" export');
+	}
 	for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
 		if (typeof target !== "string") continue;
 		if (target.includes("*")) {
@@ -548,6 +551,132 @@ function checkDocsHygiene() {
 	}
 }
 
+function checkMotifs(tokens) {
+	const motifsPath = join(ROOT, "css", "motifs.css");
+	if (!existsSync(motifsPath)) {
+		fail("css/motifs.css is missing");
+		return;
+	}
+	const motifsCss = readFileSync(motifsPath, "utf8");
+	if (motifsCss.includes("\u2014")) {
+		fail("css/motifs.css contains an em dash");
+	}
+	if (!/^@layer\s+cp\.tokens,\s*cp\.base,\s*cp\.components,\s*cp\.syntax,\s*cp\.motion,\s*cp\.motifs;/m.test(motifsCss)) {
+		fail("css/motifs.css missing cascade layer order ending in cp.motifs");
+	}
+	if (!/@layer\s+cp\.motifs\s*\{/.test(motifsCss)) {
+		fail("css/motifs.css missing @layer cp.motifs block");
+	}
+
+	const requiredSelectors = [
+		".corner-sweep-tr",
+		".corner-sweep-tl",
+		".corner-sweep-br",
+		".corner-sweep-bl",
+		".link-expressive",
+		".highlight",
+		".list-geometric",
+		".accent-stripe-edge",
+		".accent-dots",
+		".ticket",
+		".ticket-main",
+		".ticket-stub",
+	];
+	for (const sel of requiredSelectors) {
+		if (!motifsCss.includes(sel)) {
+			fail(`css/motifs.css missing expected motif selector ${sel}`);
+		}
+	}
+
+	// Keep core components.css and dist/bundle.css lean (motifs remain opt-in)
+	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
+	for (const sel of [".corner-sweep-tr", ".link-expressive", ".list-geometric", ".accent-stripe-edge", ".accent-dots", ".ticket-stub"]) {
+		if (componentsCss.includes(sel)) {
+			fail(`css/components.css should not include opt-in motif selector ${sel}`);
+		}
+	}
+	const bundleCss = readFileSync(join(ROOT, "dist", "bundle.css"), "utf8");
+	if (/@layer\s+cp\.motifs\b/.test(bundleCss)) {
+		fail("dist/bundle.css should stay lean and exclude opt-in @layer cp.motifs");
+	}
+
+	// Reduced-motion gating and contrast-safe token usage in css/motifs.css
+	if (!/@media\s*\(hover:\s*hover\)\s*and\s*\(prefers-reduced-motion:\s*no-preference\)/.test(motifsCss)) {
+		fail("css/motifs.css must gate .link-expressive hover offset shift under hover + prefers-reduced-motion: no-preference");
+	}
+	if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(motifsCss)) {
+		fail("css/motifs.css missing prefers-reduced-motion: reduce rule");
+	}
+	if (/\.link-expressive[^{]*\{[^}]*text-decoration-color:\s*var\(--coral(?:-fill)?\)/.test(motifsCss)) {
+		fail("css/motifs.css .link-expressive uses raw --coral/--coral-fill instead of AA --coral-text");
+	}
+	if (!/\.link-expressive:hover\s*\{[^}]*text-decoration-color:\s*var\(--coral-text\)/.test(motifsCss)) {
+		fail("css/motifs.css .link-expressive:hover missing AA var(--coral-text) underline flip");
+	}
+	if (!/\.accent-dots\s*\{[^}]*var\(--line-subtle\)/.test(motifsCss)) {
+		fail("css/motifs.css .accent-dots must draw tonal dots with var(--line-subtle) for AA text legibility");
+	}
+	if (!/\.ticket-stub\s+\.text-muted\s*\{[^}]*color:\s*var\(--on-accent\)/.test(motifsCss)) {
+		fail("css/motifs.css missing --on-accent override for .text-muted inside toned .ticket-stub");
+	}
+	if (!/\.ticket-stub\s+:focus-visible\s*\{[^}]*outline-color:\s*var\(--on-accent\)/.test(motifsCss)) {
+		fail("css/motifs.css missing --on-accent :focus-visible override inside toned .ticket-stub");
+	}
+
+	// Verify preview loads opt-in motifs.css
+	const previewHtml = readFileSync(join(ROOT, "preview", "index.html"), "utf8");
+	if (!/<link\s+rel="stylesheet"\s+href="\.\.\/css\/motifs\.css"\s*>/i.test(previewHtml)) {
+		fail('preview/index.html missing <link rel="stylesheet" href="../css/motifs.css">');
+	}
+
+	if (!tokens) return;
+
+	// WCAG AA contrast verification for all motif pairings in dark and light themes
+	const onAccent = tokens.color.ink.dark["on-accent"].$value;
+	checkContrast("motif highlight butter vs on-accent", onAccent, tokens.color.accent.butter.fill.$value);
+	checkContrast("motif highlight mint vs on-accent", onAccent, tokens.color.accent.mint.fill.$value);
+
+	for (const mode of ["dark", "light"]) {
+		const surf = tokens.color.surface[mode];
+		const ink = tokens.color.ink[mode];
+		const dotPigment = tokens.color.border[mode].hairline.$value;
+
+		// Expressive links: cobalt rest underline (>= 3:1 UI non-text) and coral-text hover underline (>= 4.5:1)
+		for (const sKey of ["bg", "bg-2", "card"]) {
+			checkContrast(`motif ${mode} link-expressive cobalt underline vs ${sKey}`, ink.cobalt.$value, surf[sKey].$value, 3.0);
+			checkContrast(
+				`motif ${mode} link-expressive coral-text underline vs ${sKey}`,
+				tokens.color.accent.coral.text[mode].$value,
+				surf[sKey].$value,
+			);
+		}
+
+		// Polka-dot patch: primary and secondary ink directly against dot pigment
+		checkContrast(`motif ${mode} accent-dots primary ink vs dot pigment`, ink.primary.$value, dotPigment);
+		checkContrast(`motif ${mode} accent-dots secondary ink vs dot pigment`, ink.secondary.$value, dotPigment);
+
+		// Diagonal stripe edge toned bands: accent-text vs bg-2
+		for (const accent of ACCENTS) {
+			checkContrast(
+				`motif ${mode} accent-stripe-edge ${accent} vs bg-2`,
+				tokens.color.accent[accent].text[mode].$value,
+				surf["bg-2"].$value,
+			);
+		}
+
+		// Ticket main (card) and default stub (bg-2) text contrast
+		checkContrast(`motif ${mode} ticket-main primary ink vs card`, ink.primary.$value, surf.card.$value);
+		checkContrast(`motif ${mode} ticket-main secondary ink vs card`, ink.secondary.$value, surf.card.$value);
+		checkContrast(`motif ${mode} ticket-stub primary ink vs bg-2`, ink.primary.$value, surf["bg-2"].$value);
+		checkContrast(`motif ${mode} ticket-stub secondary ink vs bg-2`, ink.secondary.$value, surf["bg-2"].$value);
+	}
+
+	// Toned ticket stubs: on-accent copy and focus ring vs all 6 pastel fills
+	for (const accent of ACCENTS) {
+		checkContrast(`motif ticket-stub ${accent} fill vs on-accent`, onAccent, tokens.color.accent[accent].fill.$value);
+	}
+}
+
 function checkThemesAligned(tokens) {
 	const mermaidPath = join(ROOT, "themes", "mermaid.json");
 	try {
@@ -581,6 +710,7 @@ checkNoStaticDotHtmlSinks();
 checkPreviewCspAndAssets();
 checkThemeRuntimeRegressions();
 checkDocsHygiene();
+checkMotifs(tokenResult?.tokens);
 if (tokenResult) checkThemesAligned(tokenResult.tokens);
 const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
 
@@ -596,7 +726,8 @@ console.log("crunchy-plum check PASSED:");
 console.log("  - tokens.json valid and aligned scope-by-scope with css/tokens.css (dark, auto-light, explicit-light)");
 console.log("  - css/tailwind.css exposes explicit -fill and -text tokens only (zero ambiguous bare pastel aliases)");
 console.log("  - dist/bundle.css matches fresh build");
-console.log("  - package.json subpath exports resolved");
+console.log("  - package.json subpath exports resolved (including opt-in ./motifs.css)");
+console.log("  - css/motifs.css validated (@layer cp.motifs, opt-in isolation from components.css/bundle.css, reduced motion, and dark/light WCAG AA contrast)");
 console.log("  - no static dot-access HTML sinks (.innerHTML/.outerHTML/.insertAdjacentHTML/document.write) in js/ or preview/");
 console.log("  - preview/index.html passes strict CSP checks (zero inline scripts, style tags, or style attributes) and SVG assets are valid XML with zero <text> fallback risk");
 console.log("  - js/theme.js regressions passed (pre-paint < / U+2028 / U+2029 escaping, storage-throw fallback, theme-color sync, onChange on init, stable toggle label)");

@@ -11,6 +11,7 @@
 		"./components.css": "./css/components.css",
 		"./syntax.css": "./css/syntax.css",
 		"./motion.css": "./css/motion.css",
+		"./motifs.css": "./css/motifs.css",
 		"./tailwind.css": "./css/tailwind.css",
 		"./bundle.css": "./dist/bundle.css",
 		"./theme": "./js/theme.js",

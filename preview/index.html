@@ -12,6 +12,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=Unbounded:wght@500;700;800&amp;display=swap">
 		<link rel="stylesheet" href="../dist/bundle.css">
+		<link rel="stylesheet" href="../css/motifs.css">
 		<link rel="stylesheet" href="./preview.css">
 		<script src="./preview.js" defer></script>
 	</head>
@@ -28,6 +29,7 @@
 				<a class="spec-nav-link" href="#components">Components</a>
 				<a class="spec-nav-link" href="#syntax">Syntax</a>
 				<a class="spec-nav-link" href="#marks">Marks</a>
+				<a class="spec-nav-link" href="#motifs">Motifs</a>
 			</nav>
 			<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Light theme" aria-pressed="false">
 				<span class="half-disc" aria-hidden="true"></span>
@@ -322,6 +324,79 @@
 						<div id="hero-mark-demo"></div>
 						<p class="text-muted mark-caption">184x88 hero lockup hops once on load (add .is-looping to loop).</p>
 						<button type="button" class="btn btn-small" id="replay-hero-demo-btn">Replay hop</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- 7. Optional Expressive Motifs (css/motifs.css) -->
+			<section class="spec-section" id="motifs">
+				<div class="spec-section-head">
+					<h2 class="display">Optional Expressive Motifs</h2>
+					<p>Opt-in printmaking accents in css/motifs.css. Use sparingly and keep to one motif per surface.</p>
+				</div>
+
+				<div class="spec-grid-2">
+					<article class="card-quiet corner-sweep-tr spec-stack">
+						<div class="card-head">
+							<h3 class="card-title">Asymmetric Corner, Links, and Marks</h3>
+							<span class="pill" data-tone="neutral">.corner-sweep-tr</span>
+						</div>
+						<p class="spec-motif-copy">
+							Pair crisp <code>4px</code> edges with one sweeping <code>32px</code> editorial corner. Set
+							<a class="link-expressive" href="#motifs">expressive cobalt links</a> that shift down and flip to coral on hover,
+							or call out phrases with organic <mark class="highlight">butter ink</mark> and
+							<mark class="highlight" data-tone="mint">mint ink</mark> highlights.
+						</p>
+					</article>
+
+					<article class="card spec-stack">
+						<div class="card-head">
+							<h3 class="card-title">Geometric List Markers</h3>
+							<span class="pill" data-tone="neutral">.list-geometric</span>
+						</div>
+						<ul class="list-geometric" role="list">
+							<li>Coral circle leads the four-shape Bauhaus sequence.</li>
+							<li>Tilted butter square breaks rigid vertical cadence.</li>
+							<li>Mint arch grounds editorial notes with printmaking geometry.</li>
+							<li>Periwinkle leaf closes the cycle (or switch via <code>data-leaf="sakura"</code>).</li>
+						</ul>
+					</article>
+
+					<article class="card-quiet accent-stripe-edge spec-stack" data-tone="coral">
+						<div class="card-head">
+							<h3 class="card-title">Diagonal Stripe Edge</h3>
+							<span class="pill" data-tone="coral">.accent-stripe-edge</span>
+						</div>
+						<p class="text-muted spec-motif-copy">
+							A narrow <code>12px</code> hatched print band frames a quiet surface along its left edge while body copy stays on a calm solid background.
+						</p>
+					</article>
+
+					<article class="card-quiet accent-dots spec-stack">
+						<div class="card-head">
+							<h3 class="card-title">Polka-Dot Patch</h3>
+							<span class="pill" data-tone="neutral">.accent-dots</span>
+						</div>
+						<p class="text-muted spec-motif-copy">
+							Tonal half-drop risograph dots drawn in <code>--line-subtle</code> so both primary ink and muted copy hold WCAG AA contrast directly over the texture.
+						</p>
+					</article>
+				</div>
+
+				<div class="ticket" data-tone="butter">
+					<div class="ticket-main">
+						<div class="spec-row">
+							<span class="pill" data-tone="peri">opt-in layer</span>
+							<span class="mono text-muted spec-ticket-code">crunchy-plum/motifs.css</span>
+						</div>
+						<h3 class="card-title">Perforated Ticket CTA Container</h3>
+						<p class="text-muted spec-motif-copy">
+							Pure-CSS dashed tear seam and semicircular inked notches. Stays WCAG AA verified across dark plum, light lavender, and stacked mobile viewports.
+						</p>
+					</div>
+					<div class="ticket-stub">
+						<span class="mono spec-ticket-code">ADMIT ONE</span>
+						<button type="button" class="btn btn-small" id="stamp-ticket-btn">Stamp Ticket</button>
 					</div>
 				</div>
 			</section>

@@ -10,7 +10,7 @@
 
 > Crunchy borders belong on things you press. Quiet borders belong on things you read.
 
-Plum ink, pastel fills, and borders you can press. **crunchy-plum** is a tactile design language built from four rules:
+Soft, squishy plum surfaces, powdery pastels, and rubbery springs colliding with harsh, sharp 2.5px ink borders and zero-blur offset shadows. **crunchy-plum** is a tactile design language built from four rules:
 
 - **Press loud. Read quiet. Scan hairline.** Primary actions get thick ink borders and hard offset shadows. Reading cards get muted strokes. Dense tables get hairlines and zero shadow.
 - **Fills take plum ink. Text takes its own token.** Every pastel splits into `--<accent>-fill` (always under `#261d38` plum ink) and `--<accent>-text` (adaptive ink, WCAG AA in both themes at 4.85:1 minimum).
@@ -31,6 +31,8 @@ To explore the interactive specimen locally (live dark/light toggle, modal drawe
 
 ```html
 <link rel="stylesheet" href="./node_modules/crunchy-plum/dist/bundle.css">
+<!-- Optional: editorial and printmaking motifs (opt-in, excluded from bundle.css) -->
+<link rel="stylesheet" href="./node_modules/crunchy-plum/css/motifs.css">
 <button type="button" class="btn btn-primary">Deploy</button>
 <button type="button" class="btn btn-approve">Approve</button>
 ```
@@ -70,7 +72,7 @@ For SSR templates that render an inline `<script>` in `<head>`, call `getPrePain
 Declare the cascade layer order before importing Tailwind so `cp.*` layers sit beneath Tailwind `utilities`. That way utility classes like `bg-mint-fill` override `.btn` cleanly.
 
 ```css
-@layer theme, base, cp.tokens, cp.base, cp.components, cp.syntax, cp.motion, components, utilities;
+@layer theme, base, cp.tokens, cp.base, cp.components, cp.syntax, cp.motion, cp.motifs, components, utilities;
 
 @import "tailwindcss";
 @import "crunchy-plum/tokens.css";
@@ -79,6 +81,8 @@ Declare the cascade layer order before importing Tailwind so `cp.*` layers sit b
 @import "crunchy-plum/motion.css";
 /* Optional: include raw .btn, .badge, .card, .sheet, .drawer classes */
 @import "crunchy-plum/components.css";
+/* Optional: warm editorial and printmaking motifs (@layer cp.motifs) */
+@import "crunchy-plum/motifs.css";
 ```
 
 Tailwind exposes explicit `*-fill` and `*-text` color utilities (never ambiguous bare pastel names) plus `border-loud`, `border-quiet`, `border-hairline`, and `shadow-loud`:
@@ -113,7 +117,7 @@ Every color, border ratio, font stack, and 16-color ANSI palette lives in W3C-fo
 
 ## Package Exports
 
-All CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion` cascade layers so your own unlayered rules override cleanly without specificity fights.
+All core CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion` cascade layers so your own unlayered rules override cleanly without specificity fights. The optional `crunchy-plum/motifs.css` stylesheet stays out of `dist/bundle.css` to keep the core bundle lean and declares `@layer cp.motifs` immediately after `cp.motion`.
 
 | Export | File | Purpose |
 | :--- | :--- | :--- |
@@ -123,8 +127,9 @@ All CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp.synt
 | `crunchy-plum/components.css` | `css/components.css` | Buttons, badges, cards, inputs, banners, toasts, modal drawer/sheet, marks |
 | `crunchy-plum/syntax.css` | `css/syntax.css` | `.prose` markdown, fenced code, `kanagawa-vivid` syntax, diffs |
 | `crunchy-plum/motion.css` | `css/motion.css` | Spring hover/press physics, mark hops, reduced-motion cadence |
+| `crunchy-plum/motifs.css` | `css/motifs.css` | Opt-in editorial and printmaking accents (`@layer cp.motifs`, excluded from `bundle.css`) |
 | `crunchy-plum/tailwind.css` | `css/tailwind.css` | Tailwind v4 `@theme inline` tokens and `border-loud`/`quiet`/`hairline` utilities |
-| `crunchy-plum/bundle.css` | `dist/bundle.css` | Single-file bundle (`tokens + base + components + syntax + motion`) |
+| `crunchy-plum/bundle.css` | `dist/bundle.css` | Single-file core bundle (`tokens + base + components + syntax + motion`, excludes opt-in `motifs.css`) |
 | `crunchy-plum/theme` | `js/theme.js` | Zero-dep theme controller and HTML-safe pre-paint snippet helper |
 | `crunchy-plum/marks` | `js/marks.js` | Pure DOM `createElementNS` builders for inline, working, and hero marks |
 | `crunchy-plum/assets/*` | `assets/*` | Outlined vector `hero-dark.svg`, `hero-light.svg`, `specimen-preview.svg`, `mark-icon.svg`, `mark-inline.svg` |

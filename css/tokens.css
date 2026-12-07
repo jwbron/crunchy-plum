@@ -24,7 +24,7 @@
 		/* Typography */
 		--font-display: "Unbounded", system-ui, sans-serif;
 		--font-body: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-		--font-mono: "Monaspace Neon", ui-monospace, "SFMono-Regular", Menlo, monospace;
+		--font-mono: "Monaspace Neon", "MonaspiceNe Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 		--mono-features: "calt" 1, "liga" 1, "cv11" 1;
 
 		/* Three-tier border restraint */

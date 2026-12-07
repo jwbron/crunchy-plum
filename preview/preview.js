@@ -280,6 +280,9 @@
 	document.getElementById("show-toast-btn").addEventListener("click", function () {
 		showToast("Hard-bordered toast notification in live theme.", "warning");
 	});
+	document.getElementById("stamp-ticket-btn").addEventListener("click", function () {
+		showToast("Ticket stub stamped via crunchy-plum/motifs.css.", "success");
+	});
 
 	// Interactive banner tone cycler
 	const tones = ["butter", "mint", "peri", "sakura", "coral", "violet"];

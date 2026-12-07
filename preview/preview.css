@@ -341,6 +341,16 @@
 	margin: 0;
 }
 
+.spec-motif-copy {
+	margin: 0;
+}
+
+.spec-ticket-code {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
 @media (max-width: 720px) {
 	.spec-nav-links {
 		display: none;

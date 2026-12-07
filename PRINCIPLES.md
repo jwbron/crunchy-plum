@@ -8,10 +8,10 @@ Crunchy borders belong on things you press. Quiet borders belong on things you r
 
 ## 1. Core Ethos
 
-Two physical sensations define **crunchy-plum**: crisp printmaking ink and playful mechanical feedback.
+The name is the thesis: **soft and squishy meets harsh and sharp.**
 
-- **Crunchy structure**: primary interactive surfaces carry a solid ink border (`--line-c`) and a zero-blur hard offset shadow in `--line-c`. Never use blurry drop shadows, frosted glass fog, or ambiguous gray outlines on primary controls.
-- **Warm surfaces, never stark black or sterile white**: dark mode rests on deep plum-ink (`#251e37`) with warm cream ink (`#ece4cd`), inspired by Japanese woodblock sumi ink warmed toward plum. Light mode rests on soft lavender-paper (`#f1ecf7`) with deep plum ink (`#261d38`).
+- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender-paper (`#f1ecf7`) surfaces, powdery Kanagawa pastels, generous pill curves, organic felt-tip highlights, and rubbery squash-and-stretch spring motion.
+- **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur hard offset drop shadows (`3px 3px 0`), instant snap-collapse press physics, and sharp `4px` corners set directly against sweeping curves.
 - **Joyful precision**: Bauhaus primary forms (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
 
 ### Surface and Ink Ladder
@@ -189,3 +189,28 @@ flowchart LR
 - `tokens.json` defines all 16 ANSI slots for both dark and light modes under `color.ansi.dark` and `color.ansi.light`, every foreground slot verified at WCAG AA (>= 4.5:1) against `#251e37` (dark) and `#f1ecf7` (light).
 - Ready-to-use Ghostty themes ship in [themes/ghostty-dark](./themes/ghostty-dark) and [themes/ghostty-light](./themes/ghostty-light).
 - Pair with `Monaspace Neon` and `calt`, `liga`, `cv11` font features so terminal output, diffs, and web code blocks share one continuous visual vocabulary.
+
+---
+
+## 7. Optional Expressive Motifs (`css/motifs.css`)
+
+**crunchy-plum** ships a small, opt-in printmaking and editorial layer in `css/motifs.css` (exported as `crunchy-plum/motifs.css` inside `@layer cp.motifs`). It stays out of `css/components.css` and `dist/bundle.css` so dense web apps, dashboards, and terminals remain lean, while essays, landing pages, release notes, and slide-like feature blocks can borrow warm printmaking accents without inventing ad-hoc styles.
+
+### Restraint Rules
+
+1. **Use sparingly**: reserve motifs for editorial focal points, feature cards, pullouts, and announcements. Keep dense app chrome, navigation rails, forms, logs, and data tables on the core Loud, Quiet, and Hairline primitives.
+2. **One motif per surface**: never stack multiple structural motifs on the same container. Do not combine diagonal stripes, polka-dot fields, asymmetric sweeping corners, and ticket notches on one card.
+3. **Preserve two-token contrast and calm motion**: every motif honors the exact same WCAG AA contrast floors (`>= 4.5:1` text, `>= 3.0:1` UI accents) and `prefers-reduced-motion` discipline as core components.
+
+### Curated Motif Vocabulary
+
+| Motif | Classes | Craft and Contrast Guarantee |
+| :--- | :--- | :--- |
+| **Asymmetric corners** | `.corner-sweep-tr`, `.corner-sweep-tl`, `.corner-sweep-br`, `.corner-sweep-bl` | Mixes crisp `4px` (`--motif-crisp`) corners with one sweeping `32px` (`--motif-sweep`) corner on editorial or feature cards. |
+| **Expressive links** | `.link-expressive` | Primary `--ink` copy with a permanent `2px` `--cobalt` underline (`>= 4.16:1` dark, `>= 4.56:1` light) that flips to `--coral-text` (`>= 5.02:1` in both themes) on hover and focus. Shifts downward on pointer hover only when `prefers-reduced-motion: no-preference`. |
+| **Organic highlighter** | `.highlight`, `.highlight[data-tone="mint"]` | Felt-tip `0.2em 0.6em 0.2em 0.6em` corners in `--butter-fill` (11.16:1) or `--mint-fill` (9.77:1) under `#261d38` (`--on-accent`) ink with `box-decoration-break: clone` for clean multi-line wrapping. |
+| **Geometric list markers** | `.list-geometric` with `role="list"` (optional `data-leaf="sakura"`) | Cycles four ink-outlined Bauhaus shapes via `4n + 1..4`: coral circle, tilted butter square, mint arch, and peri (or sakura) leaf. Include `role="list"` on the `<ul>` so Safari preserves list semantics when `list-style: none` is set. |
+| **Diagonal stripe edge** | `.accent-stripe-edge` (optional `data-tone`) | Subtle `12px` left hatched print band separated by a hairline. Never sits behind body text. Toned bands use `--<accent>-text` on `--bg-2` (`>= 4.85:1` in both themes). |
+| **Polka-dot patch** | `.accent-dots` | Pure-CSS half-drop risograph dot grid in `--line-subtle` (`#42375f` dark, `#d6cde6` light) that preserves container `background-color`. Both `--ink` (8.51:1 dark, 10.44:1 light) and `--ink-2` (5.18:1 dark, 4.66:1 light) pass WCAG AA directly over the dot pigment. |
+| **Perforated ticket CTA** | `.ticket`, `.ticket-main`, `.ticket-stub` (optional `data-tone`) | Tier 1 Loud card split by a dashed perforation seam with pure-CSS semicircular inked notches (`--motif-ticket-cutout`, defaults to `--bg`). Default stubs hold 11.37:1 / 12.24:1 ink contrast on `--bg-2`, and toned pastel stubs enforce `--on-accent` for copy, muted labels, and `:focus-visible` outlines (`>= 6.79:1`). |
+
