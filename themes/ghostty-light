@@ -1,0 +1,26 @@
+# crunchy-plum (light lavender) theme for Ghostty
+# Drop into ~/.config/ghostty/themes/crunchy-plum-light and set: theme = crunchy-plum-light
+
+background = f1ecf7
+foreground = 261d38
+cursor-color = a8361c
+cursor-text = fcf9ff
+selection-background = e6def2
+selection-foreground = 261d38
+
+palette = 0=#261d38
+palette = 1=#b5263b
+palette = 2=#2a6b31
+palette = 3=#7a5a00
+palette = 4=#2c4cc4
+palette = 5=#6941a8
+palette = 6=#1a6b60
+palette = 7=#5d5373
+palette = 8=#6e6a7a
+palette = 9=#a8361c
+palette = 10=#1d7569
+palette = 11=#6d5000
+palette = 12=#3a52e6
+palette = 13=#9d2758
+palette = 14=#1f6282
+palette = 15=#fcf9ff

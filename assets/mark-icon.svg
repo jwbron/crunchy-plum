@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="crunchy-plum geometric mark">
+	<rect width="512" height="512" fill="#251e37"/>
+	<g fill="#ece4cd" transform="translate(9 9)">
+		<circle cx="118" cy="256" r="50"/>
+		<rect x="217" y="211" width="90" height="90" transform="rotate(45 262 256)"/>
+		<path d="M338 302 L386 210 L434 302 Z"/>
+	</g>
+	<g stroke="#ece4cd" stroke-width="12" stroke-linejoin="round">
+		<circle cx="118" cy="256" r="50" fill="#f2a28c"/>
+		<rect x="217" y="211" width="90" height="90" fill="#f2d58c" transform="rotate(45 262 256)"/>
+		<path d="M338 302 L386 210 L434 302 Z" fill="#93a6ee"/>
+	</g>
+</svg>

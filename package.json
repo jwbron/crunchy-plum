@@ -1,0 +1,48 @@
+{
+	"name": "crunchy-plum",
+	"version": "0.1.0",
+	"description": "Warm neo-brutalist design language combining tactile ink borders, Bauhaus geometry, and Kanagawa woodblock color.",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./tokens.json": "./tokens.json",
+		"./tokens.css": "./css/tokens.css",
+		"./base.css": "./css/base.css",
+		"./components.css": "./css/components.css",
+		"./syntax.css": "./css/syntax.css",
+		"./motion.css": "./css/motion.css",
+		"./tailwind.css": "./css/tailwind.css",
+		"./bundle.css": "./dist/bundle.css",
+		"./theme": "./js/theme.js",
+		"./marks": "./js/marks.js",
+		"./assets/*": "./assets/*",
+		"./themes/*": "./themes/*"
+	},
+	"files": [
+		"README.md",
+		"PRINCIPLES.md",
+		"LICENSE",
+		"tokens.json",
+		"css/",
+		"dist/",
+		"js/",
+		"assets/",
+		"themes/"
+	],
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"check": "node scripts/check.mjs"
+	},
+	"keywords": [
+		"design-system",
+		"design-tokens",
+		"neo-brutalism",
+		"bauhaus",
+		"kanagawa",
+		"css",
+		"tailwind"
+	],
+	"engines": {
+		"node": ">=20.0.0"
+	}
+}

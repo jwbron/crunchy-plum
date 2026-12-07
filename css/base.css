@@ -1,0 +1,118 @@
+/* crunchy-plum base reset, surface defaults, focus ring, and utility helpers. */
+@layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion;
+
+@layer cp.base {
+	/* Ensure the hidden attribute wins over component display rules without breaking hidden="until-found". */
+	[hidden]:not([hidden="until-found"]) {
+		display: none !important;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: var(--font-body);
+		font-size: 16px;
+		line-height: 1.5;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			background-color var(--duration-theme) ease,
+			color var(--duration-theme) ease;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+		color: inherit;
+	}
+
+	button {
+		cursor: pointer;
+	}
+
+	a {
+		color: var(--md-link);
+		text-underline-offset: 2px;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--cobalt);
+		outline-offset: 2px;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.display {
+		font-family: var(--font-display);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		margin: 0;
+	}
+
+	.mono {
+		font-family: var(--font-mono);
+		font-feature-settings: var(--mono-features);
+	}
+
+	/* Semantic two-token accent text utilities (safe in both dark and light themes). */
+	.text-coral {
+		color: var(--coral-text);
+	}
+
+	.text-butter {
+		color: var(--butter-text);
+	}
+
+	.text-mint {
+		color: var(--mint-text);
+	}
+
+	.text-sakura {
+		color: var(--sakura-text);
+	}
+
+	.text-peri {
+		color: var(--peri-text);
+	}
+
+	.text-violet {
+		color: var(--violet-text);
+	}
+
+	.text-muted {
+		color: var(--ink-2);
+	}
+
+	/* Border restraint helpers */
+	.border-loud {
+		border: var(--border-loud);
+		box-shadow: var(--shadow);
+	}
+
+	.border-quiet {
+		border: var(--border-quiet);
+	}
+
+	.border-hairline {
+		border: var(--border-hairline);
+	}
+}

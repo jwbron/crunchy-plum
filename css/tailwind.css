@@ -1,0 +1,111 @@
+/* crunchy-plum Tailwind v4 @theme inline mapping. Import after tailwindcss and tokens.css. */
+
+@theme inline {
+	/* Surfaces */
+	--color-bg: var(--bg);
+	--color-bg-2: var(--bg-2);
+	--color-card: var(--card);
+	--color-code-bg: var(--code-bg);
+	--color-inline-code-bg: var(--inline-code-bg);
+	--color-pending-bg: var(--pending-bg);
+	--color-error-bg: var(--error-bg);
+
+	/* Inks and actions */
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-on-accent: var(--on-accent);
+	--color-cobalt: var(--cobalt);
+	--color-contrast-fg: var(--contrast-fg);
+	--color-warning: var(--warning);
+
+	/* Three border tiers */
+	--color-line: var(--line-c);
+	--color-line-muted: var(--line-muted);
+	--color-line-subtle: var(--line-subtle);
+
+	/* Two-token pastel accents (explicit -fill for bordered fills, -text for foreground inks) */
+	--color-coral-fill: var(--coral-fill);
+	--color-coral-text: var(--coral-text);
+
+	--color-butter-fill: var(--butter-fill);
+	--color-butter-text: var(--butter-text);
+
+	--color-mint-fill: var(--mint-fill);
+	--color-mint-text: var(--mint-text);
+
+	--color-sakura-fill: var(--sakura-fill);
+	--color-sakura-text: var(--sakura-text);
+
+	--color-peri-fill: var(--peri-fill);
+	--color-peri-text: var(--peri-text);
+
+	--color-violet-fill: var(--violet-fill);
+	--color-violet-text: var(--violet-text);
+
+	/* Diffs and syntax */
+	--color-diff-add: var(--diff-add);
+	--color-diff-del: var(--diff-del);
+	--color-syn-comment: var(--syn-comment);
+	--color-syn-keyword: var(--syn-keyword);
+	--color-syn-function: var(--syn-function);
+	--color-syn-string: var(--syn-string);
+	--color-syn-number: var(--syn-number);
+	--color-syn-type: var(--syn-type);
+	--color-syn-operator: var(--syn-operator);
+	--color-syn-property: var(--syn-property);
+
+	/* Shadows (Loud / Quiet vocabulary, plus brutal aliases) */
+	--shadow-loud: var(--shadow);
+	--shadow-loud-hover: var(--shadow-hover);
+	--shadow-loud-press: var(--shadow-press);
+	--shadow-loud-elevated: var(--shadow-elevated);
+	--shadow-quiet: var(--shadow-quiet);
+	--shadow-brutal: var(--shadow);
+	--shadow-brutal-hover: var(--shadow-hover);
+	--shadow-brutal-press: var(--shadow-press);
+	--shadow-brutal-elevated: var(--shadow-elevated);
+
+	/* Radii */
+	--radius-loud: var(--radius);
+	--radius-loud-sm: var(--radius-small);
+	--radius-loud-xs: var(--radius-xs);
+	--radius-brutal: var(--radius);
+	--radius-brutal-sm: var(--radius-small);
+	--radius-brutal-xs: var(--radius-xs);
+
+	/* Typography */
+	--font-display: var(--font-display);
+	--font-body: var(--font-body);
+	--font-sans: var(--font-body);
+	--font-mono: var(--font-mono);
+
+	/* Motion */
+	--ease-spring: var(--ease-spring);
+}
+
+/* Three-tier border utilities matching Loud, Quiet, and Hairline vocabulary. */
+@utility border-loud {
+	border: var(--border-loud);
+}
+
+@utility border-quiet {
+	border: var(--border-quiet);
+}
+
+@utility border-hairline {
+	border: var(--border-hairline);
+}
+
+/* Minimal base defaults when Tailwind Preflight replaces base.css. */
+@layer base {
+	body {
+		background-color: var(--bg);
+		color: var(--ink);
+		font-family: var(--font-body);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--cobalt);
+		outline-offset: 2px;
+	}
+}

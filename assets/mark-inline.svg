@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" role="img" aria-label="crunchy-plum mark">
+	<g stroke="var(--line-c, #ece4cd)" stroke-width="2" stroke-linejoin="round">
+		<circle cx="10" cy="12" r="7" fill="var(--coral-fill, #f2a28c)"/>
+		<polygon points="32,3.5 40.5,12 32,20.5 23.5,12" fill="var(--butter-fill, #f2d58c)"/>
+		<path d="M47 18.5 L54 5.5 L61 18.5 Z" fill="var(--peri-fill, #93a6ee)"/>
+	</g>
+</svg>

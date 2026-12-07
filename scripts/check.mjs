@@ -1,0 +1,606 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { bindThemeToggle, getPrePaintSnippet, THEME_COLORS } from "../js/theme.js";
+import { composeBundle, ROOT } from "./build.mjs";
+
+const ACCENTS = ["coral", "butter", "mint", "sakura", "peri", "violet"];
+const SYNTAX_ROLES = ["comment", "keyword", "function", "string", "number", "type", "operator", "property"];
+const MARKDOWN_ROLES = ["heading", "link", "code", "bullet", "quote"];
+const ANSI_SLOTS = [
+	"black",
+	"red",
+	"green",
+	"yellow",
+	"blue",
+	"magenta",
+	"cyan",
+	"white",
+	"brightBlack",
+	"brightRed",
+	"brightGreen",
+	"brightYellow",
+	"brightBlue",
+	"brightMagenta",
+	"brightCyan",
+	"brightWhite",
+];
+const WCAG_AA = 4.5;
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+
+const failures = [];
+
+function fail(message) {
+	failures.push(message);
+}
+
+function relativeLuminance(hex) {
+	const [r, g, b] = hex
+		.slice(1)
+		.match(/../g)
+		.map((pair) => {
+			const c = parseInt(pair, 16) / 255;
+			return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+		});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(hexA, hexB) {
+	const l1 = relativeLuminance(hexA);
+	const l2 = relativeLuminance(hexB);
+	return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function compositeSrgb(fgHex, pct, bgHex) {
+	const fg = fgHex
+		.slice(1)
+		.match(/../g)
+		.map((pair) => parseInt(pair, 16));
+	const bg = bgHex
+		.slice(1)
+		.match(/../g)
+		.map((pair) => parseInt(pair, 16));
+	const weight = pct / 100;
+	const mixed = fg.map((channel, i) => Math.round(channel * weight + bg[i] * (1 - weight)));
+	return `#${mixed.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function checkContrast(label, fg, bg, minRatio = WCAG_AA) {
+	if (!HEX_RE.test(fg) || !HEX_RE.test(bg)) {
+		fail(`${label}: invalid hex value (${fg} vs ${bg})`);
+		return null;
+	}
+	const ratio = contrastRatio(fg, bg);
+	if (ratio < minRatio) {
+		fail(`${label}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1 (requires >= ${minRatio}:1)`);
+	}
+	return ratio;
+}
+
+/**
+ * Extract custom property declarations from a CSS block body.
+ * @param {string} blockBody
+ * @returns {Map<string, string>}
+ */
+function parseDeclarations(blockBody) {
+	const map = new Map();
+	const stripped = blockBody.replace(/\/\*[\s\S]*?\*\//g, "");
+	const re = /(--[a-z0-9-]+)\s*:\s*([^;]+);/gi;
+	let match;
+	while ((match = re.exec(stripped)) !== null) {
+		map.set(match[1].toLowerCase(), match[2].trim().toLowerCase());
+	}
+	return map;
+}
+
+/**
+ * Extract the three scoped theme blocks from css/tokens.css:
+ * dark (:root), auto-light (@media prefers-color-scheme: light), and explicit light (:root[data-theme="light"]).
+ */
+function extractThemeScopes(tokensCss) {
+	const darkMatch = tokensCss.match(/:root\s*\{([\s\S]*?)\n\t\}/);
+	const autoLightMatch = tokensCss.match(
+		/@media\s*\(prefers-color-scheme:\s*light\)\s*\{\s*:root:not\(\[data-theme="dark"\]\)\s*\{([\s\S]*?)\n\t\t\}\s*\n\t\}/,
+	);
+	const explicitLightMatch = tokensCss.match(/:root\[data-theme="light"\]\s*\{([\s\S]*?)\n\t\}/);
+
+	if (!darkMatch) fail("css/tokens.css missing :root dark scope");
+	if (!autoLightMatch) fail('css/tokens.css missing @media (prefers-color-scheme: light) :root:not([data-theme="dark"]) scope');
+	if (!explicitLightMatch) fail('css/tokens.css missing :root[data-theme="light"] scope');
+
+	return {
+		dark: darkMatch ? parseDeclarations(darkMatch[1]) : new Map(),
+		autoLight: autoLightMatch ? parseDeclarations(autoLightMatch[1]) : new Map(),
+		explicitLight: explicitLightMatch ? parseDeclarations(explicitLightMatch[1]) : new Map(),
+	};
+}
+
+function assertScopeDecl(scopeName, scopeMap, prop, expectedHex) {
+	const actual = scopeMap.get(prop);
+	const want = expectedHex.toLowerCase();
+	if (actual !== want) {
+		fail(`css/tokens.css (${scopeName}) expected ${prop}: ${want}, got ${actual ?? "missing"}`);
+	}
+}
+
+function checkTokens() {
+	const tokensPath = join(ROOT, "tokens.json");
+	if (!existsSync(tokensPath)) {
+		fail("tokens.json is missing");
+		return null;
+	}
+	let tokens;
+	try {
+		tokens = JSON.parse(readFileSync(tokensPath, "utf8"));
+	} catch (err) {
+		fail(`tokens.json failed to parse: ${err.message}`);
+		return null;
+	}
+
+	const requiredGroups = ["color", "border", "shadow", "typography", "radius", "spacing", "motion"];
+	for (const group of requiredGroups) {
+		if (!tokens[group] || typeof tokens[group] !== "object") {
+			fail(`tokens.json missing top-level group: ${group}`);
+		}
+	}
+
+	for (const accent of ACCENTS) {
+		const entry = tokens.color?.accent?.[accent];
+		if (!entry) {
+			fail(`tokens.json missing color.accent.${accent}`);
+			continue;
+		}
+		for (const [sub, node] of [
+			["fill", entry.fill],
+			["text.dark", entry.text?.dark],
+			["text.light", entry.text?.light],
+		]) {
+			if (!node || node.$type !== "color" || !HEX_RE.test(node.$value ?? "")) {
+				fail(`tokens.json invalid color.accent.${accent}.${sub}`);
+			}
+		}
+	}
+
+	for (const mode of ["dark", "light"]) {
+		for (const slot of ANSI_SLOTS) {
+			const node = tokens.color?.ansi?.[mode]?.[slot];
+			if (!node || node.$type !== "color" || !HEX_RE.test(node.$value ?? "")) {
+				fail(`tokens.json invalid color.ansi.${mode}.${slot}`);
+			}
+		}
+	}
+
+	// Scope-aware verification of css/tokens.css against tokens.json
+	const tokensCss = readFileSync(join(ROOT, "css", "tokens.css"), "utf8");
+	const scopes = extractThemeScopes(tokensCss);
+
+	const checkThemeScope = (scopeName, scopeMap, mode) => {
+		const surf = tokens.color.surface[mode];
+		const ink = tokens.color.ink[mode];
+		const border = tokens.color.border[mode];
+		const syn = tokens.color.syntax[mode];
+		const md = tokens.color.markdown[mode];
+		const diff = tokens.color.diff[mode];
+
+		for (const key of ["bg", "bg-2", "card", "code-bg", "inline-code-bg", "pending-bg", "error-bg"]) {
+			assertScopeDecl(scopeName, scopeMap, `--${key}`, surf[key].$value);
+		}
+		assertScopeDecl(scopeName, scopeMap, "--ink", ink.primary.$value);
+		assertScopeDecl(scopeName, scopeMap, "--ink-2", ink.secondary.$value);
+		assertScopeDecl(scopeName, scopeMap, "--on-accent", ink["on-accent"].$value);
+		assertScopeDecl(scopeName, scopeMap, "--cobalt", ink.cobalt.$value);
+		assertScopeDecl(scopeName, scopeMap, "--contrast-fg", ink["contrast-fg"].$value);
+		assertScopeDecl(scopeName, scopeMap, "--warning", ink.warning.$value);
+
+		assertScopeDecl(scopeName, scopeMap, "--line-c", border.loud.$value);
+		assertScopeDecl(scopeName, scopeMap, "--line-muted", border.quiet.$value);
+		assertScopeDecl(scopeName, scopeMap, "--line-subtle", border.hairline.$value);
+
+		for (const accent of ACCENTS) {
+			if (mode === "dark") {
+				assertScopeDecl(scopeName, scopeMap, `--${accent}-fill`, tokens.color.accent[accent].fill.$value);
+			}
+			assertScopeDecl(scopeName, scopeMap, `--${accent}-text`, tokens.color.accent[accent].text[mode].$value);
+		}
+
+		for (const role of SYNTAX_ROLES) {
+			assertScopeDecl(scopeName, scopeMap, `--syn-${role}`, syn[role].$value);
+		}
+		for (const role of MARKDOWN_ROLES) {
+			assertScopeDecl(scopeName, scopeMap, `--md-${role}`, md[role].$value);
+		}
+		assertScopeDecl(scopeName, scopeMap, "--diff-add", diff.add.$value);
+		assertScopeDecl(scopeName, scopeMap, "--diff-del", diff.del.$value);
+	};
+
+	checkThemeScope("dark :root", scopes.dark, "dark");
+	checkThemeScope("light @media", scopes.autoLight, "light");
+	checkThemeScope('light [data-theme="light"]', scopes.explicitLight, "light");
+
+	return { tokens, scopes };
+}
+
+function checkTailwindAliases() {
+	const twCss = readFileSync(join(ROOT, "css", "tailwind.css"), "utf8");
+	for (const accent of ACCENTS) {
+		const bareRe = new RegExp(`--color-${accent}\\s*:`, "i");
+		if (bareRe.test(twCss)) {
+			fail(`css/tailwind.css exposes ambiguous bare color alias --color-${accent} (use -fill and -text only)`);
+		}
+		if (!twCss.includes(`--color-${accent}-fill:`)) {
+			fail(`css/tailwind.css missing --color-${accent}-fill`);
+		}
+		if (!twCss.includes(`--color-${accent}-text:`)) {
+			fail(`css/tailwind.css missing --color-${accent}-text`);
+		}
+	}
+}
+
+function checkBundleFreshness() {
+	const bundlePath = join(ROOT, "dist", "bundle.css");
+	if (!existsSync(bundlePath)) {
+		fail("dist/bundle.css is missing (run npm run build)");
+		return;
+	}
+	const actual = readFileSync(bundlePath, "utf8");
+	const { css: expected } = composeBundle(ROOT);
+	if (actual !== expected) {
+		fail("dist/bundle.css is stale compared to css/* sources (run npm run build)");
+	}
+}
+
+function checkExports() {
+	const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+	for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
+		if (typeof target !== "string") continue;
+		if (target.includes("*")) {
+			const dir = join(ROOT, target.replace(/\*.*$/, ""));
+			if (!existsSync(dir) || readdirSync(dir).length === 0) {
+				fail(`package.json export ${subpath} -> ${target} directory is missing or empty`);
+			}
+		} else if (!existsSync(join(ROOT, target))) {
+			fail(`package.json export ${subpath} -> ${target} does not exist`);
+		}
+	}
+}
+
+function checkNoStaticDotHtmlSinks() {
+	const forbidden = [
+		{ name: "innerHTML", re: /\.innerHTML\b/ },
+		{ name: "outerHTML", re: /\.outerHTML\b/ },
+		{ name: "insertAdjacentHTML", re: /\.insertAdjacentHTML\b/ },
+		{ name: "document.write", re: /\bdocument\.write\s*\(/ },
+	];
+
+	const filesToScan = [];
+	for (const dir of ["js", "preview"]) {
+		const full = join(ROOT, dir);
+		if (!existsSync(full)) continue;
+		for (const file of readdirSync(full)) {
+			if (file.endsWith(".js") || file.endsWith(".mjs") || file.endsWith(".html")) {
+				filesToScan.push(join(dir, file));
+			}
+		}
+	}
+
+	for (const rel of filesToScan) {
+		const content = readFileSync(join(ROOT, rel), "utf8");
+		for (const rule of forbidden) {
+			if (rule.re.test(content)) {
+				fail(`${rel} contains forbidden static dot-access HTML sink: ${rule.name}`);
+			}
+		}
+	}
+}
+
+function checkPreviewCspAndAssets() {
+	const html = readFileSync(join(ROOT, "preview", "index.html"), "utf8");
+	const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+	for (const match of scripts) {
+		const attrs = match[1];
+		const body = match[2].trim();
+		if (!/\bsrc\s*=/.test(attrs) || body.length > 0) {
+			fail("preview/index.html contains an inline <script> (breaks strict CSP script-src 'self')");
+		}
+	}
+	if (/<style\b/i.test(html)) {
+		fail("preview/index.html contains an inline <style> block (breaks strict CSP style-src 'self')");
+	}
+	if (/\sstyle\s*=/i.test(html)) {
+		fail("preview/index.html contains an inline style= attribute (breaks strict CSP style-src 'self')");
+	}
+	if (/<html[^>]*data-theme=/i.test(html)) {
+		fail("preview/index.html hard-codes data-theme on <html> (suppresses CSS prefers-color-scheme fallback)");
+	}
+
+	const assetsDir = join(ROOT, "assets");
+	for (const file of readdirSync(assetsDir)) {
+		if (!file.endsWith(".svg")) continue;
+		const content = readFileSync(join(assetsDir, file), "utf8");
+		const comments = [...content.matchAll(/<!--([\s\S]*?)-->/g)];
+		for (const c of comments) {
+			if (c[1].includes("--")) {
+				fail(`assets/${file} contains invalid XML double-hyphen inside comment`);
+			}
+		}
+		if ((file.startsWith("hero") || file === "specimen-preview.svg") && /<text\b/i.test(content)) {
+			fail(`assets/${file} contains <text> elements that degrade under GitHub <img> rendering`);
+		}
+	}
+}
+
+function checkThemeRuntimeRegressions() {
+	// 1. P0 regression: script breakout and line separator escaping in getPrePaintSnippet
+	const hostileKey = '</script><script>alert(1)</script>\u2028\u2029';
+	const snippet = getPrePaintSnippet(hostileKey);
+	if (snippet.includes("<")) {
+		fail("js/theme.js getPrePaintSnippet() leaves raw '<' unescaped");
+	}
+	if (snippet.includes("\u2028") || snippet.includes("\u2029")) {
+		fail("js/theme.js getPrePaintSnippet() leaves U+2028 or U+2029 unescaped");
+	}
+	if (!snippet.includes("\\u003c")) {
+		fail("js/theme.js getPrePaintSnippet() did not escape '<' as \\u003c");
+	}
+	try {
+		new Function(snippet);
+	} catch (err) {
+		fail(`js/theme.js getPrePaintSnippet() generated invalid JS: ${err.message}`);
+	}
+
+	// 2. P1 regression: storage throw on light system still resolves light and syncs meta[name="theme-color"]
+	const safeSnippet = getPrePaintSnippet("cp.test.key");
+	let metaContent = THEME_COLORS.dark;
+	const mockDoc = {
+		documentElement: { dataset: {} },
+		querySelector(selector) {
+			if (selector === 'meta[name="theme-color"]') {
+				return {
+					setAttribute(name, value) {
+						if (name === "content") metaContent = value;
+					},
+				};
+			}
+			return null;
+		},
+	};
+	const throwingStorage = {
+		getItem() {
+			throw new Error("SecurityError: storage blocked");
+		},
+	};
+	const lightMatchMedia = () => ({ matches: true });
+	const runPrepaint = new Function("localStorage", "matchMedia", "document", safeSnippet);
+	runPrepaint(throwingStorage, lightMatchMedia, mockDoc);
+	if (mockDoc.documentElement.dataset.theme !== "light") {
+		fail(`getPrePaintSnippet() failed light system fallback on storage throw (got ${mockDoc.documentElement.dataset.theme})`);
+	}
+	if (metaContent !== THEME_COLORS.light) {
+		fail(`getPrePaintSnippet() failed to sync meta theme-color to ${THEME_COLORS.light} (got ${metaContent})`);
+	}
+
+	// 3. P1 & P2 regression: bindThemeToggle calls onChange on init and keeps stable toggle accessible name
+	const attrs = new Map();
+	let clickHandler = null;
+	const mockToggle = {
+		setAttribute(k, v) {
+			attrs.set(k, v);
+		},
+		addEventListener(type, fn) {
+			if (type === "click") clickHandler = fn;
+		},
+		removeEventListener() {
+			clickHandler = null;
+		},
+	};
+	const mockMeta = {
+		content: THEME_COLORS.dark,
+		setAttribute(k, v) {
+			if (k === "content") this.content = v;
+		},
+	};
+	const observed = [];
+	const bound = bindThemeToggle({
+		storageKey: "cp.test.key",
+		root: mockDoc.documentElement,
+		toggleEl: mockToggle,
+		metaEl: mockMeta,
+		onChange(theme) {
+			observed.push(theme);
+		},
+	});
+	if (bound.theme !== "light" || observed[0] !== "light") {
+		fail("bindThemeToggle() did not preserve pre-painted theme or invoke onChange on init");
+	}
+	if (attrs.get("aria-label") !== "Light theme" || attrs.get("aria-pressed") !== "true") {
+		fail(`bindThemeToggle() wrong initial toggle semantics: label=${attrs.get("aria-label")} pressed=${attrs.get("aria-pressed")}`);
+	}
+	clickHandler?.();
+	if (observed[1] !== "dark" || attrs.get("aria-label") !== "Light theme" || attrs.get("aria-pressed") !== "false") {
+		fail("bindThemeToggle() toggle click did not keep stable label and flip aria-pressed");
+	}
+	if (mockMeta.content !== THEME_COLORS.dark) {
+		fail("bindThemeToggle() toggle click did not sync meta theme-color");
+	}
+	bound.destroy();
+}
+
+function checkDiffMixInScope(scopeName, scopeMap, mode, tokens) {
+	const codeBg = tokens.color.surface[mode]["code-bg"].$value;
+	const ink = tokens.color.ink[mode].primary.$value;
+	const diffAdd = tokens.color.diff[mode].add.$value;
+	const diffDel = tokens.color.diff[mode].del.$value;
+
+	const mixRe = /^color-mix\(in srgb,\s*(#[0-9a-f]{6})\s+(\d+(?:\.\d+)?)%,\s*var\(--code-bg\)\)$/i;
+
+	for (const [prop, fgHex, label] of [
+		["--diff-add-bg", diffAdd, `${scopeName} diff-add`],
+		["--diff-del-bg", diffDel, `${scopeName} diff-del`],
+	]) {
+		const raw = scopeMap.get(prop);
+		const m = raw?.match(mixRe);
+		if (!m) {
+			fail(`${scopeName}: unable to parse ${prop} color-mix declaration (${raw ?? "missing"})`);
+			continue;
+		}
+		const composited = compositeSrgb(m[1], Number(m[2]), codeBg);
+		checkContrast(`${label} fg vs composited bg`, fgHex, composited);
+		checkContrast(`${label} primary ink vs composited bg`, ink, composited);
+	}
+}
+
+function checkAllContrasts(tokens, scopes) {
+	const darkSurf = tokens.color.surface.dark;
+	const lightSurf = tokens.color.surface.light;
+	const darkInk = tokens.color.ink.dark;
+	const lightInk = tokens.color.ink.light;
+	const onAccent = darkInk["on-accent"].$value;
+
+	const summary = [];
+
+	for (const accent of ACCENTS) {
+		const spec = tokens.color.accent[accent];
+		const fill = spec.fill.$value;
+		const darkText = spec.text.dark.$value;
+		const lightText = spec.text.light.$value;
+
+		const rFill = checkContrast(`${accent} fill vs on-accent`, onAccent, fill);
+		const rDarkBg = checkContrast(`${accent} dark text vs dark bg`, darkText, darkSurf.bg.$value);
+		const rDarkBg2 = checkContrast(`${accent} dark text vs dark bg-2`, darkText, darkSurf["bg-2"].$value);
+		const rDarkCard = checkContrast(`${accent} dark text vs dark card`, darkText, darkSurf.card.$value);
+
+		const rLightBg = checkContrast(`${accent} light text vs light bg`, lightText, lightSurf.bg.$value);
+		const rLightBg2 = checkContrast(`${accent} light text vs light bg-2`, lightText, lightSurf["bg-2"].$value);
+		const rLightCard = checkContrast(`${accent} light text vs light card`, lightText, lightSurf.card.$value);
+
+		summary.push(
+			`  ${accent.padEnd(7)} fill=${rFill?.toFixed(2)}:1 | dark-text=[${rDarkBg?.toFixed(2)}, ${rDarkBg2?.toFixed(2)}, ${rDarkCard?.toFixed(2)}] | light-text=[${rLightBg?.toFixed(2)}, ${rLightBg2?.toFixed(2)}, ${rLightCard?.toFixed(2)}]`,
+		);
+	}
+
+	// Primary inks, muted inks, and cobalt primary buttons on all three surfaces
+	for (const [mode, surf, ink] of [
+		["dark", darkSurf, darkInk],
+		["light", lightSurf, lightInk],
+	]) {
+		for (const sKey of ["bg", "bg-2", "card"]) {
+			checkContrast(`${mode} ink vs ${sKey}`, ink.primary.$value, surf[sKey].$value);
+			checkContrast(`${mode} ink-2 vs ${sKey}`, ink.secondary.$value, surf[sKey].$value);
+		}
+		checkContrast(`${mode} cobalt vs contrast-fg`, ink["contrast-fg"].$value, ink.cobalt.$value);
+
+		// All 8 syntax tokens vs code-bg
+		for (const role of SYNTAX_ROLES) {
+			checkContrast(`${mode} syntax.${role} vs code-bg`, tokens.color.syntax[mode][role].$value, surf["code-bg"].$value);
+		}
+
+		// Markdown tokens
+		const md = tokens.color.markdown[mode];
+		for (const role of ["heading", "link", "bullet", "quote"]) {
+			checkContrast(`${mode} markdown.${role} vs bg`, md[role].$value, surf.bg.$value);
+			checkContrast(`${mode} markdown.${role} vs card`, md[role].$value, surf.card.$value);
+		}
+		checkContrast(`${mode} markdown.code vs inline-code-bg`, md.code.$value, surf["inline-code-bg"].$value);
+
+		// 16-slot ANSI foreground contrast against terminal canvas
+		const skipSlot = mode === "dark" ? "black" : "brightWhite";
+		for (const slot of ANSI_SLOTS) {
+			if (slot === skipSlot) continue;
+			checkContrast(`${mode} ansi.${slot} vs bg`, tokens.color.ansi[mode][slot].$value, surf.bg.$value);
+		}
+	}
+
+	// Composited diff contrast across dark and both light CSS branches
+	checkDiffMixInScope("dark :root", scopes.dark, "dark", tokens);
+	checkDiffMixInScope("light @media", scopes.autoLight, "light", tokens);
+	checkDiffMixInScope('light [data-theme="light"]', scopes.explicitLight, "light", tokens);
+
+	// Copy button inset focus ring override check
+	const syntaxCss = readFileSync(join(ROOT, "css", "syntax.css"), "utf8");
+	if (
+		!/\.md-copy\[data-copied="true"\]:focus-visible[\s\S]*?outline-color:\s*var\(--on-accent\)/m.test(syntaxCss) ||
+		!/\.md-copy\[data-copied="error"\]:focus-visible[\s\S]*?outline-color:\s*var\(--on-accent\)/m.test(syntaxCss)
+	) {
+		fail("css/syntax.css missing --on-accent inset focus ring override for .md-copy result states");
+	}
+	checkContrast("copy focus ring on mint fill", onAccent, tokens.color.accent.mint.fill.$value);
+	checkContrast("copy focus ring on coral fill", onAccent, tokens.color.accent.coral.fill.$value);
+
+	return summary;
+}
+
+function checkDocsHygiene() {
+	for (const rel of ["README.md", "PRINCIPLES.md"]) {
+		const path = join(ROOT, rel);
+		if (!existsSync(path)) {
+			fail(`${rel} is missing`);
+			continue;
+		}
+		const content = readFileSync(path, "utf8");
+		if (content.includes("\u2014")) {
+			fail(`${rel} contains an em dash`);
+		}
+		// Check for semicolons outside fenced and inline code blocks
+		const withoutFenced = content.replace(/```[\s\S]*?```/g, "");
+		const withoutInline = withoutFenced.replace(/`[^`]*`/g, "");
+		if (withoutInline.includes(";")) {
+			fail(`${rel} contains a semicolon outside code blocks`);
+		}
+	}
+}
+
+function checkThemesAligned(tokens) {
+	const mermaidPath = join(ROOT, "themes", "mermaid.json");
+	try {
+		const mermaid = JSON.parse(readFileSync(mermaidPath, "utf8"));
+		for (const mode of ["dark", "light"]) {
+			if (mermaid[mode]?.themeVariables?.background !== tokens.color.surface[mode].bg.$value) {
+				fail(`themes/mermaid.json ${mode}.themeVariables.background does not match tokens.json`);
+			}
+		}
+	} catch (err) {
+		fail(`themes/mermaid.json failed to parse: ${err.message}`);
+	}
+
+	for (const mode of ["dark", "light"]) {
+		const ghosttyPath = join(ROOT, "themes", `ghostty-${mode}`);
+		const txt = readFileSync(ghosttyPath, "utf8").toLowerCase();
+		ANSI_SLOTS.forEach((slot, idx) => {
+			const expected = `palette = ${idx}=${tokens.color.ansi[mode][slot].$value.toLowerCase()}`;
+			if (!txt.includes(expected)) {
+				fail(`themes/ghostty-${mode} missing expected ${expected}`);
+			}
+		});
+	}
+}
+
+const tokenResult = checkTokens();
+checkTailwindAliases();
+checkBundleFreshness();
+checkExports();
+checkNoStaticDotHtmlSinks();
+checkPreviewCspAndAssets();
+checkThemeRuntimeRegressions();
+checkDocsHygiene();
+if (tokenResult) checkThemesAligned(tokenResult.tokens);
+const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
+
+if (failures.length > 0) {
+	console.error("crunchy-plum check FAILED:");
+	for (const msg of failures) {
+		console.error(`  - ${msg}`);
+	}
+	process.exit(1);
+}
+
+console.log("crunchy-plum check PASSED:");
+console.log("  - tokens.json valid and aligned scope-by-scope with css/tokens.css (dark, auto-light, explicit-light)");
+console.log("  - css/tailwind.css exposes explicit -fill and -text tokens only (zero ambiguous bare pastel aliases)");
+console.log("  - dist/bundle.css matches fresh build");
+console.log("  - package.json subpath exports resolved");
+console.log("  - no static dot-access HTML sinks (.innerHTML/.outerHTML/.insertAdjacentHTML/document.write) in js/ or preview/");
+console.log("  - preview/index.html passes strict CSP checks (zero inline scripts, style tags, or style attributes) and SVG assets are valid XML with zero <text> fallback risk");
+console.log("  - js/theme.js regressions passed (pre-paint < / U+2028 / U+2029 escaping, storage-throw fallback, theme-color sync, onChange on init, stable toggle label)");
+console.log("  - WCAG AA contrast (>= 4.5:1) verified across all 6 pastel pairs, primary/muted inks, cobalt buttons, 16 syntax roles, 10 markdown roles, composited diffs, copy focus rings, and 30 ANSI foreground slots:");
+for (const line of contrastLines) {
+	console.log(line);
+}

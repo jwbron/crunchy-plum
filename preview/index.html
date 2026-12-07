@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="theme-color" content="#251e37">
+		<meta name="color-scheme" content="dark light">
+		<title>crunchy-plum · Design Language Specimen</title>
+		<link rel="icon" href="../assets/mark-icon.svg" type="image/svg+xml">
+		<script src="./prepaint.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=Unbounded:wght@500;700;800&amp;display=swap">
+		<link rel="stylesheet" href="../dist/bundle.css">
+		<link rel="stylesheet" href="./preview.css">
+		<script src="./preview.js" defer></script>
+	</head>
+	<body>
+		<header class="topbar spec-nav">
+			<a class="brand" href="#top" id="brand-lockup">
+				<span id="nav-mark-slot"></span>
+				<span class="brand-name">crunchy-plum</span>
+			</a>
+			<nav class="spec-nav-links" aria-label="Specimen sections">
+				<a class="spec-nav-link" href="#borders">Borders</a>
+				<a class="spec-nav-link" href="#contrast">Pastels</a>
+				<a class="spec-nav-link" href="#palette">Surfaces</a>
+				<a class="spec-nav-link" href="#components">Components</a>
+				<a class="spec-nav-link" href="#syntax">Syntax</a>
+				<a class="spec-nav-link" href="#marks">Marks</a>
+			</nav>
+			<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Light theme" aria-pressed="false">
+				<span class="half-disc" aria-hidden="true"></span>
+			</button>
+		</header>
+
+		<main class="spec-main" id="top">
+			<section class="card-loud spec-hero">
+				<button type="button" class="hero-stage-trigger" id="hero-mark-btn" aria-label="Replay geometric mark hop">
+					<span id="hero-mark-slot"></span>
+				</button>
+				<h1 class="display">Press loud. Read quiet. Scan hairline.</h1>
+				<p>
+					Crunchy borders belong on things you press. Quiet borders belong on things you read.
+				</p>
+				<div class="spec-hero-actions">
+					<button type="button" class="btn btn-approve" id="hero-press-btn">Press this Loud button</button>
+					<a class="btn" href="#contrast">Inspect WCAG AA pastels</a>
+				</div>
+				<div class="spec-row">
+					<span class="pill" data-tone="mint" id="active-theme-pill">theme: dark</span>
+					<span class="pill" data-tone="butter">2.5px ink · zero blur</span>
+					<span class="pill" data-tone="violet">zero dependencies</span>
+				</div>
+			</section>
+
+			<!-- 1. Three-Tier Border Restraint (lead with the signature idea) -->
+			<section class="spec-section" id="borders">
+				<div class="spec-section-head">
+					<h2 class="display">Three-Tier Border Restraint</h2>
+					<p>Reserve loud ink strokes for primary controls so dense reading stays calm</p>
+				</div>
+				<div class="spec-grid-3">
+					<article class="card-loud">
+						<div class="card-head">
+							<h3 class="card-title">Tier 1 · Loud</h3>
+							<span class="pill" data-tone="coral">1S + 1.2S</span>
+						</div>
+						<p class="text-muted">Solid 2.5px <code>--line-c</code> border and 3px hard offset shadow. Used for primary actions, hero cards, modals, and banners.</p>
+						<div class="card-foot">
+							<button type="button" class="btn btn-small btn-primary">Primary Action</button>
+						</div>
+					</article>
+
+					<article class="card-quiet">
+						<div class="card-head">
+							<h3 class="card-title">Tier 2 · Quiet</h3>
+							<span class="pill" data-tone="neutral">0.6S muted</span>
+						</div>
+						<p class="text-muted">Muted 1.5px <code>--line-muted</code> border with no loud shadow. Used for static cards, disclosures, and fenced code blocks.</p>
+						<div class="card-foot">
+							<span class="mono text-peri spec-token-label">--border-quiet</span>
+						</div>
+					</article>
+
+					<article class="card-hairline">
+						<div class="card-head">
+							<h3 class="card-title">Tier 3 · Hairline</h3>
+							<span class="pill" data-tone="neutral">0.4S subtle</span>
+						</div>
+						<p class="text-muted">Subtle 1px <code>--line-subtle</code> divider with zero shadow. Built for dense tables, inline code, and list rows.</p>
+						<div class="md-table-wrap spec-table-flush">
+							<table>
+								<thead>
+									<tr>
+										<th>Tier</th>
+										<th>Ratio</th>
+										<th>Web (S = 2.5px)</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>Loud</td>
+										<td class="mono">1.0S</td>
+										<td class="mono">2.5px + 3px</td>
+									</tr>
+									<tr>
+										<td>Quiet</td>
+										<td class="mono">0.6S</td>
+										<td class="mono">1.5px</td>
+									</tr>
+									<tr>
+										<td>Hairline</td>
+										<td class="mono">0.4S</td>
+										<td class="mono">1px</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<!-- 2. Two-Token WCAG AA Pastel Contrast System -->
+			<section class="spec-section" id="contrast">
+				<div class="spec-section-head">
+					<h2 class="display">Two-Token WCAG AA Pastels</h2>
+					<p>Fills take #261d38 plum ink (6.79:1 to 11.16:1). Text takes its own AA token (4.85:1 minimum in both themes).</p>
+				</div>
+				<div class="spec-grid-3" id="accent-matrix"></div>
+			</section>
+
+			<!-- 3. Surfaces, Inks, and Borders -->
+			<section class="spec-section" id="palette">
+				<div class="spec-section-head">
+					<h2 class="display">Surfaces, Inks, and Borders</h2>
+					<p>Warm plum-ink dark canvas paired with lavender-paper light surfaces and three border inks</p>
+				</div>
+				<div class="spec-grid-surfaces">
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-bg">canvas</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Primary Canvas</span>
+							<span class="swatch-var">--bg</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-bg-2">chrome</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Secondary Chrome</span>
+							<span class="swatch-var">--bg-2</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-card">elevated</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Card Surface</span>
+							<span class="swatch-var">--card</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-code-bg">recess</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Code Recess</span>
+							<span class="swatch-var">--code-bg</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-ink">primary</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Primary Ink</span>
+							<span class="swatch-var">--ink</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-ink-2">muted</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Secondary Ink</span>
+							<span class="swatch-var">--ink-2</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-cobalt">primary cta</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Cobalt Action</span>
+							<span class="swatch-var">--cobalt</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-line-c">loud ink</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Loud Border</span>
+							<span class="swatch-var">--line-c</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-line-muted">quiet ink</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Quiet Border</span>
+							<span class="swatch-var">--line-muted</span>
+						</div>
+					</div>
+					<div class="swatch-tile">
+						<div class="swatch-chip swatch-line-subtle">hairline</div>
+						<div class="swatch-meta">
+							<span class="swatch-name">Hairline Divider</span>
+							<span class="swatch-var">--line-subtle</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 4. Components -->
+			<section class="spec-section" id="components">
+				<div class="spec-section-head">
+					<h2 class="display">Interactive Components</h2>
+					<p>Spring hover lift, 50ms press collapse, 44px touch targets, and native modal dialogs</p>
+				</div>
+				<div class="spec-grid-2">
+					<div class="card spec-stack">
+						<h3 class="card-title">Buttons and Semantic Status</h3>
+						<div class="spec-row">
+							<button type="button" class="btn">Default</button>
+							<button type="button" class="btn btn-primary">Primary</button>
+							<button type="button" class="btn btn-approve">Approve</button>
+							<button type="button" class="btn btn-deny">Deny</button>
+							<button type="button" class="btn btn-warn">Caution</button>
+							<button type="button" class="btn" disabled>Disabled</button>
+						</div>
+						<div class="spec-row">
+							<span class="badge" data-tone="mint">ready</span>
+							<span class="badge" data-tone="peri" data-live="true">running</span>
+							<span class="badge" data-tone="butter">warning</span>
+							<span class="badge" data-tone="coral">error</span>
+							<span class="badge" data-tone="violet">starting</span>
+							<span class="badge" data-tone="sakura">highlight</span>
+							<kbd class="kbd">⌘ K</kbd>
+						</div>
+						<div class="spec-row">
+							<button type="button" class="btn btn-small btn-peri" id="open-sheet-btn">Open Dialog Sheet</button>
+							<button type="button" class="btn btn-small btn-violet" id="open-drawer-btn">Open Modal Drawer</button>
+							<button type="button" class="btn btn-small btn-sakura" id="show-toast-btn">Trigger Toast</button>
+						</div>
+					</div>
+
+					<div class="card spec-stack">
+						<h3 class="card-title">Inputs, Banners, and Disclosures</h3>
+						<div>
+							<label class="field-label" for="demo-input">Monospace Field</label>
+							<input id="demo-input" class="text-input" type="text" value="crunchy-plum --theme=dark">
+						</div>
+						<div class="banner" data-tone="butter" role="status">
+							<span class="banner-text">Tactile status banner with #261d38 ink on pastel butter.</span>
+							<button type="button" class="btn btn-small" id="cycle-banner-btn">Cycle Tone</button>
+						</div>
+						<details class="disclosure">
+							<summary>Quiet Disclosure Container</summary>
+							<div class="disclosure-body text-muted">
+								Uses a 1.5px muted stroke and rotates the chevron smoothly on open while honoring <code>prefers-reduced-motion</code>.
+							</div>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<!-- 5. Prose, Syntax & Diff -->
+			<section class="spec-section" id="syntax">
+				<div class="spec-section-head">
+					<h2 class="display">Prose, Syntax, and Diffs</h2>
+					<p>Pastels are for fills you can touch. Kanagawa inks are for type on the code recess.</p>
+				</div>
+				<div class="card prose">
+					<h3>Editorial Markdown Surface</h3>
+					<p>
+						Reading prose sits calmly without loud chrome, using <code class="md-inline-code">Monaspace Neon</code> for inline tokens and
+						<a class="md-link" href="#syntax">accessible Kanagawa links</a> across both themes.
+					</p>
+					<blockquote>
+						Crunchy borders belong on things you press. Quiet borders belong on things you read.
+					</blockquote>
+					<div class="md-code">
+						<div class="md-code-bar">
+							<span class="md-code-lang">tokens.ts</span>
+							<button type="button" class="md-copy" id="demo-copy-btn">Copy</button>
+						</div>
+						<pre class="md-pre" id="demo-code"><span class="tok-comment">// Two-token pastel pairing guarantees WCAG AA in both themes</span>
+<span class="tok-keyword">export const</span> <span class="tok-function">accentPair</span> = (<span class="tok-property">name</span>: <span class="tok-type">Accent</span>) <span class="tok-operator">=&gt;</span> ({
+	<span class="tok-property">fill</span>: <span class="tok-string">`var(--${name}-fill)`</span>,
+	<span class="tok-property">text</span>: <span class="tok-string">`var(--${name}-text)`</span>,
+	<span class="tok-property">minContrast</span>: <span class="tok-number">4.5</span>,
+});</pre>
+					</div>
+					<pre class="code" aria-label="Unified diff specimen"><span class="ln ln-file">--- a/css/tokens.css</span>
+<span class="ln ln-file">+++ b/css/tokens.css</span>
+<span class="ln ln-hunk">@@ -42,2 +42,3 @@</span>
+<span class="ln ln-del">- --mint-text: #9fd6c0;</span>
+<span class="ln ln-add">+ --mint-fill: #9fd6c0;</span>
+<span class="ln ln-add">+ --mint-text: #1a6b60; /* 4.85:1 to 6.07:1 on light surfaces */</span></pre>
+				</div>
+			</section>
+
+			<!-- 6. Geometric Marks & Motion -->
+			<section class="spec-section" id="marks">
+				<div class="spec-section-head">
+					<h2 class="display">Geometric Marks and Motion</h2>
+					<p>Coral circle, butter diamond, peri triangle rendered via pure createElementNS</p>
+				</div>
+				<div class="spec-grid-3">
+					<div class="card mark-stage-box">
+						<div class="brand inline-demo-trigger" id="inline-demo-brand">
+							<span id="inline-mark-demo"></span>
+							<span class="brand-name">hover to hop</span>
+						</div>
+						<p class="text-muted mark-caption">64x24 inline lockup mark with staggered spring hops on pointer hover.</p>
+					</div>
+					<div class="card mark-stage-box">
+						<div id="working-mark-demo"></div>
+						<p class="text-muted mark-caption">64x28 busy trio. Switches to a calm opacity step under reduced motion.</p>
+						<button type="button" class="btn btn-small" id="pause-motion-btn" aria-pressed="false">Pause motion</button>
+					</div>
+					<div class="card mark-stage-box">
+						<div id="hero-mark-demo"></div>
+						<p class="text-muted mark-caption">184x88 hero lockup hops once on load (add .is-looping to loop).</p>
+						<button type="button" class="btn btn-small" id="replay-hero-demo-btn">Replay hop</button>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Interactive native dialog sheet -->
+		<dialog class="sheet" id="demo-sheet" aria-labelledby="sheet-title">
+			<div class="sheet-head">
+				<h2 class="display overlay-title" id="sheet-title">Native Dialog Sheet</h2>
+				<button type="button" class="icon-btn" id="close-sheet-btn" aria-label="Close dialog">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+				</button>
+			</div>
+			<p class="text-muted">Built on native <code>&lt;dialog class="sheet"&gt;</code> with a 2.5px ink border and elevated 5px hard shadow.</p>
+			<div class="sheet-status">Focus management, Escape dismissal, and top-layer backdrop come free from the browser.</div>
+			<div class="sheet-actions">
+				<button type="button" class="btn btn-small" id="cancel-sheet-btn">Cancel</button>
+				<button type="button" class="btn btn-small btn-approve" id="confirm-sheet-btn">Confirm</button>
+			</div>
+		</dialog>
+
+		<!-- Interactive native modal dialog drawer -->
+		<dialog class="drawer" id="demo-drawer" aria-labelledby="drawer-title">
+			<div class="drawer-head">
+				<h2 class="display overlay-title" id="drawer-title">Modal Slide-Over Drawer</h2>
+				<button type="button" class="icon-btn" id="close-drawer-btn" aria-label="Close drawer">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+				</button>
+			</div>
+			<p class="text-muted overlay-copy">Native modal <code>&lt;dialog class="drawer"&gt;</code> with a 5px 0 0 edge shadow, automatic focus trapping, Escape dismissal, and focus restoration.</p>
+			<div class="spec-stack">
+				<span class="pill" data-tone="mint">native modal dialog</span>
+				<span class="pill" data-tone="peri">strict CSP safe</span>
+				<span class="pill" data-tone="butter">44px hit targets</span>
+			</div>
+		</dialog>
+
+		<!-- Interactive toast -->
+		<div class="toast" id="demo-toast" role="status" hidden></div>
+	</body>
+</html>
