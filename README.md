@@ -23,9 +23,9 @@ Soft, squishy plum surfaces, powdery pastels, and rubbery springs colliding with
 
 ## Motion
 
-### Fast to click, soft to arrive
+### Hard surface, soft touch (fast to click, soft to arrive)
 
-Matte surfaces with the warmth of **ceramic, eggshell paint, cotton paper, and textiles**, paired with the **weighted, long-travel actuation of a precision-machined button**: tactile, firm, and crisp, with a cushioned give from its tolerance. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+**Hard surface, soft touch.** Matte surfaces with the warmth of **ceramic, eggshell paint, cotton paper, and textiles**, paired with the **weighted, long-travel actuation of a precision-machined button**: tactile, firm, and crisp, with a cushioned give from its tolerance. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
 
 - **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel into the collapsed hard shadow rather than a harsh teleport.
 - **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`) using a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring`, so prompts glide up and cards settle without feeling harsh or frantic.
