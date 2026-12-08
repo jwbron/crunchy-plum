@@ -1492,7 +1492,6 @@
 	width: min(340px, 100%);
 	padding: 8px 12px 12px;
 	color: var(--ink);
-	font-variant-numeric: tabular-nums;
 }
 
 .pf-nf p {

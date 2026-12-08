@@ -22,46 +22,64 @@
 
 <p align="center"><a href="https://jwbron.github.io/crunchy-plum/portfolio/"><strong>Open the live catalogue of works</strong></a> · <a href="https://jwbron.github.io/crunchy-plum/preview/">Component specimen</a></p>
 
-Eight plates, one language. Each plate is a single artifact labeled with the asymmetry it spends, from Level 1 (always on) to Level 3 (one provocation per page). Screenshots follow your GitHub theme. The live catalogue has a dark and light toggle.
+Twelve plates, one language, all for a fictional deploy tool called Dispatch. Each plate is labeled with the asymmetry it spends, and the whole catalogue spends exactly one Level 3 provocation. Screenshots follow your GitHub theme. The live catalogue has a dark and light toggle.
 
-### 01 · Kiln, landing page · Level 3 Provocation
+### 01 · Landing page · Level 2 Accent
 
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Kiln landing page: big Unbounded headline, glazed buttons, and a receipt card seated on a stacked butter tile with a coral sticker"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Dispatch landing page: big Unbounded headline, speckled buttons, and a release card with one coral sticker"></picture></a>
 
-Big type and one stacked butter tile do all the shouting. A single coral sticker is the only accent. Copy and controls stay on calm, square-set ground.
+Big type does the talking. A single coral sticker on the release card is the one accent. Copy and controls stay on calm, square-set ground.
 
-### 02 · Kiln, firing dashboard · Level 1 Signature
+### 02 · Deploys dashboard · Level 1 Signature
 
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Kiln dashboard: topbar, status badges, an instrument panel bar chart with pastel strokes, Quiet stat cards and a hairline table"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Dispatch deploys dashboard: status badges, an instrument panel bar chart with a daily counts table, Quiet stat cards and a hairline table"></picture></a>
 
-The app spends nothing beyond Level 1. One Loud instrument panel, glazed controls, Quiet stat cards, and a hairline table. Restraint is what lets the landing page shout.
+The app spends nothing beyond Level 1. One Loud instrument panel, speckled controls, Quiet stat cards, and a hairline table.
 
-### 03 · Essay and 04 · Title slide · Level 2 Accent and Level 1 Signature
-
-<p>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-03"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-03-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-03-light.png"><img src="./docs/portfolio/plate-03-dark.png" alt="Essay On laser-cut porcelain: a plain reading column with one sweep-corner pull quote set off the measure" width="49%"></picture></a>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-04"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-04-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-04-light.png"><img src="./docs/portfolio/plate-04-dark.png" alt="16:9 title slide: Cold builds, fired in seconds, with one focal Loud card and the triad bottom-left" width="49%"></picture></a>
-</p>
-
-Swiss calm for the reading column, with the sweep-corner pull quote as its one accent. The slide carries one focal Loud card, the triad at clearspace, and a lot of air.
-
-### 05 · Mobile and 06 · Poster · Level 2 Accent and Level 3 Provocation
+### 03 · Essay and 04 · Title slide
 
 <p>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-05"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-05-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-05-light.png"><img src="./docs/portfolio/plate-05-dark.png" alt="Kiln mobile screen in a tilted phone frame with a glazed banner and a glazed ship button" width="49%"></picture></a>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-06"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-06-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-06-light.png"><img src="./docs/portfolio/plate-06-dark.png" alt="Exhibition poster Porcelain, Cut: a coral circle bleeds off the top-right corner and the title runs into it on paper plates" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-03"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-03-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-03-light.png"><img src="./docs/portfolio/plate-03-dark.png" alt="Essay The case for boring deploys: a plain reading column with one sweep-corner pull quote" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-04"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-04-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-04-light.png"><img src="./docs/portfolio/plate-04-dark.png" alt="16:9 title slide Deploys in 40 seconds, with one focal Loud card reading 38.4 s and the triad bottom-left" width="49%"></picture></a>
 </p>
 
-The handset is a Loud tile with the signature cut, and it takes the single tilt, set down on the mat like an object. On the poster a coral circle bleeds off the corner and the title runs straight into it, each word on a paper plate so the type keeps full contrast.
+Swiss calm for the reading column, with the sweep-corner pull quote as its one accent (Level 2). The slide carries one focal Loud card and a lot of air (Level 1).
 
-### 07 · Terminal and 08 · Stationery · Level 1 Signature and Level 2 Accent
+### 05 · Mobile release and 06 · Poster
 
 <p>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-07"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-07-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-07-light.png"><img src="./docs/portfolio/plate-07-dark.png" alt="Ghostty terminal window using all 16 crunchy-plum ANSI slots" width="49%"></picture></a>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-08"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-08-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-08-light.png"><img src="./docs/portfolio/plate-08-dark.png" alt="Business card with the signature cut beside a perforated ticket with a butter stub" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-05"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-05-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-05-light.png"><img src="./docs/portfolio/plate-05-dark.png" alt="Dispatch mobile release screen in a phone frame with a speckled banner and a promote button" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-06"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-06-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-06-light.png"><img src="./docs/portfolio/plate-06-dark.png" alt="Poster Boring Ops: a coral circle bleeds off the top-right corner and the title runs into it on paper plates" width="49%"></picture></a>
 </p>
 
-Every terminal swatch and colored word is a slot from `tokens.json` `color.ansi`, the same values shipped in the Ghostty themes. The business card is a Level 1 tile, and the ticket is its one accent.
+The handset is a Loud frame with the signature cut, set square on the mat (Level 1). The poster is the catalogue's only Level 3: a coral circle bleeds off the corner and the title runs into it, each word on a paper plate so the type keeps full contrast.
+
+### 07 · Terminal and 08 · Stationery
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-07"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-07-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-07-light.png"><img src="./docs/portfolio/plate-07-dark.png" alt="Ghostty terminal window running dispatch deploy, using all 16 crunchy-plum ANSI slots" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-08"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-08-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-08-light.png"><img src="./docs/portfolio/plate-08-dark.png" alt="Business card with the signature cut beside a perforated ticket for the Boring Ops meetup" width="49%"></picture></a>
+</p>
+
+Every terminal swatch and colored word is a slot from `tokens.json` `color.ansi` (Level 1). The business card is a Level 1 tile, and the meetup ticket is its one accent (Level 2).
+
+### Deadpan series, plates 09 to 12
+
+A playful, almost child-friendly frame around dead-serious content. Every number is exact and is the most precise thing on its plate. Each plate gets exactly one kid-coded element, and everything else stays Level 1.
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-09"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-09-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-09-light.png"><img src="./docs/portfolio/plate-09-dark.png" alt="Plan Facts label for the Dispatch Team plan in the Nutrition Facts format, with a tilted new plan sticker" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-10"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-10-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-10-light.png"><img src="./docs/portfolio/plate-10-dark.png" alt="Incident postmortem for deploy failures in eu-west-2 with second-precise UTC timestamps and chunky geometric timeline markers" width="49%"></picture></a>
+</p>
+
+**09 Plan facts.** The real label structure with a % Daily Value column of exact plan quotas. One tilted sticker. **10 Incident postmortem.** Timestamps to the second, durations, rates, and owners. Chunky geometric markers on the timeline.
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-11"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-11-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-11-light.png"><img src="./docs/portfolio/plate-11-dark.png" alt="On-call sticker chart: a month of days with gold stars for zero-incident days beside an exact error budget readout" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-12"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-12-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-12-light.png"><img src="./docs/portfolio/plate-12-dark.png" alt="Cloud spend dashboard: spend by service to the cent with the month-to-date total set in toy blocks" width="49%"></picture></a>
+</p>
+
+**11 On-call sticker chart.** An SLO error budget as a reward chart, with every figure also in text. Gold stars. **12 Cloud spend.** Budget against actual to the cent with a visible data table. The month-to-date total in toy blocks.
 
 ### Component specimen
 
