@@ -52,8 +52,8 @@
 		/* Signature cut (Asymmetry Level 1): one sweeping corner and one crisp laser-cut corner on Loud containers.
 		   Consumers resolve var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp) locally so scoped
 		   --radius overrides still apply. Set --shape-signature on an element to override the whole shape. */
-		--radius-cut: 28px;
-		--radius-crisp: 4px;
+		--radius-cut: 22px;
+		--radius-crisp: 8px;
 
 		/* Speckled matte glaze: three coprime dot grids at 6% plum ink on filled controls and status banners. */
 		--glaze-speck: color-mix(in srgb, #261d38 6%, transparent);

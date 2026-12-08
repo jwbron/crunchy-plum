@@ -36,7 +36,7 @@ Section 4 sets the three asymmetry levels and how often each may appear.
 The name still carries the polarity.
 
 - **Soft and squishy**: warm plum-ink (`#251e37`) and lavender (`#f1ecf7`) surfaces, powdery pastel glazes, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
-- **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur slab-edge shadows (`3px 3px 0`), firm press travel, and crisp `4px` laser-cut corners set directly against sweeping `28px` curves.
+- **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur slab-edge shadows (`3px 3px 0`), firm press travel, and tighter `8px` corners set against wider `22px` curves.
 - **Joyful precision**: the three-shape mark (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
 
 ### Surface and Ink Ladder
@@ -135,7 +135,7 @@ A loud language breaks down when every nested box screams at maximum stroke weig
 
 ### Level 1: Signature (core, always on)
 
-- **Signature cut**: Loud containers (`.card-loud`, `.sheet`, `.lightbox`, `.instrument-panel`) use `border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))`. With the default tokens that is `14px 28px 14px 4px`: a sweeping top-right corner and a crisp laser-cut bottom-left corner. The value resolves on each element, so a scoped `--radius` override still applies. Set `--shape-signature` on an element to replace the whole shape. Never set `--shape-signature` on `:root`, because it would freeze `--radius` before scoped overrides can apply (`npm run check` fails if it is).
+- **Signature cut**: Loud containers (`.card-loud`, `.sheet`, `.lightbox`, `.instrument-panel`) use `border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))`. With the default tokens that is `14px 22px 14px 8px`: a wider top-right corner and a tighter bottom-left corner. The difference is meant to be felt more than seen. The value resolves on each element, so a scoped `--radius` override still applies. Set `--shape-signature` on an element to replace the whole shape. Never set `--shape-signature` on `:root`, because it would freeze `--radius` before scoped overrides can apply (`npm run check` fails if it is).
 - **Speckled glaze**: filled controls and status banners carry `--glaze`. That covers every `.btn` variant except `.btn-primary`, plus `.icon-btn`, `.theme-toggle`, and `.banner`. The glaze is three coprime dot grids (`7px 7px`, `11px 13px`, `17px 19px`) painted in `--glaze-speck`, plum ink `#261d38` at 6%. The Level 2 sticker and the Level 3 stacked tile reuse the same glaze.
 - **Cobalt stays unglazed**: `.btn-primary` keeps a flat cobalt fill. Its dark-theme label contrast is 4.96:1, which leaves no headroom for speckle.
 

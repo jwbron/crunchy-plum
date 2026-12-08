@@ -10,11 +10,11 @@
 
 > Crunchy borders belong on things you press. Quiet borders belong on things you read.
 
-**crunchy-plum** is an imaginary ideal of scientific porcelain: laser-cut tiles with a perfect fit, finished in matte speckled glazes, inked at the cut with crisp 2.5px borders, and standing on a hard slab-edge shadow. Its lineage is restrained Memphis with a light, modernized nod to 1990s Nickelodeon. Memphis on the things you touch, Swiss calm on the things you read. It is built from five rules:
+**crunchy-plum** is a design language of matte pastel surfaces, crisp 2.5px ink edges, and hard zero-blur shadows. Its lineage is restrained Memphis with a light, modernized nod to 1990s Nickelodeon: Memphis on the things you touch, Swiss calm on the things you read. (The design rationale imagines precision porcelain, see [PRINCIPLES.md](./PRINCIPLES.md).) It is built from five rules:
 
 - **Press loud. Read quiet. Scan hairline.** Primary actions and focal cards get thick ink borders and hard offset shadows. Reading cards get muted strokes with zero shadow. Dense tables get hairlines and zero shadow.
 - **Fills take plum ink. Text takes its own token.** Every pastel splits into `--<accent>-fill` (always under `#261d38` plum ink) and `--<accent>-text` (adaptive ink, WCAG AA in both themes at 4.85:1 minimum).
-- **Shadows are slab edges, never fog.** The hard zero-blur offset in `--line-c` is the side wall of a cut porcelain tile seen from one fixed angle, so it never blurs and always falls down and to the right. It belongs strictly to the Loud tier and collapses on press as the tile seats into its socket (`--duration-press`, 110ms). Quiet and Hairline stay completely shadow-free.
+- **Shadows are solid edges, never fog.** The hard zero-blur offset in `--line-c` always falls down and to the right. It belongs strictly to the Loud tier and collapses on press (`--duration-press`, 110ms). Quiet and Hairline stay completely shadow-free.
 - **No border, no fill.** A pastel fill never floats naked without an ink contour.
 - **The form may be odd. The fit is always perfect.** Composition, silhouette, corner cuts, placement, and rotation may go asymmetric. Stroke weight, gap tolerances, alignment within a component, contrast, and shadow direction never do.
 
@@ -71,13 +71,13 @@ Every terminal swatch and colored word is a slot from `tokens.json` `color.ansi`
 
 Both pages run from the repo with zero build. Clone it and serve the folder (`npx serve .`), then visit `/portfolio/` or `/preview/`. Serve over http for interactivity. Opened straight from disk the layout and pre-painted theme still render, but browsers block the ES module, so the theme toggle stays hidden.
 
-## Material and Motion
+## Surface and Motion
 
-### Precision porcelain, soft touch (fast to click, soft to arrive)
+### Fast to click, soft to arrive
 
-**Precision porcelain, soft touch.** Laser-cut porcelain tiles in a **matte speckled glaze**, like speckled stoneware (never glossy, never chrome, never frosted glass, never toy plastic). Filled controls and status banners carry the glaze because they are the surfaces you touch. Quiet and Hairline surfaces stay flat like unglazed bisque. Each Loud tile sits in a socket cut to its exact size, and pressing it seats the tile with a short, weighted travel and the cushioned give of a perfect tolerance fit. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and status banners carry a faint speckled texture because they are the surfaces you touch. Quiet and Hairline surfaces stay flat. Pressing a Loud control has short, weighted travel. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
 
-- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel as the tile seats and its slab edge collapses, rather than a harsh teleport.
+- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel as the shadow collapses, rather than a harsh teleport.
 - **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`) using a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring`, so prompts glide up and cards settle without feeling harsh or frantic.
 - **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave) that halts all spatial movement under `prefers-reduced-motion: reduce` while keeping a non-moving opacity cadence on `.working-indicator`.
 
@@ -85,7 +85,7 @@ Both pages run from the repo with zero build. Clone it and serve the folder (`np
 
 Asymmetry comes in three levels with fixed budgets:
 
-- **Level 1 Signature** (core CSS, always on): the signature cut (`14px 28px 14px 4px`) on Loud containers and the speckled glaze on filled controls and banners, AA-verified by `npm run check`.
+- **Level 1 Signature** (core CSS, always on): the signature cut (`14px 22px 14px 8px`) on Loud containers and the speckled texture on filled controls and banners, AA-verified by `npm run check`.
 - **Level 2 Accent** (`css/motifs.css`, at most one per view): tilt, sticker, squiggle rule, corner sweeps, highlight, and the other motifs.
 - **Level 3 Provocation** (`css/motifs.css`, at most one per page, landing and editorial surfaces only): the stacked tile and the bleed shape.
 
