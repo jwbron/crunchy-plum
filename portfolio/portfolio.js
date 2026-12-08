@@ -11,12 +11,13 @@ bindThemeToggle({
 });
 toggleEl?.removeAttribute("hidden");
 
-// Plate index: aria-current="location" marks the last plate whose top has reached the landing line, the exact offset where a fragment
-// jump puts a plate's top (root scroll-padding-top plus the plate's scroll-margin-top), plus 8px. Because jumps land
-// on the line by construction, there is no pinned state to get stuck: back and forward navigation, re-activating the
-// same link, smooth scrolling and short viewports all reduce to position. Plates 05/06 and 09/10 can share a row, so
-// ties go to the fragment target, then DOM order. At the very bottom, where short final plates cannot reach the line,
-// the fragment target wins if it is on screen, otherwise the last plate on screen.
+// Plate index: aria-current="location" marks the last plate whose top has reached the landing line, the exact offset
+// where a fragment jump puts a plate's top (root scroll-padding-top plus the plate's scroll-margin-top), plus 8px.
+// Jumps land on the line by construction, so there is no pinned state: back and forward navigation, re-activating the
+// same link, smooth scrolling and short viewports all reduce to position. Plates 05/06 and 09/10 can share a row.
+// Within a tied row, members still crossing the line win, then (in the gap after the row) the member that left last,
+// then the fragment target, then DOM order. At the page end the last plate visible below the topbar is current, and
+// a visible fragment target overrides it only when its own landing was clamped by the page end.
 const indexLinks = new Map(
 	[...document.querySelectorAll('.pf-index a[href^="#plate-"]')].map((link) => [link.getAttribute("href").slice(1), link]),
 );
@@ -64,7 +65,9 @@ function currentPlate() {
 	const lastTop = Math.max(...passed.map(({ rect }) => rect.top));
 	const row = passed.filter(({ rect }) => rect.top >= lastTop - 1);
 	const crossing = row.filter(({ plate, rect }) => rect.bottom > landingLine(plate));
-	const pool = (crossing.length ? crossing : row).map(({ plate }) => plate);
+	// When no tied member crosses the line (the gap after a row), the one that left last (lowest bottom) stays current.
+	const lowest = Math.max(...row.map(({ rect }) => rect.bottom));
+	const pool = (crossing.length ? crossing : row.filter(({ rect }) => rect.bottom >= lowest - 1)).map(({ plate }) => plate);
 	return (pool.find((plate) => plate.id === fragment) ?? pool[0]).id;
 }
 
