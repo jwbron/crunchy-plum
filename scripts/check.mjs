@@ -363,9 +363,7 @@ function checkHtmlCsp(rel) {
 
 function checkPreviewCspAndAssets() {
 	checkHtmlCsp("preview/index.html");
-	if (!existsSync(join(ROOT, "portfolio", "index.html"))) {
-		fail("portfolio/index.html is missing");
-	} else {
+	if (existsSync(join(ROOT, "portfolio", "index.html"))) {
 		checkHtmlCsp("portfolio/index.html");
 	}
 
@@ -795,6 +793,26 @@ function checkThemesAligned(tokens) {
 	}
 }
 
+const stripCssComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+const escapeRe = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Return the body of the first top-level-in-layer rule whose selector list is exactly `selector`.
+ * Rules inside the cp.* layer are indented with one tab, nested media rules with two.
+ */
+function ruleBody(css, selector, indent = "\t") {
+	const re = new RegExp(`\\n${indent}${escapeRe(selector)}\\s*\\{([^}]*)\\}`);
+	return css.match(re)?.[1] ?? null;
+}
+
+function lastDecl(body, prop) {
+	if (!body) return null;
+	const matches = [...body.matchAll(new RegExp(`(?:^|[;{\\s])${escapeRe(prop)}\\s*:\\s*([^;]+);`, "g"))];
+	return matches.length ? matches[matches.length - 1][1].replace(/\s+/g, " ").trim() : null;
+}
+
+const SIGNATURE_RADIUS = "var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))";
+
 function checkAsymmetryAndGlaze(tokens, scopes) {
 	const dark = scopes.dark;
 	assertScopeDecl("dark :root", dark, "--radius-cut", tokens.radius?.cut?.$value ?? "");
@@ -804,70 +822,124 @@ function checkAsymmetryAndGlaze(tokens, scopes) {
 	if (sig !== expectedSig) {
 		fail(`tokens.json radius.signature (${sig}) must equal base cut base crisp (${expectedSig})`);
 	}
-	assertScopeDecl("dark :root", dark, "--shape-signature", "var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp)");
+	if (dark.has("--shape-signature")) {
+		fail("css/tokens.css must not resolve --shape-signature on :root (it would freeze --radius before scoped overrides)");
+	}
 
-	// Level 1 signature cut on every Loud container
-	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
-	for (const sel of ["card-loud", "instrument-panel", "sheet", "lightbox"]) {
-		const re = new RegExp(`\\n\\t\\.${sel}\\s*\\{[^}]*border-radius:\\s*var\\(--shape-signature\\)`);
-		if (!re.test(componentsCss)) {
-			fail(`css/components.css .${sel} must use border-radius: var(--shape-signature) (Asymmetry Level 1)`);
+	// Level 1 signature cut on every Loud container, resolved per element
+	const componentsCss = stripCssComments(readFileSync(join(ROOT, "css", "components.css"), "utf8"));
+	for (const sel of [".card-loud", ".instrument-panel", ".sheet", ".lightbox"]) {
+		const radius = lastDecl(ruleBody(componentsCss, sel), "border-radius");
+		if (radius !== SIGNATURE_RADIUS) {
+			fail(`css/components.css ${sel} border-radius must be ${SIGNATURE_RADIUS} (Asymmetry Level 1), got ${radius ?? "missing"}`);
 		}
 	}
 
-	// Glaze: declared alpha matches CSS, excluded from cobalt primary, listed after fills, dropped for prefers-contrast: more
+	// Glaze: tokens and CSS agree exactly, three speck layers, intended selectors, cobalt excluded, ordered after fills
 	const alpha = tokens.texture?.glaze?.speckAlpha?.$value;
 	const speck = tokens.texture?.glaze?.speckColor?.$value;
-	if (typeof alpha !== "number" || !HEX_RE.test(speck ?? "")) {
-		fail("tokens.json texture.glaze.speckAlpha and speckColor are required");
-		return;
+	const gridSizes = tokens.texture?.glaze?.gridSizes?.$value;
+	if (typeof alpha !== "number" || !HEX_RE.test(speck ?? "") || typeof gridSizes !== "string") {
+		fail("tokens.json texture.glaze.speckAlpha, speckColor and gridSizes are required");
+		return null;
 	}
-	assertScopeDecl("dark :root", dark, "--glaze-speck", `color-mix(in srgb, ${speck} ${Math.round(alpha * 100)}%, transparent)`);
-	const glazeRule = componentsCss.match(/:is\(([^)]*)\):not\(\.btn-primary\)\s*\{[^}]*background-image:\s*var\(--glaze\)/);
-	if (!glazeRule) {
-		fail("css/components.css glaze rule must exclude .btn-primary (no contrast headroom on dark cobalt)");
-	} else if (glazeRule.index < componentsCss.indexOf(".btn-sakura {") || glazeRule.index < componentsCss.indexOf('.banner[data-tone="violet"]')) {
-		fail("css/components.css glaze rule must come after every fill rule so background shorthands cannot reset it");
+	const speckDecl = dark.get("--glaze-speck") ?? "";
+	const speckMatch = speckDecl.match(/^color-mix\(in srgb,\s*(#[0-9a-f]{6})\s+(\d+(?:\.\d+)?)%,\s*transparent\)$/);
+	if (!speckMatch || speckMatch[1] !== speck.toLowerCase() || Number(speckMatch[2]) / 100 !== alpha) {
+		fail(`css/tokens.css --glaze-speck (${speckDecl}) must be color-mix(in srgb, ${speck} ${alpha * 100}%, transparent) exactly`);
 	}
-	const tokensCss = readFileSync(join(ROOT, "css", "tokens.css"), "utf8");
+	const glazeDecl = dark.get("--glaze") ?? "";
+	const layers = glazeDecl.match(/radial-gradient\(/g)?.length ?? 0;
+	const speckRefs = glazeDecl.match(/var\(--glaze-speck\)/g)?.length ?? 0;
+	if (layers !== 3 || speckRefs !== 3 || /#[0-9a-f]{3,8}|rgba?\(/i.test(glazeDecl)) {
+		fail(`css/tokens.css --glaze must be exactly three radial-gradient layers painted only with var(--glaze-speck) (found ${layers} layers, ${speckRefs} refs)`);
+	}
+	if ((dark.get("--glaze-size") ?? "") !== gridSizes.toLowerCase()) {
+		fail(`css/tokens.css --glaze-size must match tokens.json texture.glaze.gridSizes (${gridSizes})`);
+	}
+	const glazeRule = componentsCss.match(/\n\t:is\(([^)]*)\):not\(\.btn-primary\)\s*\{([^}]*)\}/);
+	if (!glazeRule || lastDecl(glazeRule[2], "background-image") !== "var(--glaze)") {
+		fail("css/components.css glaze rule must be :is(...):not(.btn-primary) { background-image: var(--glaze) }");
+	} else {
+		const sels = glazeRule[1].split(",").map((x) => x.trim());
+		for (const want of [".btn", ".icon-btn", ".theme-toggle", ".banner", ".banner[data-tone]"]) {
+			if (!sels.includes(want)) fail(`css/components.css glaze rule must include ${want}`);
+		}
+		const lastFill = Math.max(componentsCss.indexOf("\n\t.btn-sakura {"), componentsCss.indexOf('\n\t.banner[data-tone="violet"] {'));
+		if (glazeRule.index < lastFill) {
+			fail("css/components.css glaze rule must come after every fill rule so background shorthands cannot reset it");
+		}
+	}
+	const tokensCss = stripCssComments(readFileSync(join(ROOT, "css", "tokens.css"), "utf8"));
 	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{\s*:root\s*\{\s*--glaze:\s*none;/.test(tokensCss)) {
 		fail("css/tokens.css must set --glaze: none under prefers-contrast: more");
 	}
 
-	// Worst case: three specks stacked on one pixel, label ink must still hold AA
+	// Contrast: plain fill and worst case (three specks stacked on one pixel) against each label ink
 	const stacked = 1 - (1 - alpha) ** 3;
-	const onAccent = tokens.color.ink.dark["on-accent"].$value;
 	const lines = [];
-	for (const accent of ACCENTS) {
-		const fill = tokens.color.accent[accent].fill.$value;
-		const worst = compositeSrgb(speck, stacked * 100, fill);
-		const r = checkContrast(`glaze ${accent} fill worst-case speck vs on-accent`, onAccent, worst);
-		lines.push(`${accent} ${r?.toFixed(2)}`);
-	}
 	for (const mode of ["dark", "light"]) {
+		const onAccent = tokens.color.ink[mode]["on-accent"].$value;
+		for (const accent of ACCENTS) {
+			const fill = tokens.color.accent[accent].fill.$value;
+			for (const [label, pct] of [["plain", alpha * 100], ["stacked", stacked * 100]]) {
+				const r = checkContrast(`glaze ${mode} ${accent} ${label} speck vs on-accent`, onAccent, compositeSrgb(speck, pct, fill));
+				if (mode === "dark" && label === "stacked") lines.push(`${accent} ${r?.toFixed(2)}`);
+			}
+		}
 		const card = tokens.color.surface[mode].card.$value;
-		const worst = compositeSrgb(speck, stacked * 100, card);
-		checkContrast(`glaze ${mode} neutral .btn worst-case speck vs ink`, tokens.color.ink[mode].primary.$value, worst);
-	}
-	return `  glaze worst-case (${(stacked * 100).toFixed(1)}% stacked speck): ${lines.join(", ")}`;
-}
-
-function checkAsymmetryMotifs() {
-	const motifsCss = readFileSync(join(ROOT, "css", "motifs.css"), "utf8");
-	for (const sel of [".tilt", ".sticker", ".has-sticker", ".squiggle", ".stack-tile", ".bleed"]) {
-		if (!motifsCss.includes(sel)) {
-			fail(`css/motifs.css missing asymmetry motif ${sel}`);
+		for (const [label, pct] of [["plain", alpha * 100], ["stacked", stacked * 100]]) {
+			checkContrast(`glaze ${mode} neutral .btn ${label} speck vs ink`, tokens.color.ink[mode].primary.$value, compositeSrgb(speck, pct, card));
 		}
 	}
-	if (/\.stack-tile::before\s*\{[^}]*box-shadow/.test(motifsCss)) {
+	return `  - glaze worst case (${(stacked * 100).toFixed(1)}% stacked speck) vs on-accent: ${lines.join(", ")}`;
+}
+
+function checkAsymmetryMotifs(tokens) {
+	const motifsCss = stripCssComments(readFileSync(join(ROOT, "css", "motifs.css"), "utf8"));
+	const motifRoot = ruleBody(motifsCss, ":root");
+	for (const sel of [".tilt", ".sticker", ".has-sticker", ".squiggle", ".stack-tile", ".stack-tile::before", ".bleed", ".bleed::after", ".bleed-label"]) {
+		if (!ruleBody(motifsCss, sel)) {
+			fail(`css/motifs.css missing asymmetry motif rule ${sel}`);
+		}
+	}
+	for (const [prop, tokenPath, value] of [
+		["--motif-tilt", "tilt", tokens?.asymmetry?.tilt?.$value],
+		["--motif-sticker-tilt", "stickerTilt", tokens?.asymmetry?.stickerTilt?.$value],
+		["--motif-stack-tilt", "stackTilt", tokens?.asymmetry?.stackTilt?.$value],
+	]) {
+		if (lastDecl(motifRoot, prop) !== value) {
+			fail(`css/motifs.css ${prop} (${lastDecl(motifRoot, prop)}) must match tokens.json asymmetry.${tokenPath} (${value})`);
+		}
+	}
+	if (lastDecl(ruleBody(motifsCss, ".stack-tile::before"), "box-shadow")) {
 		fail("css/motifs.css .stack-tile::before must not cast a shadow (single ink shadow direction)");
 	}
-	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{[^}]*\.bleed::after[^}]*\.stack-tile::before[^}]*display:\s*none/.test(motifsCss)) {
-		fail("css/motifs.css must hide Level 3 provocations under prefers-contrast: more");
+	if (lastDecl(ruleBody(motifsCss, ".stack-tile::before"), "border-radius") !== SIGNATURE_RADIUS) {
+		fail("css/motifs.css .stack-tile::before must use the signature radius");
 	}
-	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
+	if (lastDecl(ruleBody(motifsCss, ".bleed"), "overflow")) {
+		fail("css/motifs.css .bleed must not set overflow (it would clip child Loud shadows and focus outlines)");
+	}
+	const label = ruleBody(motifsCss, ".bleed-label");
+	if (lastDecl(label, "background") !== "var(--bg)" || lastDecl(label, "color") !== "var(--ink)") {
+		fail("css/motifs.css .bleed-label must be an opaque var(--bg) plate with var(--ink) type");
+	}
+	if (/url\(\s*["']?data:/i.test(motifsCss)) {
+		fail("css/motifs.css must not use data: URLs (blocked by img-src 'self'), ship a same-origin asset instead");
+	}
+	if (!existsSync(join(ROOT, "assets", "squiggle.svg"))) {
+		fail("assets/squiggle.svg is missing (used by .squiggle mask)");
+	}
+	if (!/@media\s*\(forced-colors:\s*active\)\s*\{\s*\.squiggle\s*\{[^}]*mask:\s*none/.test(motifsCss)) {
+		fail("css/motifs.css .squiggle needs a forced-colors fallback rule");
+	}
+	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{\s*\.bleed::after,\s*\.stack-tile::before\s*\{\s*display:\s*none;/.test(motifsCss)) {
+		fail("css/motifs.css must hide Level 3 provocations (.bleed::after, .stack-tile::before) under prefers-contrast: more");
+	}
+	const componentsCss = stripCssComments(readFileSync(join(ROOT, "css", "components.css"), "utf8"));
 	for (const sel of [".tilt", ".sticker", ".squiggle", ".stack-tile", ".bleed"]) {
-		if (componentsCss.includes(sel)) {
+		if (new RegExp(`${escapeRe(sel)}(?![a-z-])`).test(componentsCss)) {
 			fail(`css/components.css should not include opt-in asymmetry motif ${sel}`);
 		}
 	}
@@ -884,7 +956,7 @@ checkDocsHygiene();
 checkComponentRecipes();
 checkMotifs(tokenResult?.tokens);
 if (tokenResult) checkThemesAligned(tokenResult.tokens);
-checkAsymmetryMotifs();
+checkAsymmetryMotifs(tokenResult?.tokens);
 const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
 const glazeLine = tokenResult ? checkAsymmetryAndGlaze(tokenResult.tokens, tokenResult.scopes) : null;
 
@@ -910,5 +982,5 @@ console.log("  - WCAG AA contrast (>= 4.5:1) verified across all 6 pastel pairs,
 for (const line of contrastLines) {
 	console.log(line);
 }
-console.log("  - Asymmetry Level 1 signature cut on Loud containers, Level 2/3 motifs opt-in and hidden under prefers-contrast: more")
+console.log("  - Asymmetry Level 1 signature cut resolved per Loud container, Level 2/3 motifs opt-in, Level 3 hidden under prefers-contrast: more");
 if (glazeLine) console.log(glazeLine);

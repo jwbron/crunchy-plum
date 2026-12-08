@@ -491,7 +491,7 @@
 	.card-loud {
 		padding: 16px;
 		border: var(--border-loud);
-		border-radius: var(--shape-signature);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background: var(--card);
 		box-shadow: var(--shadow);
 	}
@@ -544,7 +544,7 @@
 		overflow: hidden;
 		padding: 16px;
 		border: var(--border-loud);
-		border-radius: var(--shape-signature);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background: #1d182b;
 		color: #ece4cd;
 		box-shadow: var(--shadow);
@@ -793,7 +793,7 @@
 		margin: auto;
 		padding: 16px;
 		border: var(--line);
-		border-radius: var(--shape-signature);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background: var(--bg-2);
 		color: var(--ink);
 		box-shadow: var(--shadow-elevated);
@@ -830,7 +830,7 @@
 		margin: auto;
 		padding: 12px;
 		border: var(--line);
-		border-radius: var(--shape-signature);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background: var(--bg-2);
 		color: var(--ink);
 		box-shadow: var(--shadow-elevated);
@@ -840,7 +840,7 @@
 		background: color-mix(in srgb, #000 72%, transparent);
 	}
 
-	/* Speckled matte glaze on filled controls (short labels only, never under body text).
+	/* Speckled matte glaze on filled controls and status banners (labels and short status copy, never reading prose).
 	   Cobalt primary stays unglazed: its dark-theme 4.96:1 label contrast has no headroom.
 	   Listed after every fill rule so the background shorthand above cannot reset it. */
 

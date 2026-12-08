@@ -14,10 +14,11 @@
 		--motif-tilt: -2.5deg;
 		--motif-sticker-tilt: 6deg;
 		--motif-squiggle-color: var(--line-c);
-		--motif-stack-tilt: 3.5deg;
+		--motif-stack-tilt: 2deg;
+		--motif-stack-reserve: 16px;
 		--motif-stack-fill: var(--peri-fill);
 		--motif-bleed-fill: var(--coral-fill);
-		--motif-bleed-size: 320px;
+		--motif-bleed-r: 160px;
 	}
 
 	/* Asymmetric corner radius utilities (crisp 4px corners paired with one sweeping editorial corner) */
@@ -398,6 +399,7 @@
 			border-radius: 18px 0 0 18px;
 		}
 	}
+
 	/* Level 2 accent: tilt. A small, deliberate rotation on one badge, card, or figure per view.
 	   Rotation is static (not motion) so it holds under reduced motion. Never tilt form fields or table rows. */
 
@@ -472,17 +474,36 @@
 	}
 
 	/* Level 2 accent: squiggle rule. A laser-cut wave divider drawn as a mask so it takes any ink token.
+	   The wave ships as a same-origin asset (assets/squiggle.svg) so it survives img-src 'self'.
+	   Without mask support, or in forced colors, it falls back to a plain 2.5px rule.
 	   Decorative: use on <hr> or with aria-hidden="true". */
 
 	.squiggle {
 		display: block;
 		width: 100%;
-		height: 12px;
+		height: 0;
 		margin: 20px 0;
 		border: 0;
-		background-color: var(--motif-squiggle-color);
-		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 12px;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 12px;
+		border-top: 2.5px solid var(--motif-squiggle-color);
+	}
+
+	@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+		.squiggle {
+			height: 12px;
+			border-top: 0;
+			background-color: var(--motif-squiggle-color);
+			-webkit-mask: url("../assets/squiggle.svg") repeat-x left center / 24px 12px;
+			mask: url("../assets/squiggle.svg") repeat-x left center / 24px 12px;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.squiggle {
+			height: 0;
+			border-top: 2.5px solid CanvasText;
+			-webkit-mask: none;
+			mask: none;
+		}
 	}
 
 	.squiggle[data-tone="coral"] {
@@ -506,12 +527,17 @@
 	}
 
 	/* Level 3 provocation: stacked tile. A wrapper that seats a second pastel porcelain tile behind its child card,
-	   rotated off-axis. The tile edge is inked. It casts no shadow of its own, so the ink shadow direction stays single.
-	   Landing and editorial surfaces only, at most one per page. Usage: <div class="stack-tile"><article class="card-loud">. */
+	   pivoted on the card's bottom-left corner so it slips out to the right and below, never to the left or top.
+	   The wrapper reserves that space (--motif-stack-reserve) so the slip never causes horizontal scrolling for cards
+	   up to about 450px tall (right slip is roughly height x sin(tilt)). The tile edge is inked and casts no shadow,
+	   so the ink shadow direction stays single. Landing and editorial surfaces only, at most one per page.
+	   Usage: <div class="stack-tile"><article class="card-loud">...</article></div>. */
 
 	.stack-tile {
 		position: relative;
 		isolation: isolate;
+		padding-inline-end: var(--motif-stack-reserve);
+		padding-block-end: var(--motif-stack-reserve);
 	}
 
 	.stack-tile > * {
@@ -521,16 +547,27 @@
 	.stack-tile::before {
 		content: "";
 		position: absolute;
-		inset: 0;
+		inset: 0 var(--motif-stack-reserve) var(--motif-stack-reserve) 0;
 		z-index: -1;
 		border: var(--border-loud);
-		border-radius: var(--shape-signature);
+		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background-color: var(--motif-stack-fill);
 		background-image: var(--glaze);
 		background-size: var(--glaze-size);
 		background-position: var(--glaze-position);
-		transform: rotate(var(--motif-stack-tilt)) translate(10px, 6px);
+		transform-origin: 0 100%;
+		transform: rotate(var(--motif-stack-tilt));
 		pointer-events: none;
+	}
+
+	.stack-tile[data-tilt="left"] {
+		padding-inline: var(--motif-stack-reserve) 0;
+	}
+
+	.stack-tile[data-tilt="left"]::before {
+		inset: 0 0 var(--motif-stack-reserve) var(--motif-stack-reserve);
+		transform-origin: 100% 100%;
+		transform: rotate(calc(var(--motif-stack-tilt) * -1));
 	}
 
 	.stack-tile[data-tone="coral"] {
@@ -549,42 +586,48 @@
 		--motif-stack-fill: var(--sakura-fill);
 	}
 
-	.stack-tile[data-tilt="left"] {
-		--motif-stack-tilt: -3.5deg;
-	}
-
-	/* Level 3 provocation: bleed shape. An oversized inked primitive cropped by its container edge.
-	   It sits behind display type only, never behind body copy. Landing and editorial surfaces only. */
+	/* Level 3 provocation: bleed shape. An oversized inked circle cropped by its container edge.
+	   The shape is painted as a gradient on an inset: 0 decoration layer, so it is clipped by its own box and the
+	   container never needs overflow: hidden (child Loud shadows and focus outlines stay intact).
+	   Text that overlaps the shape must sit on a .bleed-label plate (opaque --bg, ink type) so it holds AA.
+	   Landing and editorial surfaces only, never behind body copy. */
 
 	.bleed {
 		position: relative;
-		overflow: hidden;
 		isolation: isolate;
 	}
 
 	.bleed::after {
 		content: "";
 		position: absolute;
+		inset: 0;
 		z-index: -1;
-		top: calc(var(--motif-bleed-size) * -0.32);
-		right: calc(var(--motif-bleed-size) * -0.28);
-		width: var(--motif-bleed-size);
-		height: var(--motif-bleed-size);
-		border: var(--border-loud);
-		border-radius: 50%;
-		background: var(--motif-bleed-fill);
+		border-radius: inherit;
+		background: radial-gradient(
+			circle var(--motif-bleed-r) at calc(100% - var(--motif-bleed-r) * 0.44) calc(var(--motif-bleed-r) * 0.36),
+			var(--motif-bleed-fill) calc(var(--motif-bleed-r) - 2.5px),
+			var(--line-c) calc(var(--motif-bleed-r) - 2.5px) var(--motif-bleed-r),
+			transparent calc(var(--motif-bleed-r) + 0.5px)
+		);
 		pointer-events: none;
 	}
 
 	.bleed[data-shape="half"]::after {
-		top: auto;
-		bottom: calc(var(--motif-bleed-size) * -0.5);
-		right: 8%;
+		background: radial-gradient(
+			circle var(--motif-bleed-r) at calc(92% - var(--motif-bleed-r)) 100%,
+			var(--motif-bleed-fill) calc(var(--motif-bleed-r) - 2.5px),
+			var(--line-c) calc(var(--motif-bleed-r) - 2.5px) var(--motif-bleed-r),
+			transparent calc(var(--motif-bleed-r) + 0.5px)
+		);
 	}
 
-	.bleed[data-shape="diamond"]::after {
-		border-radius: var(--radius-crisp);
-		transform: rotate(45deg);
+	.bleed-label {
+		display: inline;
+		padding: 0.04em 0.18em;
+		background: var(--bg);
+		color: var(--ink);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
 	}
 
 	.bleed[data-tone="butter"] {
@@ -605,11 +648,12 @@
 
 	@media (max-width: 600px) {
 		.bleed {
-			--motif-bleed-size: 200px;
+			--motif-bleed-r: 100px;
 		}
 
-		.stack-tile::before {
-			transform: rotate(calc(var(--motif-stack-tilt) * 0.6)) translate(6px, 4px);
+		.stack-tile {
+			--motif-stack-tilt: 1.25deg;
+			--motif-stack-reserve: 12px;
 		}
 	}
 
