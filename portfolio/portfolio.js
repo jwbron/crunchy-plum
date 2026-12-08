@@ -38,24 +38,34 @@ function landingLine(plate) {
 
 function currentPlate() {
 	const fragment = fragmentId();
-	const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-	if (atBottom) {
-		const onScreen = plates.filter((plate) => {
+	const max = document.documentElement.scrollHeight - window.innerHeight;
+	if (window.scrollY >= max - 2) {
+		// At the page end short final plates cannot reach the line. The fragment target wins only when its own
+		// landing was clamped by the page end, otherwise the last plate visible below the sticky offset is current.
+		const offset = landingLine(plates[0] ?? document.documentElement) - 8;
+		const visible = plates.filter((plate) => {
 			const rect = plate.getBoundingClientRect();
-			return rect.bottom > 0 && rect.top < window.innerHeight;
+			return rect.bottom > offset && rect.top < window.innerHeight;
 		});
-		const target = onScreen.find((plate) => plate.id === fragment) ?? onScreen.at(-1);
-		if (target) return target.id;
+		const target = plates.find((plate) => plate.id === fragment);
+		if (target && visible.includes(target)) {
+			const landing = target.getBoundingClientRect().top + window.scrollY - (landingLine(target) - 8);
+			if (landing > max + 1) return target.id;
+		}
+		if (visible.length) return visible.at(-1).id;
 	}
-	// The current plate is the last one whose top has reached the landing line, so the gaps between plates
-	// keep the previous plate current. Plates sharing a row have the same top and tie.
+	// The current plate is the last one whose top has reached the landing line, so the gaps between plates keep the
+	// previous plate current. Plates sharing a row have the same top and tie. Within a tied row, members that still
+	// cross the line win over members that have already scrolled past it, then the fragment target, then DOM order.
 	const passed = plates
-		.map((plate) => ({ plate, top: plate.getBoundingClientRect().top }))
-		.filter(({ plate, top }) => top <= landingLine(plate));
+		.map((plate) => ({ plate, rect: plate.getBoundingClientRect() }))
+		.filter(({ plate, rect }) => rect.top <= landingLine(plate));
 	if (passed.length === 0) return null;
-	const lastTop = Math.max(...passed.map(({ top }) => top));
-	const row = passed.filter(({ top }) => top >= lastTop - 1).map(({ plate }) => plate);
-	return (row.find((plate) => plate.id === fragment) ?? row[0]).id;
+	const lastTop = Math.max(...passed.map(({ rect }) => rect.top));
+	const row = passed.filter(({ rect }) => rect.top >= lastTop - 1);
+	const crossing = row.filter(({ plate, rect }) => rect.bottom > landingLine(plate));
+	const pool = (crossing.length ? crossing : row).map(({ plate }) => plate);
+	return (pool.find((plate) => plate.id === fragment) ?? pool[0]).id;
 }
 
 let frame = 0;

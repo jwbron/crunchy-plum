@@ -121,7 +121,8 @@
 }
 
 /* From 720px the topbar sticks. Until 1100px the twelve links sit on their own row, then they join the brand row. */
-@media (min-width: 720px) {
+/* The topbar only sticks when the viewport is tall enough to spare it (480px), so short windows keep their content. */
+@media (min-width: 720px) and (min-height: 480px) {
 	/* Every fragment target (skip link, brand, plate index) clears the sticky topbar. */
 	html {
 		scroll-padding-top: 140px;
@@ -132,17 +133,22 @@
 		top: 0;
 		z-index: 15;
 	}
+}
 
+@media (min-width: 720px) {
 	.pf-index {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 4px;
 	}
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1100px) and (min-height: 480px) {
 	html {
 		scroll-padding-top: 88px;
 	}
+}
+
+@media (min-width: 1100px) {
 
 	.pf-topbar {
 		flex-wrap: nowrap;
