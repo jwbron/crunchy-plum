@@ -18,9 +18,58 @@
 - **No border, no fill.** A pastel fill never floats naked without an ink contour.
 - **The form may be odd. The fit is always perfect.** Composition, silhouette, corner cuts, placement, and rotation may go asymmetric. Stroke weight, gap tolerances, alignment within a component, contrast, and shadow direction never do.
 
-<p align="center">
-  <img src="./assets/specimen-preview.svg" alt="crunchy-plum dark plum and light lavender component specimen" width="960">
+## Portfolio
+
+<p align="center"><a href="https://jwbron.github.io/crunchy-plum/portfolio/"><strong>Open the live catalogue of works</strong></a> · <a href="https://jwbron.github.io/crunchy-plum/preview/">Component specimen</a></p>
+
+Eight plates, one language. Each plate is a single artifact labeled with the asymmetry it spends, from Level 1 (always on) to Level 3 (one provocation per page). Screenshots follow your GitHub theme. The live catalogue has a dark and light toggle.
+
+### 01 · Kiln, landing page · Level 3 Provocation
+
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Kiln landing page: big Unbounded headline, glazed buttons, and a receipt card seated on a stacked butter tile with a coral sticker"></picture></a>
+
+Big type and one stacked butter tile do all the shouting. A single coral sticker is the only accent. Copy and controls stay on calm, square-set ground.
+
+### 02 · Kiln, firing dashboard · Level 1 Signature
+
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Kiln dashboard: topbar, status badges, an instrument panel bar chart with pastel strokes, Quiet stat cards and a hairline table"></picture></a>
+
+The app spends nothing beyond Level 1. One Loud instrument panel, glazed controls, Quiet stat cards, and a hairline table. Restraint is what lets the landing page shout.
+
+### 03 · Essay and 04 · Title slide · Level 2 Accent and Level 1 Signature
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-03"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-03-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-03-light.png"><img src="./docs/portfolio/plate-03-dark.png" alt="Essay On laser-cut porcelain: reading column with a butter highlight, geometric list markers, a squiggle rule and a sweep-corner pull quote" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-04"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-04-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-04-light.png"><img src="./docs/portfolio/plate-04-dark.png" alt="16:9 title slide: Cold builds, fired in seconds, with one focal Loud card and the triad bottom-left" width="49%"></picture></a>
 </p>
+
+Swiss calm for the reading column, with accents spread one per screenful. The slide carries one focal Loud card, the triad at clearspace, and a lot of air.
+
+### 05 · Mobile and 06 · Poster · Level 1 Signature and Level 3 Provocation
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-05"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-05-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-05-light.png"><img src="./docs/portfolio/plate-05-dark.png" alt="Kiln mobile screen in a tilted phone frame with a glazed banner and a glazed ship button" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-06"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-06-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-06-light.png"><img src="./docs/portfolio/plate-06-dark.png" alt="Exhibition poster Porcelain, Cut: a coral circle bleeds off the top-right corner and the title runs into it on paper plates" width="49%"></picture></a>
+</p>
+
+The handset takes the single tilt, set down on the mat like an object. On the poster a coral circle bleeds off the corner and the title runs straight into it, each word on a paper plate so the type keeps full contrast.
+
+### 07 · Terminal and 08 · Stationery · Level 1 Signature and Level 2 Accent
+
+<p>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-07"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-07-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-07-light.png"><img src="./docs/portfolio/plate-07-dark.png" alt="Ghostty terminal window using all 16 crunchy-plum ANSI slots" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-08"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-08-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-08-light.png"><img src="./docs/portfolio/plate-08-dark.png" alt="Business card with the signature cut beside a perforated ticket with a butter stub" width="49%"></picture></a>
+</p>
+
+Every terminal color is a slot from `tokens.json` `color.ansi`, the same values shipped in the Ghostty themes. The business card is a Level 1 tile, and the ticket is its one accent.
+
+### Component specimen
+
+<p align="center">
+  <a href="https://jwbron.github.io/crunchy-plum/preview/"><img src="./assets/specimen-preview.svg" alt="crunchy-plum dark plum and light lavender component specimen" width="960"></a>
+</p>
+
+Both pages run from the repo with zero build. Clone it and serve the folder (`npx serve .`), then visit `/portfolio/` or `/preview/`. Opening the HTML straight from disk works for the layout, but the theme toggle needs http because it loads an ES module.
 
 ## Material and Motion
 
@@ -43,12 +92,6 @@ Asymmetry comes in three levels with fixed budgets:
 The full rules, including where each level is banned, live in [PRINCIPLES.md](./PRINCIPLES.md#4-form-and-asymmetry).
 
 Zero runtime dependencies. Verified WCAG AA contrast across every pastel fill, adaptive text ink, syntax token, and composited diff line in both dark plum and light lavender themes.
-
-To explore the interactive specimen locally (live dark/light toggle, modal drawer and dialog sheet, contrast matrix, and animated marks), clone the repo and open `preview/index.html` in a browser or serve the folder with `npx serve .` and visit `/preview/`.
-
-## Portfolio
-
-`portfolio/index.html` is a catalogue of plates that shows the language applied: a landing page, an app dashboard, an essay, a slide, a mobile screen, a poster, a terminal, and stationery. Each plate is labeled with its asymmetry level. Open it the same way as the preview: clone the repo and open `portfolio/index.html` in a browser, or serve the folder with `npx serve .` and visit `/portfolio/`.
 
 ## Quick Start
 
