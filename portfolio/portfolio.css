@@ -1,5 +1,5 @@
 /* crunchy-plum catalogue of works: page layout and artifact mockups (strict CSP safe, zero inline styles).
-   The page is a calm grid that drifts off-grid by whole columns. Each plate spends only the asymmetry level on its label. */
+   The page is a straight grid. Each plate spends only the asymmetry level on its label. */
 
 /* Ghostty palette from tokens.json color.ansi (dark default, light via OS preference or explicit toggle). */
 :root {
@@ -101,7 +101,7 @@
 	order: 3;
 	flex-basis: 100%;
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 6px;
 }
 
@@ -120,16 +120,31 @@
 	border-color: var(--line-c);
 }
 
+/* From 720px the topbar sticks. Until 1100px the twelve links sit on their own row, then they join the brand row. */
 @media (min-width: 720px) {
 	/* Every fragment target (skip link, brand, plate index) clears the sticky topbar. */
 	html {
-		scroll-padding-top: 88px;
+		scroll-padding-top: 140px;
 	}
 
 	.pf-topbar {
 		position: sticky;
 		top: 0;
 		z-index: 15;
+	}
+
+	.pf-index {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 4px;
+	}
+}
+
+@media (min-width: 1100px) {
+	html {
+		scroll-padding-top: 88px;
+	}
+
+	.pf-topbar {
 		flex-wrap: nowrap;
 	}
 
@@ -240,11 +255,12 @@
 	stroke: var(--line-muted);
 }
 
-/* Plate grid: calm columns that drift by whole tracks */
+/* Plate grid: a straight grid. Plates run full width, and a few pairs share a row, top-aligned. */
 
 .pf-plates {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
 	row-gap: 72px;
 }
 
@@ -260,20 +276,9 @@
 		row-gap: 88px;
 	}
 
-	.pf-plate {
+	.pf-plate,
+	.pf-series {
 		grid-column: 1 / -1;
-	}
-
-	.pf-plate-01,
-	.pf-plate-03,
-	.pf-plate-07 {
-		grid-column: 1 / span 11;
-	}
-
-	.pf-plate-02,
-	.pf-plate-04,
-	.pf-plate-08 {
-		grid-column: 2 / span 11;
 	}
 
 	.pf-plate-05 {
@@ -282,34 +287,42 @@
 
 	.pf-plate-06 {
 		grid-column: 7 / span 6;
-		margin-top: 64px;
 	}
 }
 
 @media (min-width: 1100px) {
-	.pf-plate-03 {
-		grid-column: 2 / span 10;
+	.pf-plate-09 {
+		grid-column: 1 / span 6;
 	}
 
-	.pf-plate-04 {
-		grid-column: 1 / span 10;
+	.pf-plate-10 {
+		grid-column: 7 / span 6;
 	}
+}
 
-	.pf-plate-05 {
-		grid-column: 1 / span 5;
-	}
+/* Series intro: a plain heading between plates 08 and 09 */
 
-	.pf-plate-06 {
-		margin-top: 112px;
-	}
+.pf-series {
+	max-width: 720px;
+	padding-top: 24px;
+	border-top: var(--border-quiet);
+}
 
-	.pf-plate-07 {
-		grid-column: 1 / span 9;
-	}
+.pf-series-title {
+	margin: 8px 0 0;
+	font-family: var(--font-display);
+	font-size: clamp(26px, 4vw, 40px);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
 
-	.pf-plate-08 {
-		grid-column: 4 / span 9;
-	}
+.pf-series-lede {
+	max-width: 60ch;
+	margin: 14px 0 0;
+	font-size: 17px;
+	line-height: 1.55;
+	color: var(--ink-2);
 }
 
 .pf-plate-head {
@@ -369,7 +382,7 @@
 	color: var(--ink-2);
 }
 
-/* Plate 01: Kiln landing page in a browser frame */
+/* Plate 01: Dispatch landing page in a browser frame */
 
 .pf-browser {
 	container: landing / inline-size;
@@ -521,13 +534,10 @@
 	color: var(--coral-text);
 }
 
-.pf-landing-tile {
+.pf-receipt {
 	width: 100%;
 	max-width: 400px;
 	justify-self: center;
-}
-
-.pf-receipt {
 	padding: 20px;
 }
 
@@ -595,7 +605,7 @@
 	}
 }
 
-/* Plate 02: Kiln dashboard */
+/* Plate 02: Dispatch deploys dashboard */
 
 .pf-app {
 	container: app / inline-size;
@@ -964,10 +974,12 @@
 .pf-slide-figure {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: max(24px, 8cqi);
+	font-size: 22px;
+	font-size: max(22px, 6.4cqi);
 	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.04em;
+	white-space: nowrap;
 }
 
 .pf-slide-figure-label {
@@ -1002,8 +1014,8 @@
 /* Plate 05: phone */
 
 .pf-phone {
-	/* The handset is a Loud tile, so it takes the signature cut scaled to its 40px body radius. */
-	--shape-signature: 40px 56px 40px 14px;
+	/* The handset is a Loud frame, so it takes the signature cut scaled to its 40px body radius. */
+	--shape-signature: 40px 56px 40px 24px;
 	width: min(290px, 100%);
 	padding: 10px;
 	border: var(--border-loud);
@@ -1137,9 +1149,9 @@
 
 .pf-poster-line-big {
 	z-index: 0;
-	/* Sized so the plate ends inside the 7cqi margin: the form may be odd, the fit is always perfect. */
-	font-size: 120px;
-	font-size: 30cqi;
+	/* Sized so the plate ends inside the 7cqi margin with room to spare. */
+	font-size: 112px;
+	font-size: 28cqi;
 	line-height: 1;
 }
 
@@ -1304,7 +1316,7 @@
 	color: var(--pf-ansi-14);
 }
 
-/* Sixteen laser-cut tiles, grouted with ink */
+/* Sixteen swatches in one inked strip */
 .pf-term-palette {
 	display: grid;
 	grid-template-columns: repeat(16, minmax(0, 1fr));
@@ -1471,6 +1483,664 @@
 @media (min-width: 960px) {
 	.pf-stationery {
 		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	}
+}
+
+/* Plate 09: plan facts label. Label structure kept literal: hairlines, 10px and 5px bars, heavy weights, exact figures. */
+
+.pf-nf {
+	width: min(340px, 100%);
+	padding: 8px 12px 12px;
+	color: var(--ink);
+	font-variant-numeric: tabular-nums;
+}
+
+.pf-nf p {
+	margin: 0;
+}
+
+.pf-nf-title {
+	margin: 0;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--line-c);
+	font-family: var(--font-display);
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.pf-nf .pf-nf-servings {
+	margin-top: 4px;
+	font-size: 14px;
+}
+
+.pf-nf-serving {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 4px;
+	border-bottom: 10px solid var(--line-c);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.pf-nf .pf-nf-amount {
+	margin-top: 4px;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.pf-nf-price {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 2px;
+	border-bottom: 5px solid var(--line-c);
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.pf-nf-price-value {
+	font-family: var(--font-display);
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+.pf-nf-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.pf-nf-table :is(th, td) {
+	padding: 3px 0;
+	border-bottom: 1px solid var(--line-c);
+	text-align: left;
+	vertical-align: baseline;
+}
+
+.pf-nf-table thead th {
+	font-size: 12px;
+	font-weight: 700;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.pf-nf-table tbody th {
+	padding-right: 8px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.pf-nf-table tbody td:nth-child(2) {
+	width: 100%;
+	white-space: nowrap;
+}
+
+.pf-nf-table td:last-child {
+	padding-left: 8px;
+	font-weight: 700;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.pf-nf-table .pf-nf-sub th {
+	padding-left: 16px;
+	font-weight: 400;
+}
+
+.pf-nf-minor tr:first-child > * {
+	border-top: 10px solid var(--line-c);
+}
+
+.pf-nf-minor th {
+	font-weight: 400;
+}
+
+.pf-nf-minor tr:last-child > * {
+	border-bottom: 0;
+}
+
+.pf-nf .pf-nf-foot {
+	padding-top: 4px;
+	border-top: 5px solid var(--line-c);
+	font-size: 11px;
+	line-height: 1.35;
+}
+
+/* Plate 10: incident postmortem, a plain hairline document */
+
+.pf-pm {
+	container: pm / inline-size;
+	padding: clamp(18px, 3.4vw, 40px);
+	border: var(--border-hairline);
+	border-radius: var(--radius-small);
+	background: var(--card);
+}
+
+.pf-pm-head {
+	margin-bottom: 20px;
+}
+
+.pf-pm-kicker {
+	margin: 0 0 8px;
+	color: var(--coral-text);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.pf-pm-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: clamp(24px, 3.4vw, 34px);
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
+
+.pf-pm-byline {
+	margin: 10px 0 0;
+	color: var(--ink-2);
+	font-size: 14px;
+}
+
+.pf-pm-facts {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: 24px;
+	margin: 0;
+	border-top: var(--border-hairline);
+}
+
+.pf-pm-facts div {
+	display: grid;
+	gap: 2px;
+	padding: 8px 0;
+	border-bottom: var(--border-hairline);
+}
+
+.pf-pm-facts dt {
+	color: var(--ink-2);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.pf-pm-facts dd {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 600;
+	font-feature-settings: var(--mono-features);
+	font-variant-numeric: tabular-nums;
+}
+
+.pf-pm-section {
+	margin: 28px 0 12px;
+	font-family: var(--font-display);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+/* The chunky markers are the plate's one kid-coded element: the motif shapes, drawn larger with the Loud stroke. */
+.pf-pm-timeline {
+	margin: 0;
+	gap: 12px;
+}
+
+.pf-pm-timeline > li {
+	display: grid;
+	grid-template-columns: 5.2em minmax(0, 1fr);
+	gap: 2px 12px;
+	padding-left: 34px;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.pf-pm-timeline > li::before {
+	top: 2px;
+	left: 0;
+	width: 18px;
+	height: 18px;
+	border-width: 2.5px;
+}
+
+.pf-pm-timeline time {
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 700;
+	font-feature-settings: var(--mono-features);
+	font-variant-numeric: tabular-nums;
+}
+
+.pf-pm-text {
+	max-width: 62ch;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.pf-pm-table {
+	margin: 0;
+}
+
+.pf-pm-table table {
+	width: 100%;
+}
+
+.pf-pm-table :is(th, td) {
+	white-space: nowrap;
+}
+
+.pf-pm-table .pf-pm-action {
+	min-width: 16em;
+	white-space: normal;
+}
+
+@container pm (min-width: 520px) {
+	.pf-pm-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container pm (max-width: 360px) {
+	.pf-pm-timeline > li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Plate 11: on-call sticker chart. Gold stars are the kid-coded element, the readout and table carry every figure. */
+
+.pf-slo {
+	container: slo / inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+}
+
+.pf-slo-chart {
+	container: slochart / inline-size;
+	padding: 18px;
+}
+
+.pf-slo-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.pf-slo-sub {
+	max-width: 52ch;
+	margin: 6px 0 14px;
+	color: var(--ink-2);
+	font-size: 14px;
+}
+
+.pf-slo-days {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf-day {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	aspect-ratio: 1;
+	border: var(--border-quiet);
+	border-radius: var(--radius-xs);
+	background: var(--bg-2);
+}
+
+.pf-day[data-spent="true"] {
+	border-style: dashed;
+	background: var(--card);
+}
+
+.pf-day-no {
+	position: absolute;
+	top: 3px;
+	left: 5px;
+	color: var(--ink-2);
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.pf-star {
+	width: 58%;
+	height: auto;
+	margin-top: 6px;
+	overflow: visible;
+}
+
+.pf-star path {
+	fill: var(--butter-fill);
+	stroke: var(--line-c);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.pf-day-spent {
+	margin-top: 8px;
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	font-weight: 700;
+	font-feature-settings: var(--mono-features);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.pf-slo-readout-title {
+	margin: 0 0 10px;
+	font-family: var(--font-display);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.pf-slo-facts {
+	margin: 0;
+	border-top: var(--border-hairline);
+}
+
+.pf-slo-facts div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 7px 0;
+	border-bottom: var(--border-hairline);
+}
+
+.pf-slo-facts dt {
+	color: var(--ink-2);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.pf-slo-facts dd {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 15px;
+	font-weight: 700;
+	font-feature-settings: var(--mono-features);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.pf-slo-table {
+	margin: 16px 0 0;
+}
+
+.pf-slo-table table,
+.pf-spend-table table {
+	width: 100%;
+}
+
+.pf-slo-table :is(th, td),
+.pf-spend-table :is(th, td) {
+	white-space: nowrap;
+}
+
+.pf-slo-table :is(th, td):last-child {
+	text-align: right;
+}
+
+:is(.pf-slo-table, .pf-spend-table) tfoot :is(th, td) {
+	border-top: 1px solid var(--line-muted);
+	font-weight: 700;
+}
+
+.pf-slo-caption,
+.pf-spend-caption {
+	padding: 8px 10px;
+	border-bottom: var(--border-hairline);
+	font-size: 13px;
+	font-weight: 700;
+	text-align: left;
+}
+
+@container slochart (min-width: 600px) {
+	.pf-slo-days {
+		grid-template-columns: repeat(10, minmax(0, 1fr));
+	}
+}
+
+@container slo (min-width: 760px) {
+	.pf-slo {
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	}
+}
+
+/* Plate 12: cloud spend dashboard. The month-to-date total in toy blocks is the kid-coded element. */
+
+.pf-spend-window {
+	margin: 0;
+	color: var(--ink-2);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.pf-spend-stats {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+.pf-spend-stats .pf-stat-value {
+	font-size: 24px;
+	font-variant-numeric: tabular-nums;
+}
+
+.pf-spend-mtd {
+	container: mtd / inline-size;
+}
+
+.pf-spend-stats .pf-blocks-value {
+	margin: 10px 0 8px;
+}
+
+/* Sized to the card: about 10em of blocks and punctuation must fit, so 8.6cqi keeps the total on one line. */
+.pf-blocks {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.08em;
+	font-size: 22px;
+	font-size: min(30px, 8.6cqi);
+	white-space: nowrap;
+}
+
+.pf-block {
+	display: inline-grid;
+	place-items: center;
+	width: 1.12em;
+	height: 1.3em;
+	border: 2px solid var(--line-c);
+	border-radius: var(--radius-xs);
+	background-color: var(--coral-fill);
+	background-image: var(--glaze);
+	background-size: var(--glaze-size);
+	background-position: var(--glaze-position);
+	color: var(--on-accent);
+	box-shadow: var(--shadow);
+	font-family: var(--font-display);
+	font-weight: 800;
+	line-height: 1;
+}
+
+.pf-block:nth-of-type(4n + 2) {
+	background-color: var(--butter-fill);
+}
+
+.pf-block:nth-of-type(4n + 3) {
+	background-color: var(--mint-fill);
+}
+
+.pf-block:nth-of-type(4n + 4) {
+	background-color: var(--peri-fill);
+}
+
+.pf-spend-bars {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf-spend-bars li {
+	display: grid;
+	grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Bar widths are the table figures over the $24,000 scale, written out so the chart cannot drift from the data. */
+.pf-spend-compute {
+	--pf-actual: 18402.16;
+	--pf-forecast: 23002.7;
+	--pf-budget: 22000;
+}
+
+.pf-spend-runners {
+	--pf-actual: 9736.48;
+	--pf-forecast: 12170.6;
+	--pf-budget: 12000;
+}
+
+.pf-spend-database {
+	--pf-actual: 6877.24;
+	--pf-forecast: 8596.55;
+	--pf-budget: 10000;
+}
+
+.pf-spend-storage {
+	--pf-actual: 4118.92;
+	--pf-forecast: 5148.65;
+	--pf-budget: 5500;
+}
+
+.pf-spend-egress {
+	--pf-actual: 2151.64;
+	--pf-forecast: 2689.55;
+	--pf-budget: 4000;
+}
+
+.pf-spend-logs {
+	--pf-actual: 1309.04;
+	--pf-forecast: 1636.3;
+	--pf-budget: 2500;
+}
+
+.pf-spend-track {
+	position: relative;
+	height: 22px;
+	border-left: 1px solid var(--line-muted);
+}
+
+.pf-spend-forecast,
+.pf-spend-actual,
+.pf-spend-budget {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	box-sizing: border-box;
+}
+
+.pf-spend-forecast {
+	width: calc(var(--pf-forecast) / 24000 * 100%);
+	border: 2px dashed var(--mint-fill);
+	border-radius: 2px;
+}
+
+.pf-spend-actual {
+	top: 5px;
+	bottom: 5px;
+	width: calc(var(--pf-actual) / 24000 * 100%);
+	border: 2px solid var(--mint-fill);
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--mint-fill) 24%, transparent);
+}
+
+.pf-spend-budget {
+	top: -5px;
+	bottom: -5px;
+	left: calc(var(--pf-budget) / 24000 * 100%);
+	width: 0;
+	margin-left: -1.5px;
+	border-left: 3px solid var(--ink);
+}
+
+.pf-spend-bars [data-over="true"] .pf-spend-forecast {
+	border-color: var(--coral-fill);
+}
+
+.pf-key-swatch[data-tone="forecast"] {
+	border: 2px dashed var(--mint-fill);
+	background: transparent;
+}
+
+.pf-key-swatch[data-tone="budget"] {
+	width: 0;
+	height: 14px;
+	border: 0;
+	border-left: 3px solid var(--ink);
+	border-radius: 0;
+}
+
+.pf-spend-table {
+	margin: 0;
+}
+
+.pf-spend-table .pf-num {
+	text-align: right;
+}
+
+.pf-spend-table td.pf-num {
+	font-family: var(--font-mono);
+	font-feature-settings: var(--mono-features);
+	font-variant-numeric: tabular-nums;
+}
+
+@container app (min-width: 520px) {
+	.pf-spend-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.pf-spend-mtd {
+		grid-column: 1 / -1;
+	}
+}
+
+@container app (min-width: 900px) {
+	.pf-spend-stats {
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.pf-spend-mtd {
+		grid-column: auto;
 	}
 }
 

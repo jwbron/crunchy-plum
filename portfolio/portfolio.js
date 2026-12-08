@@ -12,7 +12,8 @@ bindThemeToggle({
 toggleEl?.removeAttribute("hidden");
 
 // Plate index: aria-current="location" follows the fragment first, then the plate crossing a reading line
-// 40% down the viewport. Plates 05 and 06 can share a row, so ties go to the fragment target, then DOM order.
+// 40% down the viewport. Plates 05 and 06 (and 09 and 10 on wide screens) share a row, so ties go to the fragment
+// target, then DOM order.
 const indexLinks = new Map(
 	[...document.querySelectorAll('.pf-index a[href^="#plate-"]')].map((link) => [link.getAttribute("href").slice(1), link]),
 );
