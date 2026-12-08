@@ -35,7 +35,7 @@
 				<a class="nav-link" href="#plate-08"><span aria-hidden="true">08</span><span class="visually-hidden">Plate 08, Stationery</span></a>
 			</nav>
 			<div class="topbar-actions pf-topbar-actions">
-				<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Light theme" aria-pressed="false">
+				<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Light theme" aria-pressed="false" hidden>
 					<span class="half-disc" aria-hidden="true"></span>
 				</button>
 			</div>
@@ -47,7 +47,8 @@
 				<h1 class="display pf-intro-title">Catalogue of works</h1>
 				<p class="pf-intro-lede">
 					One porcelain language fired across eight media. Every plate is a single artifact, cut from the same tiles and
-					labelled with the asymmetry it spends. The form may be odd. The fit is always perfect.
+					labelled with the asymmetry it spends. The form may be odd. The fit is always perfect. The plates are static
+					mockups, so their buttons and fields are drawn, not wired.
 				</p>
 				<dl class="pf-key">
 					<div class="pf-key-row">
@@ -96,7 +97,7 @@
 							<div class="pf-browser">
 								<div class="pf-browser-bar" aria-hidden="true">
 									<span class="pf-browser-dots"><span></span><span></span><span></span></span>
-									<span class="pf-browser-url">kiln.build</span>
+									<span class="pf-browser-url">kiln.example</span>
 								</div>
 								<div class="pf-landing">
 									<div class="pf-landing-nav">
@@ -119,8 +120,8 @@
 												is done before you look up.
 											</p>
 											<div class="pf-landing-actions">
-												<button type="button" class="btn btn-primary">Install Kiln</button>
-												<button type="button" class="btn">Read the docs</button>
+												<span class="btn btn-primary">Install Kiln</span>
+												<span class="btn">Read the docs</span>
 											</div>
 											<p class="pf-landing-install"><span class="pf-landing-prompt" aria-hidden="true">$</span> npx kiln fire</p>
 										</div>
@@ -175,12 +176,11 @@
 										<span class="nav-link">Glazes</span>
 									</div>
 									<div class="topbar-actions">
-										<label class="search-field pf-app-search">
+										<span class="search-field pf-app-search">
 											<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-											<span class="visually-hidden">Search firings</span>
-											<input type="search" placeholder="Search firings">
-										</label>
-										<button type="button" class="btn btn-primary">New firing</button>
+											<span class="pf-search-placeholder">Search firings</span>
+										</span>
+										<span class="btn btn-primary">New firing</span>
 									</div>
 								</div>
 								<div class="pf-app-body">
@@ -244,6 +244,24 @@
 												<li><span class="pf-key-swatch" data-tone="butter" aria-hidden="true"></span>Retried</li>
 												<li><span class="pf-key-swatch" data-tone="coral" aria-hidden="true"></span>Failed</li>
 											</ul>
+											<details class="disclosure pf-chart-data">
+												<summary>Daily counts</summary>
+												<div class="disclosure-body">
+													<table>
+														<caption class="visually-hidden">Firings per day by result</caption>
+														<thead><tr><th scope="col">Day</th><th scope="col">Passed</th><th scope="col">Retried</th><th scope="col">Failed</th></tr></thead>
+														<tbody>
+															<tr><th scope="row">Mon</th><td>18</td><td>1</td><td>0</td></tr>
+															<tr><th scope="row">Tue</th><td>22</td><td>2</td><td>1</td></tr>
+															<tr><th scope="row">Wed</th><td>15</td><td>1</td><td>0</td></tr>
+															<tr><th scope="row">Thu</th><td>24</td><td>3</td><td>2</td></tr>
+															<tr><th scope="row">Fri</th><td>20</td><td>1</td><td>1</td></tr>
+															<tr><th scope="row">Sat</th><td>6</td><td>0</td><td>0</td></tr>
+															<tr><th scope="row">Sun</th><td>7</td><td>1</td><td>0</td></tr>
+														</tbody>
+													</table>
+												</div>
+											</details>
 										</div>
 										<div class="pf-app-side">
 											<div class="card pf-stat">
@@ -329,14 +347,14 @@
 									<div class="prose pf-essay-part">
 										<p>
 											Porcelain forgives nothing. A slab that is a quarter millimetre too wide will not seat, and a glaze that runs
-											will weld two tiles into one. That is why the studio cuts with light. <mark class="highlight">The laser decides
-											the fit, so the hand is free to decide the form.</mark>
+											will weld two tiles into one. That is why the studio cuts with light. The laser decides
+											the fit, so the hand is free to decide the form.
 										</p>
 										<p>
-											We keep three rules taped to the kiln door. They read like a contradiction until you have fired a few hundred
+											We keep four rules taped to the kiln door. They read like a contradiction until you have fired a few hundred
 											tiles.
 										</p>
-										<ul class="list-geometric" role="list">
+										<ul>
 											<li>Cut the silhouette however you like.</li>
 											<li>Never vary the wall thickness.</li>
 											<li>Glaze the surfaces people touch and leave the rest as bisque.</li>
@@ -347,7 +365,6 @@
 										<p>The form may be odd. The fit is always perfect.</p>
 									</aside>
 									<div class="prose pf-essay-part">
-										<hr class="squiggle" data-tone="peri" data-length="short">
 										<p>
 											The side wall is the part visitors remember. Seen from one fixed angle it reads as a hard shadow that never
 											blurs and always falls down and to the right. Press a tile and it sinks into its socket, and the wall
@@ -358,8 +375,8 @@
 							</article>
 						</div>
 						<figcaption class="pf-caption">
-							Swiss calm for the reading column. The accents are spread one per screenful: a butter highlight, the geometric list, a
-							peri squiggle and a sweep-corner pull quote set off the measure.
+							Swiss calm for the reading column. The sweep-corner pull quote set off the measure is the one Level 2 accent, so the
+							prose, the list and the rules stay plain.
 						</figcaption>
 					</figure>
 				</section>
@@ -401,9 +418,9 @@
 					<div class="pf-plate-head">
 						<p class="pf-plate-no">Plate 05</p>
 						<h2 class="pf-plate-title" id="plate-05-title">Kiln, mobile</h2>
-						<span class="pf-level" data-level="1">
-							<svg class="mark pf-level-mark" viewBox="0 0 64 24" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="7" class="mark-coral"/><polygon points="32,3.5 40.5,12 32,20.5 23.5,12" class="pf-level-off"/><path d="M47 18.5 L54 5.5 L61 18.5 Z" class="pf-level-off"/></svg>
-							Level 1 · Signature, plus one tilt
+						<span class="pf-level" data-level="2">
+							<svg class="mark pf-level-mark" viewBox="0 0 64 24" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="7" class="mark-coral"/><polygon points="32,3.5 40.5,12 32,20.5 23.5,12" class="mark-butter"/><path d="M47 18.5 L54 5.5 L61 18.5 Z" class="pf-level-off"/></svg>
+							Level 2 · Accent
 						</span>
 					</div>
 					<figure class="pf-figure">
@@ -417,9 +434,9 @@
 									</div>
 									<div class="pf-phone-head">
 										<span class="brand-name">Kiln</span>
-										<button type="button" class="icon-btn" aria-label="Notifications">
+										<span class="icon-btn" role="img" aria-label="Notifications">
 											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5h4"/></svg>
-										</button>
+										</span>
 									</div>
 									<h3 class="pf-phone-title">Tonight's firing</h3>
 									<div class="banner" data-tone="mint">
@@ -431,7 +448,7 @@
 										<li><span>studio/docs</span><span class="badge" data-tone="butter">retried</span></li>
 										<li><span>lab/legacy-ui</span><span class="badge" data-tone="neutral">skipped</span></li>
 									</ul>
-									<button type="button" class="btn btn-approve btn-block">Ship release</button>
+									<span class="btn btn-approve btn-block">Ship release</span>
 								</div>
 							</div>
 						</div>
@@ -527,8 +544,8 @@
 							</div>
 						</div>
 						<figcaption class="pf-caption">
-							Every color is a slot from tokens.json color.ansi, the same values shipped in themes/ghostty-dark and
-							themes/ghostty-light. The window is a Loud tile, the session itself stays flat.
+							Every swatch and every colored word is a slot from tokens.json color.ansi, the same values shipped in
+							themes/ghostty-dark and themes/ghostty-light. The window is a Loud tile, the session itself stays flat.
 						</figcaption>
 					</figure>
 				</section>
@@ -553,7 +570,7 @@
 										<p class="pf-bizcard-role">Kiln master · Kiln Labs</p>
 									</div>
 									<p class="pf-bizcard-contact">
-										<span>mira@kiln.build</span>
+										<span>mira@kiln.example</span>
 										<span>+44 20 7946 0412</span>
 									</p>
 								</div>
