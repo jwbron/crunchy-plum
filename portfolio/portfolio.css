@@ -793,6 +793,11 @@
 	width: 100%;
 }
 
+/* Data never wraps mid-value: narrow screens scroll the table inside its own hairline frame. */
+.pf-app-table :is(th, td) {
+	white-space: nowrap;
+}
+
 @container app (max-width: 760px) {
 	.pf-app-search {
 		display: none;
@@ -1116,7 +1121,8 @@
 
 .pf-poster-line-big {
 	z-index: 0;
-	font-size: 36cqi;
+	/* Sized so the plate ends inside the 7cqi margin: the form may be odd, the fit is always perfect. */
+	font-size: 30cqi;
 	line-height: 1;
 }
 
@@ -1214,8 +1220,9 @@
 	font-size: 13px;
 	line-height: 1.6;
 	font-feature-settings: var(--mono-features);
-	white-space: pre-wrap;
-	overflow-wrap: anywhere;
+	/* A terminal never reflows: narrow screens scroll the session sideways inside the window. */
+	white-space: pre;
+	overflow-x: auto;
 }
 
 .pf-term-cursor {
