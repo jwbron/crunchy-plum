@@ -10,30 +10,45 @@
 
 > Crunchy borders belong on things you press. Quiet borders belong on things you read.
 
-Soft, squishy plum surfaces, powdery pastels, and rubbery springs colliding with harsh, sharp 2.5px ink borders and zero-blur offset shadows. **crunchy-plum** is a tactile design language built from four rules:
+**crunchy-plum** is an imaginary ideal of scientific porcelain: laser-cut tiles with a perfect fit, finished in matte speckled glazes, inked at the cut with crisp 2.5px borders, and standing on a hard slab-edge shadow. Its lineage is restrained Memphis with a light, modernized nod to 1990s Nickelodeon. Memphis on the things you touch, Swiss calm on the things you read. It is built from five rules:
 
 - **Press loud. Read quiet. Scan hairline.** Primary actions and focal cards get thick ink borders and hard offset shadows. Reading cards get muted strokes with zero shadow. Dense tables get hairlines and zero shadow.
 - **Fills take plum ink. Text takes its own token.** Every pastel splits into `--<accent>-fill` (always under `#261d38` plum ink) and `--<accent>-text` (adaptive ink, WCAG AA in both themes at 4.85:1 minimum).
-- **Shadows are ink, never fog.** Hard zero-blur ink offsets in `--line-c` belong strictly to the Loud tier, snapping inward on press in 80ms while Quiet and Hairline stay completely shadow-free.
+- **Shadows are slab edges, never fog.** The hard zero-blur offset in `--line-c` is the side wall of a cut porcelain tile seen from one fixed angle, so it never blurs and always falls down and to the right. It belongs strictly to the Loud tier and collapses on press as the tile seats into its socket (`--duration-press`, 110ms). Quiet and Hairline stay completely shadow-free.
 - **No border, no fill.** A pastel fill never floats naked without an ink contour.
+- **The form may be odd. The fit is always perfect.** Composition, silhouette, corner cuts, placement, and rotation may go asymmetric. Stroke weight, gap tolerances, alignment within a component, contrast, and shadow direction never do.
 
 <p align="center">
   <img src="./assets/specimen-preview.svg" alt="crunchy-plum dark plum and light lavender component specimen" width="960">
 </p>
 
-## Motion
+## Material and Motion
 
-### Hard surface, soft touch (fast to click, soft to arrive)
+### Precision porcelain, soft touch (fast to click, soft to arrive)
 
-**Hard surface, soft touch.** Matte surfaces with the warmth of **ceramic, eggshell paint, cotton paper, and textiles**, paired with the **weighted, long-travel actuation of a precision-machined button**: tactile, firm, and crisp, with a cushioned give from its tolerance. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+**Precision porcelain, soft touch.** Laser-cut porcelain tiles in a **matte speckled glaze**, like speckled stoneware (never glossy, never chrome, never frosted glass, never toy plastic). Filled controls and status banners carry the glaze because they are the surfaces you touch. Quiet and Hairline surfaces stay flat like unglazed bisque. Each Loud tile sits in a socket cut to its exact size, and pressing it seats the tile with a short, weighted travel and the cushioned give of a perfect tolerance fit. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
 
-- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel into the collapsed hard shadow rather than a harsh teleport.
+- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel as the tile seats and its slab edge collapses, rather than a harsh teleport.
 - **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`) using a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring`, so prompts glide up and cards settle without feeling harsh or frantic.
 - **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave) that halts all spatial movement under `prefers-reduced-motion: reduce` while keeping a non-moving opacity cadence on `.working-indicator`.
+
+### Asymmetry levels
+
+Asymmetry comes in three levels with fixed budgets:
+
+- **Level 1 Signature** (core CSS, always on): the signature cut (`14px 28px 14px 4px`) on Loud containers and the speckled glaze on filled controls and banners, AA-verified by `npm run check`.
+- **Level 2 Accent** (`css/motifs.css`, at most one per view): tilt, sticker, squiggle rule, corner sweeps, highlight, and the other motifs.
+- **Level 3 Provocation** (`css/motifs.css`, at most one per page, landing and editorial surfaces only): the stacked tile and the bleed shape.
+
+The full rules, including where each level is banned, live in [PRINCIPLES.md](./PRINCIPLES.md#4-form-and-asymmetry).
 
 Zero runtime dependencies. Verified WCAG AA contrast across every pastel fill, adaptive text ink, syntax token, and composited diff line in both dark plum and light lavender themes.
 
 To explore the interactive specimen locally (live dark/light toggle, modal drawer and dialog sheet, contrast matrix, and animated marks), clone the repo and open `preview/index.html` in a browser or serve the folder with `npx serve .` and visit `/preview/`.
+
+## Portfolio
+
+`portfolio/index.html` is a catalogue of plates that shows the language applied: a landing page, an app dashboard, an essay, a slide, a mobile screen, a poster, a terminal, and stationery. Each plate is labeled with its asymmetry level. Open it the same way as the preview: clone the repo and open `portfolio/index.html` in a browser, or serve the folder with `npx serve .` and visit `/portfolio/`.
 
 ## Quick Start
 
@@ -41,7 +56,7 @@ To explore the interactive specimen locally (live dark/light toggle, modal drawe
 
 ```html
 <link rel="stylesheet" href="./node_modules/crunchy-plum/dist/bundle.css">
-<!-- Optional: editorial and printmaking motifs (opt-in, excluded from bundle.css) -->
+<!-- Optional: Level 2 and Level 3 asymmetry motifs (opt-in, excluded from bundle.css) -->
 <link rel="stylesheet" href="./node_modules/crunchy-plum/css/motifs.css">
 <button type="button" class="btn btn-primary">Deploy</button>
 <button type="button" class="btn btn-approve">Approve</button>
@@ -91,7 +106,7 @@ Declare the cascade layer order before importing Tailwind so `cp.*` layers sit b
 @import "crunchy-plum/motion.css";
 /* Optional: include raw .btn, .badge, .card, .sheet, .drawer classes */
 @import "crunchy-plum/components.css";
-/* Optional: warm editorial and printmaking motifs (@layer cp.motifs) */
+/* Optional: Level 2 and Level 3 asymmetry motifs (@layer cp.motifs) */
 @import "crunchy-plum/motifs.css";
 ```
 
@@ -137,7 +152,7 @@ All core CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp
 | `crunchy-plum/components.css` | `css/components.css` | Topbar recipes (`.topbar`, `.nav-link`, `.brand`, `.search-field`), buttons, secondary pills, cards, `.instrument-panel`, inputs, banners, toasts, modal drawer/sheet, marks |
 | `crunchy-plum/syntax.css` | `css/syntax.css` | `.prose` markdown, shadow-free fenced code, `kanagawa-vivid` syntax, diffs |
 | `crunchy-plum/motion.css` | `css/motion.css` | Two-speed "fast to click, soft to arrive" physics, mark hops, reduced-motion cadence |
-| `crunchy-plum/motifs.css` | `css/motifs.css` | Opt-in editorial and printmaking accents (`@layer cp.motifs`, excluded from `bundle.css`) |
+| `crunchy-plum/motifs.css` | `css/motifs.css` | Opt-in Level 2 Accent and Level 3 Provocation motifs (`@layer cp.motifs`, excluded from `bundle.css`) |
 | `crunchy-plum/tailwind.css` | `css/tailwind.css` | Tailwind v4 `@theme inline` tokens and `border-loud`/`quiet`/`hairline` utilities |
 | `crunchy-plum/bundle.css` | `dist/bundle.css` | Single-file core bundle (`tokens + base + components + syntax + motion`, excludes opt-in `motifs.css`) |
 | `crunchy-plum/theme` | `js/theme.js` | Zero-dep theme controller and HTML-safe pre-paint snippet helper |

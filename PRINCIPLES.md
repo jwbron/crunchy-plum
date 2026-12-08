@@ -2,17 +2,42 @@
 
 Crunchy borders belong on things you press. Quiet borders belong on things you read.
 
-**crunchy-plum** unites warm neo-brutalism, Bauhaus geometric clarity, and Kanagawa woodblock color harmony across web apps, slide decks, architecture diagrams, charts, printed artifacts, native mobile apps, and developer terminals.
+**crunchy-plum** is an imaginary ideal of scientific porcelain: laser-cut tiles with a perfect fit, finished in matte speckled glazes, arranged with restrained Memphis asymmetry. One language covers web apps, slide decks, architecture diagrams, charts, printed artifacts, native mobile apps, and developer terminals.
 
 ---
 
 ## 1. Core Ethos
 
-The name is the thesis: **soft and squishy meets harsh and sharp.**
+### The Material: Precision Porcelain
 
-- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender-paper (`#f1ecf7`) surfaces, powdery Kanagawa pastels, generous pill curves, organic felt-tip highlights, and rubbery squash-and-stretch spring motion.
-- **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur hard offset drop shadows (`3px 3px 0`), instant snap-collapse press physics, and sharp `4px` corners set directly against sweeping curves.
-- **Joyful precision**: Bauhaus primary forms (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
+Every surface is a tile cut from an imaginary scientific porcelain. The tiles are laser-cut, so every edge is exact and every tile fits its neighbor and its socket with no gap and no slop. Fills are finished in artisan **matte** glazes with a subtle speckle, like a speckled stoneware glaze. The material is never glossy, never chrome, never frosted glass, and never toy plastic.
+
+- **The ink is the cut.** Crisp `2.5px` ink borders (`--line-c`) trace the laser cut around every Loud tile.
+- **The shadow is the slab edge.** The hard zero-blur offset (`3px 3px 0 var(--line-c)`) is not a drop shadow. It is the visible side wall of a cut porcelain slab, its thickness, seen from one fixed angle. That is why it never blurs, always points down and to the right, and collapses on press: the tile seats into its socket.
+- **Glazed surfaces are the ones you touch.** Filled controls and status banners carry the speckled glaze (`--glaze`). Quiet and Hairline surfaces stay flat, like unglazed bisque.
+
+### Lineage: Restrained Memphis
+
+The lineage is Memphis, held back. Ettore Sottsass, who founded Memphis, worked in ceramics his whole career, so the porcelain and the postmodern forms share a root. On top of that sits a light, modernized nod to 1990s Nickelodeon irreverence: pastel tiles, a squiggle rule, a sticker that overhangs its card. Postmodern asymmetry is there to wake the viewer up. It can be borderline, but it is never off-putting.
+
+**Thesis: Memphis on the things you touch, Swiss calm on the things you read.** The three border tiers (Loud, Quiet, Hairline, see section 3) are the restraint mechanism. Loud tiles get the signature cut and the slab edge, and filled controls get the glaze. Quiet and Hairline surfaces stay flat and aligned so long reading never fights the decoration.
+
+### The Core Rule
+
+**The form may be odd. The fit is always perfect.**
+
+- **May be asymmetric**: composition, silhouette, corner cuts, placement, and rotation.
+- **Never asymmetric**: stroke weight, gap tolerances, alignment within a component, contrast, and shadow direction.
+
+Section 4 sets the three asymmetry levels and how often each may appear.
+
+### Soft and Squishy Meets Harsh and Sharp
+
+The name still carries the polarity.
+
+- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender (`#f1ecf7`) surfaces, powdery pastel glazes, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
+- **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur slab-edge shadows (`3px 3px 0`), firm press travel, and crisp `4px` laser-cut corners set directly against sweeping `28px` curves.
+- **Joyful precision**: the three-shape mark (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
 
 ### Surface and Ink Ladder
 
@@ -35,7 +60,7 @@ The name is the thesis: **soft and squishy meets harsh and sharp.**
 Pastels glow on dark plum surfaces, yet raw pastels fail WCAG AA text contrast on light paper. **crunchy-plum** solves this permanently by splitting every accent into two explicit tokens:
 
 1. **`--<accent>-fill`**: the theme-invariant soft pastel used as a filled background (badges, pills, status buttons, banners, geometric marks). It is **always** paired with `#261d38` (`--on-accent`) ink and a crisp border so it holds **6.79:1 to 11.16:1** in both themes.
-2. **`--<accent>-text`**: the foreground text color used for colored labels, links, inline highlights, and icons sitting directly on `--bg`, `--bg-2`, or `--card`. In dark mode it reuses the luminous pastel (**5.69:1 to 11.12:1**). In light mode it shifts to a deeply saturated woodblock ink tuned for **4.85:1 to 7.03:1** across every light surface.
+2. **`--<accent>-text`**: the foreground text color used for colored labels, links, inline highlights, and icons sitting directly on `--bg`, `--bg-2`, or `--card`. In dark mode it reuses the luminous pastel (**5.69:1 to 11.12:1**). In light mode it shifts to a deeply saturated ink tuned for **4.85:1 to 7.03:1** across every light surface.
 
 Never set raw `--<accent>-fill` as foreground text on a light surface, and never set white text on a pastel fill.
 
@@ -69,7 +94,7 @@ Run `npm run check` at any time to recompute and enforce every contrast ratio in
 
 ## 3. Three-Tier Border Restraint
 
-Neo-brutalism breaks down when every nested box screams at maximum stroke weight. **crunchy-plum** scales all three border tiers from one base stroke `S` so web, slides, native apps, and print stay visually identical.
+A loud language breaks down when every nested box screams at maximum stroke weight. The three tiers are the restraint mechanism: Loud tiles take the Memphis energy, Quiet and Hairline surfaces keep the Swiss calm. **crunchy-plum** scales all three border tiers from one base stroke `S` so web, slides, native apps, and print stay visually identical.
 
 ### Ratio Definition (Base Stroke `S`)
 
@@ -98,9 +123,72 @@ Neo-brutalism breaks down when every nested box screams at maximum stroke weight
 
 ---
 
-## 4. Geometric Mark Rules
+## 4. Form and Asymmetry
 
-The signature **crunchy-plum** mark is a horizontal Bauhaus triad of three equal-weight shapes, always ordered left to right:
+**The form may be odd. The fit is always perfect.** Asymmetry comes in three levels. Each level is louder than the one before, has a tighter budget, and is allowed in fewer places.
+
+| Level | Budget | Ships in | Allowed on | Never on |
+| :--- | :--- | :--- | :--- | :--- |
+| **Level 1: Signature** | Always on | Core (`css/tokens.css`, `css/components.css`, `dist/bundle.css`) | Loud containers, filled controls, status banners | Quiet and Hairline surfaces, reading prose |
+| **Level 2: Accent** | At most one per view | `css/motifs.css` (opt-in) | One focal badge, card, figure, divider, pullout, or announcement | Form fields, table rows, navigation rails, logs, dense app chrome |
+| **Level 3: Provocation** | At most one per page | `css/motifs.css` (opt-in) | Landing pages and editorial surfaces (heroes, essays, posters, slides) | App chrome, forms, tables, body copy |
+
+### Level 1: Signature (core, always on)
+
+- **Signature cut**: Loud containers (`.card-loud`, `.sheet`, `.lightbox`, `.instrument-panel`) use `border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))`. With the default tokens that is `14px 28px 14px 4px`: a sweeping top-right corner and a crisp laser-cut bottom-left corner. The value resolves on each element, so a scoped `--radius` override still applies. Set `--shape-signature` on an element to replace the whole shape. Never set `--shape-signature` on `:root`, because it would freeze `--radius` before scoped overrides can apply (`npm run check` fails if it is).
+- **Speckled glaze**: filled controls and status banners carry `--glaze`. That covers every `.btn` variant except `.btn-primary`, plus `.icon-btn`, `.theme-toggle`, and `.banner`. The glaze is three coprime dot grids (`7px 7px`, `11px 13px`, `17px 19px`) painted in `--glaze-speck`, plum ink `#261d38` at 6%. The Level 2 sticker and the Level 3 stacked tile reuse the same glaze.
+- **Cobalt stays unglazed**: `.btn-primary` keeps a flat cobalt fill. Its dark-theme label contrast is 4.96:1, which leaves no headroom for speckle.
+
+### Glaze Contrast Guarantee
+
+Glaze is texture, never information, and it never sits under reading prose. The worst case is three specks stacked on one pixel: `1 - 0.94^3`, about 16.9% plum ink. `npm run check` composites both the single 6% speck and the 16.9% stack over every pastel fill against `--on-accent` ink, and over `--card` against `--ink`, in both themes, and fails anything under 4.5:1.
+
+| Accent | Worst stacked glaze vs `--on-accent` |
+| :--- | :--- |
+| **coral** | 5.81:1 |
+| **butter** | 8.09:1 |
+| **mint** | 7.18:1 |
+| **sakura** | 6.57:1 |
+| **peri** | 5.14:1 (worst case) |
+| **violet** | 5.30:1 |
+
+Under `prefers-contrast: more`, `--glaze` resolves to `none` and every glazed surface falls back to its flat fill.
+
+### Level 2: Accent (`css/motifs.css`, at most one per view)
+
+One accent per view, on a focal element. The new accents are:
+
+- **Tilt** (`.tilt`): a static `-2.5deg` rotation on one badge, card, or figure. `data-tilt="right"` turns it `2.5deg`, `data-tilt="slight"` turns it `-1.25deg`. Rotation is static, not motion, so it holds under reduced motion. Never tilt form fields or table rows.
+- **Sticker** (`.sticker` inside `.has-sticker`): a glazed Loud pastel seal that overhangs the top-right edge of its parent at `6deg`. `data-tone` picks the pastel (butter by default), `data-side="left"` moves it to the top-left at `-6deg`. Decorative or a short label only.
+- **Squiggle rule** (`.squiggle`): a laser-cut wave divider masked from the same-origin `assets/squiggle.svg`, so it survives `img-src 'self'`. Without mask support, and in forced colors, it falls back to a plain `2.5px` rule. `data-tone` takes `coral`, `peri`, `mint`, or `muted`, and `data-length="short"` cuts it to `96px`. Decorative: use it on `<hr>` or with `aria-hidden="true"`.
+
+The existing motifs (corner sweeps, highlight, geometric list markers, stripe edge, polka dots, and ticket) also count as Level 2 accents. Section 8 lists them all.
+
+### Level 3: Provocation (`css/motifs.css`, at most one per page)
+
+Landing and editorial surfaces only. Never in app chrome, forms, tables, or body copy.
+
+- **Stacked tile** (`.stack-tile` wrapper): seats a second glazed pastel tile behind its child card. The tile pivots on the card's bottom-left corner, so it slips out to the right and down only, never left or up. The wrapper reserves `16px` (`12px` under `600px`) so the slip never causes horizontal scrolling. The tilt is `2deg` (`1.25deg` under `600px`). `data-tone` picks the pastel (peri by default), and `data-tilt="left"` mirrors it. The tile edge is inked and casts no shadow, so there is still only one shadow direction.
+- **Bleed** (`.bleed` container): an oversized inked circle (coral by default) cropped by its container edge. It is painted as a gradient on a decoration layer that clips itself, so the container never needs `overflow: hidden` and child Loud shadows and focus outlines stay intact. `data-shape="half"` drops it to a half disc on the bottom edge, and `data-tone` picks the pastel.
+- **Bleed label** (`.bleed-label`): any text that overlaps a bleed shape **must** sit in `.bleed-label`, an opaque `--bg` plate with `--ink` type, so it holds AA over the shape.
+
+Both Level 3 decorations are hidden under `prefers-contrast: more`.
+
+### Never Asymmetric
+
+Whatever the level, these stay exact:
+
+- **Stroke weight**: every tier keeps its exact stroke (section 3), on tilted, stickered, and stacked elements alike.
+- **Gap tolerances**: spacing between tiles, and between a tile and its socket, stays on the spacing tokens.
+- **Alignment within a component**: labels, icons, and actions inside one component line up. Only the component itself may tilt or overhang.
+- **Contrast**: every text pairing holds WCAG AA in both themes, whatever the shape behind it.
+- **Shadow direction**: every slab edge falls down and to the right. Decorative layers cast no shadow of their own.
+
+---
+
+## 5. Geometric Mark Rules
+
+The signature **crunchy-plum** mark is the three-shape mark (the triad): three equal-weight shapes in a horizontal row, always ordered left to right:
 
 1. **Coral circle** (`#f2a28c`)
 2. **Butter diamond** (`#f2d58c`, a square rotated 45 degrees)
@@ -123,7 +211,7 @@ The signature **crunchy-plum** mark is a horizontal Bauhaus triad of three equal
 
 ---
 
-## 5. Typography, Syntax, and Motion
+## 6. Typography, Syntax, and Motion
 
 ### Type Stack
 
@@ -131,25 +219,25 @@ The signature **crunchy-plum** mark is a horizontal Bauhaus triad of three equal
 - **Body (`--font-body`)**: `Schibsted Grotesk` (weights 400, 500, 600, 700) at `16px` base size and `1.5` to `1.65` line height for editorial prose and UI labels.
 - **Monospace (`--font-mono`)**: `Monaspace Neon` with `MonaspiceNe Nerd Font Mono` and `ui-monospace` fallbacks, enabling OpenType features `"calt" 1, "liga" 1, "cv11" 1` across code blocks, diffs, inline code, keycaps, and mono pills.
 
-### Two Palettes: Pastels vs Kanagawa Syntax
+### Two Palettes: Pastels vs `kanagawa-vivid` Syntax
 
-Pastels are for fills you can touch. Kanagawa inks are for type on the code recess.
+Pastels are for glazed fills you can touch. The `kanagawa-vivid` syntax inks are for type on the code recess.
 
 Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mode (`comment #918f87` at 5.32:1, `keyword #957fb8`, `function #7e9cd8`, `string #98bb6c`, `number #d27e99`, `type #7aa89f`, `operator #9cabca`, `property #7fb4ca`) and AA-tuned print inks on `#f4effa` in light mode (`comment #6e6a7a`, `keyword #6f42c1`, `function #2c58b8`, `string #2a6b31`, `number #b03060`, `type #1d7569`, `operator #56607d`, `property #1f6282`).
 
-### Motion and Material Feel: Hard Surface, Soft Touch
+### Motion and Material Feel: Precision Porcelain
 
-**Hard surface, soft touch.** Think of surfaces with the quiet, matte warmth of **unglazed ceramic, eggshell paint, heavy cotton paper, and soft textiles** (never glossy chrome or frosted glass), paired with the **weighted, long-travel actuation of a precision-machined button**: tactile, firm, and crisp, yet with a cushioned give from its tolerance (never a twitchy micro-switch and never a mushy rubber dome). Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+**Precision porcelain, soft touch.** Surfaces are laser-cut porcelain tiles finished in a **matte speckled glaze**, like speckled stoneware (never glossy, never chrome, never frosted glass, never toy plastic). The hard offset shadow is the **slab edge**: the tile's own side wall, seen from one fixed angle, so it never blurs and always falls down and to the right. Each Loud tile sits in a socket cut to its exact size. Pressing it seats the tile: a short, weighted travel that stops firmly, with the cushioned give of a perfect tolerance fit (never a twitchy micro-switch and never a mushy rubber dome). Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
 
-- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`). Under `@media (prefers-reduced-motion: no-preference)`, Loud controls travel smoothly down `(2px, 2px)` into their `1px 1px 0 var(--line-c)` collapsed shadow so you feel real weight and travel rather than a harsh teleport.
-- **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`). Entrances and floating sheets pair with a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)` for weighted hover lifts (`(-1.5px, -1.5px)` with `4.5px 4.5px 0 var(--line-c)` shadow under `@media (hover: hover)`), so prompts glide up and cards settle without feeling harsh or frantic.
+- **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`). Under `@media (prefers-reduced-motion: no-preference)`, Loud controls travel smoothly down `(2px, 2px)` and seat into their socket, the slab edge collapsing to `1px 1px 0 var(--line-c)`, so you feel real weight and travel rather than a harsh teleport.
+- **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`). Entrances and floating sheets pair with a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)` for weighted hover lifts, where the tile rises out of its socket `(-1.5px, -1.5px)` and shows more slab edge (`4.5px 4.5px 0 var(--line-c)` under `@media (hover: hover)`), so prompts glide up and cards settle without feeling harsh or frantic.
 - **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave). The hero geometric mark hops once on load (`3.6s`, add `.is-looping` to loop) and live badge dots breathe gently across `2.4s` twice (`4.8s`, honoring the WCAG 2.2.2 5-second cap). Infinite loops are reserved for `.working-indicator` busy states, which also support `.is-paused`.
 - **Minimum touch target**: every interactive control honors `--hit: 44px` in both axes.
 - **Reduced motion (`@media (prefers-reduced-motion: reduce)`)**: all spatial hops, hover lifts, press translations, half-disc hover rotations, slides, sheets, and transitions halt completely. Only `.working-shape` keeps a calm, non-moving opacity step cadence (`0.35` to `1.0` across `1.8s`, staggered by `0.6s` per shape).
 
 ---
 
-## 6. Cross-Medium Guidance and Drop-In Themes
+## 7. Cross-Medium Guidance and Drop-In Themes
 
 **crunchy-plum** ships concrete non-web artifacts alongside `tokens.json` so slides, diagrams, charts, print, native apps, and terminals stay locked to the same visual system.
 
@@ -158,7 +246,7 @@ Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mod
 - Default to dark plum (`#251e37`) for dimly lit talks and switch to light lavender (`#f1ecf7`) for bright rooms or printed handouts.
 - Use `S = 4px` from the ratio table: one focal Loud card per slide (`4px` `--line-c` stroke, `5px 5px 0` shadow), with supporting material in Quiet cards (`2.5px` `--line-muted`, no shadow) and Hairline dividers (`1.5px`).
 - **Slide type scale**: `Unbounded` Bold at `64px` for slide titles (`36px` section subheads), `Schibsted Grotesk` at `28px` for body text (`20px` captions), `Monaspace Neon` at `22px` for code.
-- **Title slide mark placement**: place the Bauhaus triad at the bottom-left with at least `0.5x` circle-diameter clearspace from both edges.
+- **Title slide mark placement**: place the three-shape mark at the bottom-left with at least `0.5x` circle-diameter clearspace from both edges.
 
 ### Charts and Data Visualization
 
@@ -196,7 +284,7 @@ flowchart LR
 
 - Map `tokens.json` directly into SwiftUI `Color` assets or Jetpack Compose `ColorScheme` values with `S = 2.5pt` / `2.5dp`.
 - Express Loud borders with `2.5pt` / `2.5dp` strokes and an explicit offset duplicate shape drawn behind the button (avoid platform Gaussian elevation shadows, which blur the edge).
-- Pair the `80ms` press collapse with light impact haptic feedback (`UIImpactFeedbackGenerator(.light)` or `HapticFeedbackConstants.KEYBOARD_TAP`) and honor `UIAccessibility.isReduceMotionEnabled` / `Settings.Global.ANIMATOR_DURATION_SCALE` by swapping spatial bounces for the stepped opacity pulse.
+- Pair the `110ms` press collapse (`--duration-press`) with light impact haptic feedback (`UIImpactFeedbackGenerator(.light)` or `HapticFeedbackConstants.KEYBOARD_TAP`) and honor `UIAccessibility.isReduceMotionEnabled` / `Settings.Global.ANIMATOR_DURATION_SCALE` by swapping spatial bounces for the stepped opacity pulse.
 
 ### CLI and Terminal Themes
 
@@ -206,25 +294,30 @@ flowchart LR
 
 ---
 
-## 7. Optional Expressive Motifs (`css/motifs.css`)
+## 8. Optional Asymmetry Motifs (`css/motifs.css`)
 
-**crunchy-plum** ships a small, opt-in printmaking and editorial layer in `css/motifs.css` (exported as `crunchy-plum/motifs.css` inside `@layer cp.motifs`). It stays out of `css/components.css` and `dist/bundle.css` so dense web apps, dashboards, and terminals remain lean, while essays, landing pages, release notes, and slide-like feature blocks can borrow warm printmaking accents without inventing ad-hoc styles.
+**crunchy-plum** ships the Level 2 Accent and Level 3 Provocation layers (section 4) as an opt-in stylesheet, `css/motifs.css` (exported as `crunchy-plum/motifs.css` inside `@layer cp.motifs`). It stays out of `css/components.css` and `dist/bundle.css` so dense web apps, dashboards, and terminals remain lean, while essays, landing pages, release notes, and slide-like feature blocks can borrow accents without inventing ad-hoc styles.
 
 ### Restraint Rules
 
-1. **Use sparingly**: reserve motifs for editorial focal points, feature cards, pullouts, and announcements. Keep dense app chrome, navigation rails, forms, logs, and data tables on the core Loud, Quiet, and Hairline primitives.
+1. **Respect the budgets**: at most one Level 2 accent per view and at most one Level 3 provocation per page, and Level 3 only on landing and editorial surfaces. Keep dense app chrome, navigation rails, forms, logs, and data tables on the core Loud, Quiet, and Hairline primitives.
 2. **One motif per surface**: never stack multiple structural motifs on the same container. Do not combine diagonal stripes, polka-dot fields, asymmetric sweeping corners, and ticket notches on one card.
 3. **Preserve two-token contrast and calm motion**: every motif honors the exact same WCAG AA contrast floors (`>= 4.5:1` text, `>= 3.0:1` UI accents) and `prefers-reduced-motion` discipline as core components.
 
 ### Curated Motif Vocabulary
 
-| Motif | Classes | Craft and Contrast Guarantee |
-| :--- | :--- | :--- |
-| **Asymmetric corners** | `.corner-sweep-tr`, `.corner-sweep-tl`, `.corner-sweep-br`, `.corner-sweep-bl` | Mixes crisp `4px` (`--motif-crisp`) corners with one sweeping `32px` (`--motif-sweep`) corner on editorial or feature cards. |
-| **Expressive links** | `.link-expressive` | Primary `--ink` copy with a permanent `2px` `--cobalt` underline (`>= 4.16:1` dark, `>= 4.56:1` light) that flips to `--coral-text` (`>= 5.02:1` in both themes) on hover and focus. Shifts downward on pointer hover only when `prefers-reduced-motion: no-preference`. |
-| **Organic highlighter** | `.highlight`, `.highlight[data-tone="mint"]` | Felt-tip `0.2em 0.6em 0.2em 0.6em` corners in `--butter-fill` (11.16:1) or `--mint-fill` (9.77:1) under `#261d38` (`--on-accent`) ink with `box-decoration-break: clone` for clean multi-line wrapping. |
-| **Geometric list markers** | `.list-geometric` with `role="list"` (optional `data-leaf="sakura"`) | Cycles four ink-outlined Bauhaus shapes via `4n + 1..4`: coral circle, tilted butter square, mint arch, and peri (or sakura) leaf. Include `role="list"` on the `<ul>` so Safari preserves list semantics when `list-style: none` is set. |
-| **Diagonal stripe edge** | `.accent-stripe-edge` (optional `data-tone`) | Subtle `12px` left hatched print band separated by a hairline. Never sits behind body text. Toned bands use `--<accent>-text` on `--bg-2` (`>= 4.85:1` in both themes). |
-| **Polka-dot patch** | `.accent-dots` | Pure-CSS half-drop risograph dot grid in `--line-subtle` (`#42375f` dark, `#d6cde6` light) that preserves container `background-color`. Both `--ink` (8.51:1 dark, 10.44:1 light) and `--ink-2` (5.18:1 dark, 4.66:1 light) pass WCAG AA directly over the dot pigment. |
-| **Perforated ticket CTA** | `.ticket`, `.ticket-main`, `.ticket-stub` (optional `data-tone`) | Tier 1 Loud card split by a dashed perforation seam with pure-CSS semicircular inked notches (`--motif-ticket-cutout`, defaults to `--bg`). Default stubs hold 11.37:1 / 12.24:1 ink contrast on `--bg-2`, and toned pastel stubs enforce `--on-accent` for copy, muted labels, and `:focus-visible` outlines (`>= 6.79:1`). |
+| Motif | Level | Classes | Craft and Contrast Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Tilt** | 2 Accent | `.tilt` (optional `data-tilt="right"` or `data-tilt="slight"`) | Static `-2.5deg` rotation (`2.5deg` right, `-1.25deg` slight) on one badge, card, or figure. Not motion, so it holds under reduced motion. Never on form fields or table rows. |
+| **Sticker** | 2 Accent | `.sticker` inside `.has-sticker` (optional `data-tone`, `data-side="left"`) | Glazed Loud pastel seal overhanging the parent's top-right corner at `6deg` (`-6deg` top-left with `data-side="left"`). `--on-accent` ink on every pastel fill, covered by the glaze contrast check. |
+| **Squiggle rule** | 2 Accent | `.squiggle` (optional `data-tone="coral"`, `"peri"`, `"mint"`, `"muted"`, `data-length="short"`) | Laser-cut wave masked from same-origin `assets/squiggle.svg`. Falls back to a plain `2.5px` rule without mask support and in forced colors. Decorative only. |
+| **Stacked tile** | 3 Provocation | `.stack-tile` wrapper (optional `data-tone`, `data-tilt="left"`) | Glazed pastel tile seated behind the child card, pivoted on its bottom-left corner so it slips right and down only. Reserves `16px`, tilts `2deg` (`1.25deg` under `600px`). Inked edge, no shadow. Hidden under `prefers-contrast: more`. |
+| **Bleed** | 3 Provocation | `.bleed` container (optional `data-shape="half"`, `data-tone`), `.bleed-label` | Oversized inked circle painted as a self-clipped gradient layer, no overflow clipping. Text over the shape must sit in `.bleed-label` (opaque `--bg` plate, `--ink` type) to hold AA. Hidden under `prefers-contrast: more`. |
+| **Asymmetric corners** | 2 Accent | `.corner-sweep-tr`, `.corner-sweep-tl`, `.corner-sweep-br`, `.corner-sweep-bl` | Mixes crisp `4px` (`--motif-crisp`) corners with one sweeping `32px` (`--motif-sweep`) corner on editorial or feature cards. |
+| **Expressive links** | Not counted (link style, no asymmetry) | `.link-expressive` | Primary `--ink` copy with a permanent `2px` `--cobalt` underline (`>= 4.16:1` dark, `>= 4.56:1` light) that flips to `--coral-text` (`>= 5.02:1` in both themes) on hover and focus. Shifts downward on pointer hover only when `prefers-reduced-motion: no-preference`. |
+| **Organic highlighter** | 2 Accent | `.highlight`, `.highlight[data-tone="mint"]` | Felt-tip `0.2em 0.6em 0.2em 0.6em` corners in `--butter-fill` (11.16:1) or `--mint-fill` (9.77:1) under `#261d38` (`--on-accent`) ink with `box-decoration-break: clone` for clean multi-line wrapping. |
+| **Geometric list markers** | 2 Accent | `.list-geometric` with `role="list"` (optional `data-leaf="sakura"`) | Cycles four ink-outlined geometric shapes via `4n + 1..4`: coral circle, tilted butter square, mint arch, and peri (or sakura) leaf. Include `role="list"` on the `<ul>` so Safari preserves list semantics when `list-style: none` is set. |
+| **Diagonal stripe edge** | 2 Accent | `.accent-stripe-edge` (optional `data-tone`) | Subtle `12px` left hatched print band separated by a hairline. Never sits behind body text. Toned bands use `--<accent>-text` on `--bg-2` (`>= 4.85:1` in both themes). |
+| **Polka-dot patch** | 2 Accent | `.accent-dots` | Pure-CSS half-drop risograph dot grid in `--line-subtle` (`#42375f` dark, `#d6cde6` light) that preserves container `background-color`. Both `--ink` (8.51:1 dark, 10.44:1 light) and `--ink-2` (5.18:1 dark, 4.66:1 light) pass WCAG AA directly over the dot pigment. |
+| **Perforated ticket CTA** | 2 Accent | `.ticket`, `.ticket-main`, `.ticket-stub` (optional `data-tone`) | Tier 1 Loud card split by a dashed perforation seam with pure-CSS semicircular inked notches (`--motif-ticket-cutout`, defaults to `--bg`). Default stubs hold 11.37:1 / 12.24:1 ink contrast on `--bg-2`, and toned pastel stubs enforce `--on-accent` for copy, muted labels, and `:focus-visible` outlines (`>= 6.79:1`). |
 
