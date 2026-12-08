@@ -45,6 +45,20 @@
 		--radius-small: 10px;
 		--radius-xs: 6px;
 		--radius-pill: 999px;
+
+		/* Signature cut (Asymmetry Level 1): one sweeping corner and one crisp laser-cut corner on Loud containers. */
+		--radius-cut: 28px;
+		--radius-crisp: 4px;
+		--shape-signature: var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp);
+
+		/* Speckled matte glaze: three coprime dot grids at 6% plum ink, only on filled controls with short labels. */
+		--glaze-speck: color-mix(in srgb, #261d38 6%, transparent);
+		--glaze:
+			radial-gradient(circle at 30% 40%, var(--glaze-speck) 0 0.7px, transparent 1.1px),
+			radial-gradient(circle at 70% 20%, var(--glaze-speck) 0 0.6px, transparent 1px),
+			radial-gradient(circle at 50% 80%, var(--glaze-speck) 0 0.8px, transparent 1.2px);
+		--glaze-size: 7px 7px, 11px 13px, 17px 19px;
+		--glaze-position: 0 0, 3px 5px, 6px 2px;
 		--gap: 12px;
 		--gutter: 16px;
 		--hit: 44px;
@@ -59,7 +73,7 @@
 		--duration-sheet: 320ms;
 		--duration-theme: 250ms;
 
-		/* Default dark theme: warm plum-ink surfaces and kanagawa-vivid accents. */
+		/* Default dark theme: warm plum-ink surfaces and powdery glaze accents. */
 		--bg: #251e37;
 		--bg-2: #2d2542;
 		--card: #322a4b;
@@ -223,6 +237,13 @@
 	@media (min-width: 760px) {
 		:root {
 			--gutter: 24px;
+		}
+	}
+
+	/* Glaze is texture, never information: drop it when the user asks for more contrast. */
+	@media (prefers-contrast: more) {
+		:root {
+			--glaze: none;
 		}
 	}
 }

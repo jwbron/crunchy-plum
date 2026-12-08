@@ -1,7 +1,7 @@
 {
 	"name": "crunchy-plum",
-	"version": "0.1.0",
-	"description": "Warm neo-brutalist design language combining tactile ink borders, Bauhaus geometry, and Kanagawa woodblock color.",
+	"version": "0.2.0",
+	"description": "Precision-porcelain design language: matte glazed fills, inked laser-cut edges, hard slab shadows, and restrained Memphis asymmetry.",
 	"license": "MIT",
 	"type": "module",
 	"exports": {
@@ -38,8 +38,9 @@
 		"design-system",
 		"design-tokens",
 		"neo-brutalism",
-		"bauhaus",
-		"kanagawa",
+		"memphis",
+		"postmodern",
+		"porcelain",
 		"css",
 		"tailwind"
 	],

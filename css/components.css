@@ -1,8 +1,9 @@
-/* crunchy-plum framework-agnostic UI primitives, overlays, and geometric marks. */
+/* crunchy-plum framework-agnostic UI primitives, overlays, and geometric marks.
+   Loud containers carry the signature cut (Asymmetry Level 1). Filled controls carry the speckled glaze. */
 @layer cp.tokens, cp.base, cp.components, cp.syntax, cp.motion;
 
 @layer cp.components {
-	/* Brand lockup and three-shape Bauhaus mark */
+	/* Brand lockup and three-shape mark (circle, diamond, triangle) */
 
 	.brand {
 		display: inline-flex;
@@ -490,7 +491,7 @@
 	.card-loud {
 		padding: 16px;
 		border: var(--border-loud);
-		border-radius: var(--radius);
+		border-radius: var(--shape-signature);
 		background: var(--card);
 		box-shadow: var(--shadow);
 	}
@@ -543,7 +544,7 @@
 		overflow: hidden;
 		padding: 16px;
 		border: var(--border-loud);
-		border-radius: var(--radius);
+		border-radius: var(--shape-signature);
 		background: #1d182b;
 		color: #ece4cd;
 		box-shadow: var(--shadow);
@@ -792,7 +793,7 @@
 		margin: auto;
 		padding: 16px;
 		border: var(--line);
-		border-radius: var(--radius);
+		border-radius: var(--shape-signature);
 		background: var(--bg-2);
 		color: var(--ink);
 		box-shadow: var(--shadow-elevated);
@@ -829,7 +830,7 @@
 		margin: auto;
 		padding: 12px;
 		border: var(--line);
-		border-radius: var(--radius);
+		border-radius: var(--shape-signature);
 		background: var(--bg-2);
 		color: var(--ink);
 		box-shadow: var(--shadow-elevated);
@@ -837,6 +838,16 @@
 
 	.lightbox::backdrop {
 		background: color-mix(in srgb, #000 72%, transparent);
+	}
+
+	/* Speckled matte glaze on filled controls (short labels only, never under body text).
+	   Cobalt primary stays unglazed: its dark-theme 4.96:1 label contrast has no headroom.
+	   Listed after every fill rule so the background shorthand above cannot reset it. */
+
+	:is(.btn, .icon-btn, .theme-toggle, .banner, .banner[data-tone]):not(.btn-primary) {
+		background-image: var(--glaze);
+		background-size: var(--glaze-size);
+		background-position: var(--glaze-position);
 	}
 
 	@media (min-width: 760px) {

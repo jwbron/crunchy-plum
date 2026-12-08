@@ -317,7 +317,7 @@ function checkNoStaticDotHtmlSinks() {
 	];
 
 	const filesToScan = [];
-	for (const dir of ["js", "preview"]) {
+	for (const dir of ["js", "preview", "portfolio"]) {
 		const full = join(ROOT, dir);
 		if (!existsSync(full)) continue;
 		for (const file of readdirSync(full)) {
@@ -337,24 +337,36 @@ function checkNoStaticDotHtmlSinks() {
 	}
 }
 
-function checkPreviewCspAndAssets() {
-	const html = readFileSync(join(ROOT, "preview", "index.html"), "utf8");
+function checkHtmlCsp(rel) {
+	const html = readFileSync(join(ROOT, rel), "utf8");
 	const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 	for (const match of scripts) {
 		const attrs = match[1];
 		const body = match[2].trim();
 		if (!/\bsrc\s*=/.test(attrs) || body.length > 0) {
-			fail("preview/index.html contains an inline <script> (breaks strict CSP script-src 'self')");
+			fail(`${rel} contains an inline <script> (breaks strict CSP script-src 'self')`);
 		}
 	}
 	if (/<style\b/i.test(html)) {
-		fail("preview/index.html contains an inline <style> block (breaks strict CSP style-src 'self')");
+		fail(`${rel} contains an inline <style> block (breaks strict CSP style-src 'self')`);
 	}
 	if (/\sstyle\s*=/i.test(html)) {
-		fail("preview/index.html contains an inline style= attribute (breaks strict CSP style-src 'self')");
+		fail(`${rel} contains an inline style= attribute (breaks strict CSP style-src 'self')`);
 	}
 	if (/<html[^>]*data-theme=/i.test(html)) {
-		fail("preview/index.html hard-codes data-theme on <html> (suppresses CSS prefers-color-scheme fallback)");
+		fail(`${rel} hard-codes data-theme on <html> (suppresses CSS prefers-color-scheme fallback)`);
+	}
+	if (html.includes("\u2014")) {
+		fail(`${rel} contains an em dash`);
+	}
+}
+
+function checkPreviewCspAndAssets() {
+	checkHtmlCsp("preview/index.html");
+	if (!existsSync(join(ROOT, "portfolio", "index.html"))) {
+		fail("portfolio/index.html is missing");
+	} else {
+		checkHtmlCsp("portfolio/index.html");
 	}
 
 	const assetsDir = join(ROOT, "assets");
@@ -783,6 +795,84 @@ function checkThemesAligned(tokens) {
 	}
 }
 
+function checkAsymmetryAndGlaze(tokens, scopes) {
+	const dark = scopes.dark;
+	assertScopeDecl("dark :root", dark, "--radius-cut", tokens.radius?.cut?.$value ?? "");
+	assertScopeDecl("dark :root", dark, "--radius-crisp", tokens.radius?.crisp?.$value ?? "");
+	const sig = tokens.radius?.signature?.$value;
+	const expectedSig = `${tokens.radius?.base?.$value} ${tokens.radius?.cut?.$value} ${tokens.radius?.base?.$value} ${tokens.radius?.crisp?.$value}`;
+	if (sig !== expectedSig) {
+		fail(`tokens.json radius.signature (${sig}) must equal base cut base crisp (${expectedSig})`);
+	}
+	assertScopeDecl("dark :root", dark, "--shape-signature", "var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp)");
+
+	// Level 1 signature cut on every Loud container
+	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
+	for (const sel of ["card-loud", "instrument-panel", "sheet", "lightbox"]) {
+		const re = new RegExp(`\\n\\t\\.${sel}\\s*\\{[^}]*border-radius:\\s*var\\(--shape-signature\\)`);
+		if (!re.test(componentsCss)) {
+			fail(`css/components.css .${sel} must use border-radius: var(--shape-signature) (Asymmetry Level 1)`);
+		}
+	}
+
+	// Glaze: declared alpha matches CSS, excluded from cobalt primary, listed after fills, dropped for prefers-contrast: more
+	const alpha = tokens.texture?.glaze?.speckAlpha?.$value;
+	const speck = tokens.texture?.glaze?.speckColor?.$value;
+	if (typeof alpha !== "number" || !HEX_RE.test(speck ?? "")) {
+		fail("tokens.json texture.glaze.speckAlpha and speckColor are required");
+		return;
+	}
+	assertScopeDecl("dark :root", dark, "--glaze-speck", `color-mix(in srgb, ${speck} ${Math.round(alpha * 100)}%, transparent)`);
+	const glazeRule = componentsCss.match(/:is\(([^)]*)\):not\(\.btn-primary\)\s*\{[^}]*background-image:\s*var\(--glaze\)/);
+	if (!glazeRule) {
+		fail("css/components.css glaze rule must exclude .btn-primary (no contrast headroom on dark cobalt)");
+	} else if (glazeRule.index < componentsCss.indexOf(".btn-sakura {") || glazeRule.index < componentsCss.indexOf('.banner[data-tone="violet"]')) {
+		fail("css/components.css glaze rule must come after every fill rule so background shorthands cannot reset it");
+	}
+	const tokensCss = readFileSync(join(ROOT, "css", "tokens.css"), "utf8");
+	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{\s*:root\s*\{\s*--glaze:\s*none;/.test(tokensCss)) {
+		fail("css/tokens.css must set --glaze: none under prefers-contrast: more");
+	}
+
+	// Worst case: three specks stacked on one pixel, label ink must still hold AA
+	const stacked = 1 - (1 - alpha) ** 3;
+	const onAccent = tokens.color.ink.dark["on-accent"].$value;
+	const lines = [];
+	for (const accent of ACCENTS) {
+		const fill = tokens.color.accent[accent].fill.$value;
+		const worst = compositeSrgb(speck, stacked * 100, fill);
+		const r = checkContrast(`glaze ${accent} fill worst-case speck vs on-accent`, onAccent, worst);
+		lines.push(`${accent} ${r?.toFixed(2)}`);
+	}
+	for (const mode of ["dark", "light"]) {
+		const card = tokens.color.surface[mode].card.$value;
+		const worst = compositeSrgb(speck, stacked * 100, card);
+		checkContrast(`glaze ${mode} neutral .btn worst-case speck vs ink`, tokens.color.ink[mode].primary.$value, worst);
+	}
+	return `  glaze worst-case (${(stacked * 100).toFixed(1)}% stacked speck): ${lines.join(", ")}`;
+}
+
+function checkAsymmetryMotifs() {
+	const motifsCss = readFileSync(join(ROOT, "css", "motifs.css"), "utf8");
+	for (const sel of [".tilt", ".sticker", ".has-sticker", ".squiggle", ".stack-tile", ".bleed"]) {
+		if (!motifsCss.includes(sel)) {
+			fail(`css/motifs.css missing asymmetry motif ${sel}`);
+		}
+	}
+	if (/\.stack-tile::before\s*\{[^}]*box-shadow/.test(motifsCss)) {
+		fail("css/motifs.css .stack-tile::before must not cast a shadow (single ink shadow direction)");
+	}
+	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{[^}]*\.bleed::after[^}]*\.stack-tile::before[^}]*display:\s*none/.test(motifsCss)) {
+		fail("css/motifs.css must hide Level 3 provocations under prefers-contrast: more");
+	}
+	const componentsCss = readFileSync(join(ROOT, "css", "components.css"), "utf8");
+	for (const sel of [".tilt", ".sticker", ".squiggle", ".stack-tile", ".bleed"]) {
+		if (componentsCss.includes(sel)) {
+			fail(`css/components.css should not include opt-in asymmetry motif ${sel}`);
+		}
+	}
+}
+
 const tokenResult = checkTokens();
 checkTailwindAliases();
 checkBundleFreshness();
@@ -794,7 +884,9 @@ checkDocsHygiene();
 checkComponentRecipes();
 checkMotifs(tokenResult?.tokens);
 if (tokenResult) checkThemesAligned(tokenResult.tokens);
+checkAsymmetryMotifs();
 const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
+const glazeLine = tokenResult ? checkAsymmetryAndGlaze(tokenResult.tokens, tokenResult.scopes) : null;
 
 if (failures.length > 0) {
 	console.error("crunchy-plum check FAILED:");
@@ -818,3 +910,5 @@ console.log("  - WCAG AA contrast (>= 4.5:1) verified across all 6 pastel pairs,
 for (const line of contrastLines) {
 	console.log(line);
 }
+console.log("  - Asymmetry Level 1 signature cut on Loud containers, Level 2/3 motifs opt-in and hidden under prefers-contrast: more")
+if (glazeLine) console.log(glazeLine);
