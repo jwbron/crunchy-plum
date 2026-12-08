@@ -37,9 +37,40 @@ function plateAtReadingLine() {
 	return (crossing.find((plate) => plate.id === fragment) ?? crossing[0]).id;
 }
 
+// After a fragment jump the plate can land below the reading line on short viewports. Keep the fragment's link
+// current while the jump is in flight (smooth scrolling) and after it lands, until the reader scrolls more than
+// 64px away from the landing position.
+let pinned = null;
+let landing = 0;
+let arrived = false;
 let frame = 0;
+
+function landingFor(el) {
+	const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+	const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+	const max = document.documentElement.scrollHeight - window.innerHeight;
+	return Math.min(max, Math.max(0, el.getBoundingClientRect().top + window.scrollY - pad - margin));
+}
+
+function pin(id) {
+	const el = document.getElementById(id);
+	pinned = id;
+	landing = el ? landingFor(el) : window.scrollY;
+	arrived = false;
+	markCurrentPlate(id);
+}
+
 function update() {
 	frame = 0;
+	if (pinned) {
+		const near = Math.abs(window.scrollY - landing) <= 64;
+		if (near) arrived = true;
+		if (near || !arrived) {
+			markCurrentPlate(pinned);
+			return;
+		}
+		pinned = null;
+	}
 	markCurrentPlate(plateAtReadingLine());
 }
 
@@ -47,13 +78,29 @@ function schedule() {
 	if (!frame) frame = requestAnimationFrame(update);
 }
 
+const fragmentId = () => decodeURIComponent(location.hash.slice(1));
+
 window.addEventListener("scroll", schedule, { passive: true });
+// Reader input during an in-flight jump counts as arriving, so the distance check takes over from there.
+for (const type of ["wheel", "touchmove", "keydown"]) {
+	window.addEventListener(type, () => {
+		if (pinned) arrived = true;
+	}, { passive: true });
+}
 window.addEventListener("resize", schedule, { passive: true });
 window.addEventListener("hashchange", () => {
-	const fragment = decodeURIComponent(location.hash.slice(1));
-	if (indexLinks.has(fragment)) markCurrentPlate(fragment);
-	else schedule();
+	if (indexLinks.has(fragmentId())) {
+		pin(fragmentId());
+		schedule();
+	} else {
+		pinned = null;
+		schedule();
+	}
 });
 
-if (indexLinks.has(decodeURIComponent(location.hash.slice(1)))) markCurrentPlate(decodeURIComponent(location.hash.slice(1)));
-else update();
+if (indexLinks.has(fragmentId())) {
+	pin(fragmentId());
+	schedule();
+} else {
+	update();
+}

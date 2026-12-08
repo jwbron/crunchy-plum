@@ -269,6 +269,15 @@
 	scroll-margin-top: 24px;
 }
 
+/* Deadpan series: a labelled section grouping plates 09 to 12, laid out on the same grid as the catalogue. */
+.pf-series-group {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	row-gap: 72px;
+	min-width: 0;
+}
+
 @media (min-width: 720px) {
 	.pf-plates {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -277,8 +286,15 @@
 	}
 
 	.pf-plate,
-	.pf-series {
+	.pf-series,
+	.pf-series-group {
 		grid-column: 1 / -1;
+	}
+
+	.pf-series-group {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 24px;
+		row-gap: 88px;
 	}
 
 	.pf-plate-05 {
@@ -974,8 +990,9 @@
 .pf-slide-figure {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: 22px;
-	font-size: max(22px, 6.4cqi);
+	/* 14px floor keeps "38.4 s" inside the card on a 320px screen. */
+	font-size: 14px;
+	font-size: max(14px, 6.4cqi);
 	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.04em;
@@ -1562,17 +1579,16 @@
 	vertical-align: baseline;
 }
 
+/* Labels may wrap on narrow screens. Quotas and percentages never break. */
 .pf-nf-table thead th {
 	font-size: 12px;
 	font-weight: 700;
 	text-align: right;
-	white-space: nowrap;
 }
 
 .pf-nf-table tbody th {
 	padding-right: 8px;
 	font-weight: 700;
-	white-space: nowrap;
 }
 
 .pf-nf-table tbody td:nth-child(2) {
@@ -1759,7 +1775,6 @@
 /* Plate 11: on-call sticker chart. Gold stars are the kid-coded element, the readout and table carry every figure. */
 
 .pf-slo {
-	container: slo / inline-size;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
@@ -1924,11 +1939,6 @@
 	}
 }
 
-@container slo (min-width: 760px) {
-	.pf-slo {
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-	}
-}
 
 /* Plate 12: cloud spend dashboard. The month-to-date total in toy blocks is the kid-coded element. */
 
@@ -2213,4 +2223,8 @@
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--hit);
+}
+
+.pf-chart-data-scroll {
+	overflow-x: auto;
 }

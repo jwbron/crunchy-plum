@@ -26,13 +26,13 @@ Twelve plates, one language, all for a fictional deploy tool called Dispatch. Ea
 
 ### 01 · Landing page · Level 2 Accent
 
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Dispatch landing page: big Unbounded headline, speckled buttons, and a release card with one coral sticker"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Dispatch landing page: big Unbounded headline, a cobalt primary button beside a speckled secondary button, and a release card with one coral sticker"></picture></a>
 
 Big type does the talking. A single coral sticker on the release card is the one accent. Copy and controls stay on calm, square-set ground.
 
 ### 02 · Deploys dashboard · Level 1 Signature
 
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Dispatch deploys dashboard: status badges, an instrument panel bar chart with a daily counts table, Quiet stat cards and a hairline table"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Dispatch deploys dashboard: status badges, an instrument panel bar chart with a Daily counts disclosure, Quiet stat cards and a hairline table"></picture></a>
 
 The app spends nothing beyond Level 1. One Loud instrument panel, speckled controls, Quiet stat cards, and a hairline table.
 
@@ -75,7 +75,7 @@ A playful, almost child-friendly frame around dead-serious content. Every number
 **09 Plan facts.** The real label structure with a % Daily Value column of exact plan quotas. One tilted sticker. **10 Incident postmortem.** Timestamps to the second, durations, rates, and owners. Chunky geometric markers on the timeline.
 
 <p>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-11"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-11-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-11-light.png"><img src="./docs/portfolio/plate-11-dark.png" alt="On-call sticker chart: a month of days with gold stars for zero-incident days beside an exact error budget readout" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-11"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-11-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-11-light.png"><img src="./docs/portfolio/plate-11-dark.png" alt="On-call sticker chart: a month of days with gold stars for zero-incident days above an exact error budget readout" width="49%"></picture></a>
 <a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-12"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-12-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-12-light.png"><img src="./docs/portfolio/plate-12-dark.png" alt="Cloud spend dashboard: spend by service to the cent with the month-to-date total set in toy blocks" width="49%"></picture></a>
 </p>
 
