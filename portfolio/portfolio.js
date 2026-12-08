@@ -11,13 +11,17 @@ bindThemeToggle({
 });
 toggleEl?.removeAttribute("hidden");
 
-// Plate index: aria-current="location" follows the fragment first, then the plate crossing a reading line
-// 40% down the viewport. Plates 05 and 06 (and 09 and 10 on wide screens) share a row, so ties go to the fragment
-// target, then DOM order.
+// Plate index: aria-current="location" marks the last plate whose top has reached the landing line, the exact offset where a fragment
+// jump puts a plate's top (root scroll-padding-top plus the plate's scroll-margin-top), plus 8px. Because jumps land
+// on the line by construction, there is no pinned state to get stuck: back and forward navigation, re-activating the
+// same link, smooth scrolling and short viewports all reduce to position. Plates 05/06 and 09/10 can share a row, so
+// ties go to the fragment target, then DOM order. At the very bottom, where short final plates cannot reach the line,
+// the fragment target wins if it is on screen, otherwise the last plate on screen.
 const indexLinks = new Map(
 	[...document.querySelectorAll('.pf-index a[href^="#plate-"]')].map((link) => [link.getAttribute("href").slice(1), link]),
 );
 const plates = [...indexLinks.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+const fragmentId = () => decodeURIComponent(location.hash.slice(1));
 
 function markCurrentPlate(id) {
 	for (const [plateId, link] of indexLinks) {
@@ -26,81 +30,45 @@ function markCurrentPlate(id) {
 	}
 }
 
-function plateAtReadingLine() {
-	const line = window.innerHeight * 0.4;
-	const crossing = plates.filter((plate) => {
-		const rect = plate.getBoundingClientRect();
-		return rect.top <= line && rect.bottom > line;
-	});
-	if (crossing.length === 0) return null;
-	const fragment = decodeURIComponent(location.hash.slice(1));
-	return (crossing.find((plate) => plate.id === fragment) ?? crossing[0]).id;
-}
-
-// After a fragment jump the plate can land below the reading line on short viewports. Keep the fragment's link
-// current while the jump is in flight (smooth scrolling) and after it lands, until the reader scrolls more than
-// 64px away from the landing position.
-let pinned = null;
-let landing = 0;
-let arrived = false;
-let frame = 0;
-
-function landingFor(el) {
+function landingLine(plate) {
 	const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-	const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-	const max = document.documentElement.scrollHeight - window.innerHeight;
-	return Math.min(max, Math.max(0, el.getBoundingClientRect().top + window.scrollY - pad - margin));
+	const margin = parseFloat(getComputedStyle(plate).scrollMarginTop) || 0;
+	return pad + margin + 8;
 }
 
-function pin(id) {
-	const el = document.getElementById(id);
-	pinned = id;
-	landing = el ? landingFor(el) : window.scrollY;
-	arrived = false;
-	markCurrentPlate(id);
+function currentPlate() {
+	const fragment = fragmentId();
+	const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+	if (atBottom) {
+		const onScreen = plates.filter((plate) => {
+			const rect = plate.getBoundingClientRect();
+			return rect.bottom > 0 && rect.top < window.innerHeight;
+		});
+		const target = onScreen.find((plate) => plate.id === fragment) ?? onScreen.at(-1);
+		if (target) return target.id;
+	}
+	// The current plate is the last one whose top has reached the landing line, so the gaps between plates
+	// keep the previous plate current. Plates sharing a row have the same top and tie.
+	const passed = plates
+		.map((plate) => ({ plate, top: plate.getBoundingClientRect().top }))
+		.filter(({ plate, top }) => top <= landingLine(plate));
+	if (passed.length === 0) return null;
+	const lastTop = Math.max(...passed.map(({ top }) => top));
+	const row = passed.filter(({ top }) => top >= lastTop - 1).map(({ plate }) => plate);
+	return (row.find((plate) => plate.id === fragment) ?? row[0]).id;
 }
 
+let frame = 0;
 function update() {
 	frame = 0;
-	if (pinned) {
-		const near = Math.abs(window.scrollY - landing) <= 64;
-		if (near) arrived = true;
-		if (near || !arrived) {
-			markCurrentPlate(pinned);
-			return;
-		}
-		pinned = null;
-	}
-	markCurrentPlate(plateAtReadingLine());
+	markCurrentPlate(currentPlate());
 }
 
 function schedule() {
 	if (!frame) frame = requestAnimationFrame(update);
 }
 
-const fragmentId = () => decodeURIComponent(location.hash.slice(1));
-
 window.addEventListener("scroll", schedule, { passive: true });
-// Reader input during an in-flight jump counts as arriving, so the distance check takes over from there.
-for (const type of ["wheel", "touchmove", "keydown"]) {
-	window.addEventListener(type, () => {
-		if (pinned) arrived = true;
-	}, { passive: true });
-}
 window.addEventListener("resize", schedule, { passive: true });
-window.addEventListener("hashchange", () => {
-	if (indexLinks.has(fragmentId())) {
-		pin(fragmentId());
-		schedule();
-	} else {
-		pinned = null;
-		schedule();
-	}
-});
-
-if (indexLinks.has(fragmentId())) {
-	pin(fragmentId());
-	schedule();
-} else {
-	update();
-}
+window.addEventListener("hashchange", schedule);
+update();
