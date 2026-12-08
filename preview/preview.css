@@ -22,13 +22,17 @@
 	gap: 44px;
 }
 
+/* Off-center hero (Asymmetry Level 1 composition): text sets flush left and the triad sits astride the
+   top border near the sweeping top-right corner, breaking the frame edge. */
 .spec-hero {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	text-align: center;
+	align-items: flex-start;
+	text-align: left;
 	gap: 16px;
-	padding: 34px 24px;
+	margin-top: 28px;
+	padding: 56px 24px 34px;
 }
 
 .spec-hero h1 {
@@ -48,7 +52,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-start;
 	gap: 12px;
 	margin-top: 2px;
 }
@@ -284,6 +288,23 @@
 	border: 0;
 	padding: 4px;
 	border-radius: var(--radius-small);
+}
+
+.spec-hero .hero-stage-trigger {
+	position: absolute;
+	top: 0;
+	right: 32px;
+	transform: translateY(-50%);
+}
+
+@media (min-width: 760px) {
+	.spec-hero {
+		padding: 64px 40px 40px;
+	}
+
+	.spec-hero .hero-stage-trigger {
+		right: 56px;
+	}
 }
 
 .overlay-title {
