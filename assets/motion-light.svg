@@ -1,81 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="crunchy-plum motion specimen (light theme): Loud tile lift and press, squishy pill arrival, unified squishy tab strip, and cushioned spring landing">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="crunchy-plum motion specimen (light theme): restrained Loud tile lift and socket press, viscous pill arrival, unified tab strip with glaze entry and horizontal scroll-edge cushion, and cushioned spring landing">
 	<defs>
 		<pattern id="glaze-light" width="14" height="14" patternUnits="userSpaceOnUse">
 			<circle cx="4" cy="5" r="0.7" fill="#261d38" fill-opacity="0.08"/>
 			<circle cx="10" cy="3" r="0.6" fill="#261d38" fill-opacity="0.08"/>
 			<circle cx="7" cy="11" r="0.8" fill="#261d38" fill-opacity="0.08"/>
 		</pattern>
+		<clipPath id="strip-clip-light">
+			<rect x="41" y="315" width="368" height="58" rx="11"/>
+		</clipPath>
 		<clipPath id="land-clip-light">
 			<rect x="520" y="274" width="388" height="122" rx="10"/>
 		</clipPath>
 		<style>
 			@keyframes tile-move {
-				0%, 14%, 100% { transform: translate(0px, 0px); }
-				26%, 44% { transform: translate(-2px, -2px); }
-				54%, 64% { transform: translate(2px, 2px); }
-				76% { transform: translate(-0.5px, -0.5px); }
+				0%, 14%, 100% { transform: translate(0px, 0px); animation-timing-function: ease-out; }
+				26%, 44% { transform: translate(-1.5px, -1.5px); animation-timing-function: ease-out; }
+				54%, 64% { transform: translate(2px, 2px); animation-timing-function: ease-out; }
+				76% { transform: translate(0px, 0px); }
 			}
 			@keyframes tile-shadow {
-				0%, 14%, 100% { transform: translate(3.5px, 3.5px); }
-				26%, 44% { transform: translate(5.5px, 5.5px); }
-				54%, 64% { transform: translate(1.5px, 1.5px); }
-				76% { transform: translate(3.5px, 3.5px); }
+				0%, 14%, 100% { transform: translate(3px, 3px); animation-timing-function: ease-out; }
+				26%, 44% { transform: translate(4.5px, 4.5px); animation-timing-function: ease-out; }
+				54%, 64% { transform: translate(1px, 1px); animation-timing-function: ease-out; }
+				76% { transform: translate(3px, 3px); }
 			}
 			@keyframes pill-pop {
-				0%, 10% { opacity: 0; transform: translateY(18px) scale(0.84, 1.14); }
-				24% { opacity: 1; transform: translateY(-4px) scale(1.06, 0.93); }
-				32% { opacity: 1; transform: translateY(1.5px) scale(0.98, 1.02); }
-				40%, 82% { opacity: 1; transform: translateY(0px) scale(1, 1); }
-				92%, 100% { opacity: 0; transform: translateY(6px) scale(0.94, 0.96); }
+				0%, 10% { opacity: 0; transform: translateY(14px) scale(0.9, 1.09); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+				26% { opacity: 1; transform: translateY(-2px) scale(1.04, 0.95); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+				38%, 82% { opacity: 1; transform: translateY(0px) scale(1, 1); animation-timing-function: ease-in; }
+				92%, 100% { opacity: 0; transform: translateY(5px) scale(0.96, 0.98); }
 			}
 			@keyframes tab-pop {
-				0%, 8% { opacity: 0; transform: translateY(5px) scale(0.84, 0.76); }
-				22% { opacity: 1; transform: translateY(-2px) scale(1.04, 0.95); }
-				32%, 86% { opacity: 1; transform: translateY(0px) scale(1, 1); }
-				95%, 100% { opacity: 0; transform: translateY(3px) scale(0.92, 0.9); }
+				0%, 8% { opacity: 0; transform: translateY(4px) scale(0.88, 0.84); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+				24% { opacity: 1; transform: translateY(-1.5px) scale(1.03, 0.97); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+				36%, 84% { opacity: 1; transform: translateY(0px) scale(1, 1); animation-timing-function: ease-in; }
+				94%, 100% { opacity: 0; transform: translateY(3px) scale(0.94, 0.92); }
+			}
+			@keyframes strip-cushion {
+				0%, 46% { transform: translateX(0px) scaleX(1); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+				56% { transform: translateX(-7px) scaleX(0.978); animation-timing-function: cubic-bezier(0.28, 1.32, 0.42, 1); }
+				72%, 100% { transform: translateX(0px) scaleX(1); }
 			}
 			@keyframes dot-live {
 				0%, 100% { transform: scale(1, 1); }
-				45% { transform: scale(1.24, 0.88); }
-				72% { transform: scale(0.92, 1.12); }
+				45% { transform: scale(1.18, 0.9); }
+				72% { transform: scale(0.95, 1.07); }
 			}
 			@keyframes dot-halo {
 				0%, 100% { opacity: 0; transform: scale(1); }
-				45% { opacity: 0.28; transform: scale(1.9); }
-				72% { opacity: 0.12; transform: scale(1.35); }
-			}
-			@keyframes arm-pop {
-				0%, 28%, 100% { transform: scale(1, 1); }
-				36% { transform: scale(0.84, 1.14); }
-				44% { transform: scale(1.06, 0.94); }
-				52% { transform: scale(1, 1); }
+				45% { opacity: 0.26; transform: scale(1.8); }
+				72% { opacity: 0.1; transform: scale(1.3); }
 			}
 			@keyframes wait-squish {
-				0%, 60%, 100% { transform: scale(1, 1); }
-				22% { transform: scale(1.3, 0.78); }
-				40% { transform: scale(0.92, 1.15); }
+				0%, 62%, 100% { transform: scale(1, 1); }
+				24% { transform: scale(1.2, 0.84); }
+				42% { transform: scale(0.94, 1.1); }
 			}
 			@keyframes spring-land {
-				0%, 12% { transform: translateY(-18px) scaleY(1.015); }
-				34% { transform: translateY(0px) scaleY(1); }
-				46% { transform: translateY(-6px) scaleY(0.992); }
-				58% { transform: translateY(2px) scaleY(1.004); }
-				68%, 92% { transform: translateY(0px) scaleY(1); }
-				100% { transform: translateY(-18px) scaleY(1.015); }
+				0%, 12% { transform: translateY(-16px) scale(0.994, 1.012); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+				34% { transform: translateY(2.5px) scale(1.008, 0.988); animation-timing-function: cubic-bezier(0.28, 1.32, 0.42, 1); }
+				54%, 88% { transform: translateY(0px) scale(1, 1); animation-timing-function: ease-in-out; }
+				100% { transform: translateY(-16px) scale(0.994, 1.012); }
 			}
 			@media (prefers-reduced-motion: no-preference) {
-				.anim-tile { animation: tile-move 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
-				.anim-tile-shadow { animation: tile-shadow 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
-				.anim-pill { transform-box: fill-box; transform-origin: center center; animation: pill-pop 3.4s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
-				.anim-tab-enter { transform-box: fill-box; transform-origin: 50% 65%; animation: tab-pop 4.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-				.anim-dot { transform-box: fill-box; transform-origin: center center; animation: dot-live 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-				.anim-halo { transform-box: fill-box; transform-origin: center center; animation: dot-halo 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-				.anim-arm { transform-box: fill-box; transform-origin: center center; animation: arm-pop 3.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-				.anim-wait { transform-box: fill-box; transform-origin: 50% 75%; animation: wait-squish 2.4s ease-in-out infinite; }
-				.anim-land { transform-box: fill-box; transform-origin: center bottom; animation: spring-land 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
+				.anim-tile { animation: tile-move 3.6s ease-out infinite; }
+				.anim-tile-shadow { animation: tile-shadow 3.6s ease-out infinite; }
+				.anim-pill { transform-box: fill-box; transform-origin: center center; animation: pill-pop 3.6s linear infinite; }
+				.anim-strip-cushion { transform-box: fill-box; transform-origin: 0% 50%; animation: strip-cushion 4.8s linear infinite; }
+				.anim-tab-enter { transform-box: fill-box; transform-origin: 50% 80%; animation: tab-pop 4.8s linear infinite; }
+				.anim-dot { transform-box: fill-box; transform-origin: center center; animation: dot-live 1.84s cubic-bezier(0.28, 1.32, 0.42, 1) infinite; }
+				.anim-halo { transform-box: fill-box; transform-origin: center center; animation: dot-halo 1.84s cubic-bezier(0.28, 1.32, 0.42, 1) infinite; }
+				.anim-wait { transform-box: fill-box; transform-origin: 50% 85%; animation: wait-squish 2.4s ease-in-out infinite; }
+				.anim-land { transform-box: fill-box; transform-origin: center bottom; animation: spring-land 4s linear infinite; }
 			}
 			@media (prefers-reduced-motion: reduce) {
-				.anim-tile, .anim-tile-shadow, .anim-pill, .anim-tab-enter, .anim-dot, .anim-halo, .anim-arm, .anim-wait, .anim-land {
+				.anim-tile, .anim-tile-shadow, .anim-pill, .anim-strip-cushion, .anim-tab-enter, .anim-dot, .anim-halo, .anim-wait, .anim-land {
 					animation: none;
 				}
 			}
@@ -132,29 +131,33 @@
 
 		<rect x="40" y="314" width="412" height="60" rx="12" fill="#e6def2" stroke="#d6cde6" stroke-width="1"/>
 
-		<g id="tab-active-light">
-			<rect x="52" y="327" width="110" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
-			<rect x="52" y="327" width="110" height="34" rx="17" fill="#fcf9ff" stroke="#261d38" stroke-width="2"/>
-			<circle class="anim-halo" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
-			<circle class="anim-dot" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
-			<rect x="82" y="340" width="52" height="8" rx="4" fill="#261d38"/>
-			<path d="M144 340 L151 347 M151 340 L144 347" stroke="#5d5373" stroke-width="1.8" stroke-linecap="round"/>
-		</g>
+		<g clip-path="url(#strip-clip-light)">
+			<g class="anim-strip-cushion">
+				<g id="tab-active-light">
+					<rect x="52" y="327" width="110" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
+					<rect x="52" y="327" width="110" height="34" rx="17" fill="#fcf9ff" stroke="#261d38" stroke-width="2"/>
+					<circle class="anim-halo" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
+					<circle class="anim-dot" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
+					<rect x="82" y="340" width="52" height="8" rx="4" fill="#261d38"/>
+					<path d="M144 340 L151 347 M151 340 L144 347" stroke="#5d5373" stroke-width="1.8" stroke-linecap="round"/>
+				</g>
 
-		<g class="anim-tab-enter">
-			<rect x="172" y="328" width="96" height="34" rx="17" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
-			<circle cx="189" cy="345" r="4" fill="#1a6b60"/>
-			<rect x="200" y="341" width="46" height="8" rx="4" fill="#5d5373"/>
-		</g>
+				<g class="anim-tab-enter">
+					<rect x="172" y="328" width="96" height="34" rx="17" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+					<circle cx="189" cy="345" r="4" fill="#1a6b60"/>
+					<rect x="200" y="341" width="46" height="8" rx="4" fill="#5d5373"/>
+				</g>
 
-		<g id="tab-waiting-light">
-			<rect x="278" y="327" width="122" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
-			<rect x="278" y="327" width="122" height="34" rx="17" fill="#f2d58c" stroke="#261d38" stroke-width="2"/>
-			<circle class="anim-wait" cx="295" cy="344" r="4.5" fill="#261d38"/>
-			<rect x="306" y="340" width="44" height="8" rx="4" fill="#261d38"/>
-			<g class="anim-arm">
-				<rect x="357" y="332" width="38" height="24" rx="12" fill="#f2a28c" stroke="#261d38" stroke-width="1.5"/>
-				<rect x="365" y="341" width="22" height="6" rx="3" fill="#261d38"/>
+				<g id="tab-waiting-light">
+					<rect x="278" y="327" width="122" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
+					<rect x="278" y="327" width="122" height="34" rx="17" fill="#f2d58c" stroke="#261d38" stroke-width="2"/>
+					<circle class="anim-wait" cx="295" cy="344" r="4.5" fill="#261d38"/>
+					<rect x="306" y="340" width="44" height="8" rx="4" fill="#261d38"/>
+					<g id="tab-armed-close-light">
+						<rect x="357" y="332" width="38" height="24" rx="12" fill="#f2a28c" stroke="#261d38" stroke-width="1.5"/>
+						<rect x="365" y="341" width="22" height="6" rx="3" fill="#261d38"/>
+					</g>
+				</g>
 			</g>
 		</g>
 

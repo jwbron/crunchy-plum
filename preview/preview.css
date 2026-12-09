@@ -331,7 +331,10 @@
 	gap: 10px;
 }
 
+/* Compact demo width so seven pills always overflow and the scroll-edge cushion can be felt at both ends. */
 .spec-motion-strip {
+	inline-size: 100%;
+	max-inline-size: 34rem;
 	border: var(--border-hairline);
 	border-radius: var(--radius-small);
 	padding-inline: 8px;

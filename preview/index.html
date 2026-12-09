@@ -410,44 +410,77 @@
 				</div>
 			</section>
 
-			<!-- 8. Bouncy Movement & Squishy Tab Strip -->
+			<!-- 8. Dense Rubber Movement & Tab Strip -->
 			<section class="spec-section" id="motion">
 				<div class="spec-section-head">
-					<h2 class="display">Bouncy Movement</h2>
-					<p>Crisp porcelain at rest, elastic squash-and-stretch in transit, halted under reduced motion</p>
+					<h2 class="display">Dense Rubber Movement</h2>
+					<p>Crisp to hover and click, thick-ink gloop-glaze in transit, halted under reduced motion</p>
 				</div>
 
 				<div class="card-quiet spec-motion-tabs-card">
 					<div class="card-head">
-						<h3 class="card-title">Unified Squishy Tab Strip</h3>
+						<h3 class="card-title">Unified Tab Strip</h3>
 						<span class="pill" data-tone="peri">.tab-strip + .scroll-fade</span>
 					</div>
-					<p class="text-muted">Click a tab to switch, click <code>+</code> to pop in a new pill, or click <code>×</code> twice to test the two-step armed close pop.</p>
+					<p class="text-muted">Hover and click stay crisp and restrained (ease-out, 1px lifts and presses, no squash). Viscous rubber is reserved for movement: <code>+</code> glazes a new pill in, <code>Reorder tabs</code> and a two-step <code>×</code> close slide neighbors with FLIP on <code>--ease-squish</code> (340ms), and scrolling or wheeling into either end of the strip sinks it into a 380ms scroll-edge cushion.</p>
 					<div class="tab-strip spec-motion-strip" id="demo-tab-strip">
-						<ul class="tab-strip-list" id="demo-tab-list" role="tablist" aria-label="Demo session tabs">
+						<ul class="tab-strip-list" id="demo-tab-list" aria-label="Demo session tabs">
 							<li class="tab-item" data-current="true">
-								<button type="button" class="tab-btn" role="tab" aria-selected="true">
+								<button type="button" class="tab-btn" aria-current="true">
 									<span class="tab-dot" data-status="running" aria-hidden="true"></span>
 									<span class="tab-label">deploy-api</span>
 								</button>
 								<button type="button" class="tab-close" data-armed="false" aria-label="Close deploy-api">×</button>
 							</li>
 							<li class="tab-item">
-								<button type="button" class="tab-btn" role="tab" aria-selected="false">
+								<button type="button" class="tab-btn">
 									<span class="tab-dot" data-status="idle" aria-hidden="true"></span>
 									<span class="tab-label">docs-pass</span>
 								</button>
 								<button type="button" class="tab-close" data-armed="false" aria-label="Close docs-pass">×</button>
 							</li>
 							<li class="tab-item" data-attention="waiting" data-pulse="true">
-								<button type="button" class="tab-btn" role="tab" aria-selected="false">
+								<button type="button" class="tab-btn">
 									<span class="tab-dot" data-status="idle" aria-hidden="true"></span>
 									<span class="tab-label">review-pr</span>
 								</button>
 								<button type="button" class="tab-close" data-armed="false" aria-label="Close review-pr">×</button>
 							</li>
+							<li class="tab-item">
+								<button type="button" class="tab-btn">
+									<span class="tab-dot" data-status="starting" aria-hidden="true"></span>
+									<span class="tab-label">lint-fix</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close lint-fix">×</button>
+							</li>
+							<li class="tab-item">
+								<button type="button" class="tab-btn">
+									<span class="tab-dot" data-status="dormant" aria-hidden="true"></span>
+									<span class="tab-label">perf-audit</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close perf-audit">×</button>
+							</li>
+							<li class="tab-item">
+								<button type="button" class="tab-btn">
+									<span class="tab-dot" data-status="idle" aria-hidden="true"></span>
+									<span class="tab-label">theme-sync</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close theme-sync">×</button>
+							</li>
+							<li class="tab-item">
+								<button type="button" class="tab-btn">
+									<span class="tab-dot" data-status="running" aria-hidden="true"></span>
+									<span class="tab-label">release-notes</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close release-notes">×</button>
+							</li>
 						</ul>
 						<button type="button" class="tab-add" id="demo-tab-add" aria-label="Add demo tab">+</button>
+					</div>
+					<div class="card-foot">
+						<button type="button" class="btn btn-small" id="demo-tab-reorder">Reorder tabs</button>
+						<button type="button" class="btn btn-small" id="demo-tab-bounce">Bounce edges</button>
+						<button type="button" class="btn btn-small" id="demo-tab-pause" aria-pressed="false">Pause live dots</button>
 					</div>
 				</div>
 

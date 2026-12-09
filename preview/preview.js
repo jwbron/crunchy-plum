@@ -316,12 +316,24 @@
 		}, 1400);
 	});
 
-	// Interactive Motion section: squishy tab strip, scroll-fade masks, pill pop-in, and spring landing
+	// Interactive Motion section: crisp tab strip, FLIP rubber movement, scroll-edge cushion, pill pop-in, and spring landing
 	const tabList = document.getElementById("demo-tab-list");
 	const tabAddBtn = document.getElementById("demo-tab-add");
+	const tabReorderBtn = document.getElementById("demo-tab-reorder");
+	const tabBounceBtn = document.getElementById("demo-tab-bounce");
 	if (tabList && tabAddBtn) {
 		const statuses = ["running", "idle", "starting", "dormant"];
-		let tabCounter = 4;
+		let tabCounter = 8;
+
+		// Dense studio rubber: one weighted push past rest, then a thick-ink settle (matches --ease-squish and --duration-squish).
+		const TAB_FLIP_DURATION_MS = 340;
+		const TAB_SQUISH_EASING = "cubic-bezier(0.28, 1.32, 0.42, 1)";
+		const TAB_SCROLL_BOUNCE_COOLDOWN_MS = 420;
+		const reducedMotionQuery = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+		const prefersReducedMotion = () => Boolean(reducedMotionQuery?.matches);
+		const tabFlipAnimations = new WeakMap();
+		let lastTabScrollLeft = tabList.scrollLeft;
+		let lastTabScrollBounceAt = -Infinity;
 
 		function updateTabFade() {
 			const left = tabList.scrollLeft > 4;
@@ -330,11 +342,115 @@
 			tabList.dataset.fadeRight = String(right);
 		}
 
+		function tabOverflow() {
+			return Math.max(0, tabList.scrollWidth - tabList.clientWidth);
+		}
+
+		function clearTabScrollBounce() {
+			delete tabList.dataset.scrollBounce;
+		}
+
+		function cancelTabFlipAnimations() {
+			for (const node of tabList.children) {
+				const active = tabFlipAnimations.get(node);
+				if (!active) continue;
+				tabFlipAnimations.delete(node);
+				active.cancel();
+			}
+		}
+
+		// Restart the cushion keyframes on the list (data-scroll-bounce="left" | "right"), rate-limited so edges never chatter.
+		function triggerTabScrollBounce(direction) {
+			if (prefersReducedMotion() || tabOverflow() <= 2) return;
+			const now = performance.now();
+			if (now - lastTabScrollBounceAt < TAB_SCROLL_BOUNCE_COOLDOWN_MS) return;
+			lastTabScrollBounceAt = now;
+			clearTabScrollBounce();
+			void tabList.offsetWidth;
+			tabList.dataset.scrollBounce = direction;
+		}
+
+		function snapshotTabLefts() {
+			if (prefersReducedMotion()) return null;
+			const lefts = new Map();
+			for (const node of tabList.children) {
+				const box = node.getBoundingClientRect();
+				if (box.width > 0) lefts.set(node, box.left);
+			}
+			return lefts;
+		}
+
+		// FLIP: invert each moved pill back to its old spot, then let it ride --ease-squish home.
+		// composite: "add" layers the slide on top of any CSS lift so current and waiting tabs keep their 1px rise.
+		function animateTabFlip(beforeLefts) {
+			if (!beforeLefts?.size || prefersReducedMotion()) return;
+			for (const item of beforeLefts.keys()) {
+				const active = tabFlipAnimations.get(item);
+				if (!active) continue;
+				tabFlipAnimations.delete(item);
+				active.cancel();
+			}
+			const moves = [];
+			for (const [item, prevLeft] of beforeLefts) {
+				if (!item.isConnected || typeof item.animate !== "function") continue;
+				const box = item.getBoundingClientRect();
+				if (box.width <= 0) continue;
+				const dx = prevLeft - box.left;
+				if (Math.abs(dx) > 1) moves.push({ item, dx });
+			}
+			for (const { item, dx } of moves) {
+				const animation = item.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], {
+					duration: TAB_FLIP_DURATION_MS,
+					easing: TAB_SQUISH_EASING,
+					composite: "add",
+				});
+				tabFlipAnimations.set(item, animation);
+				const clear = function () {
+					if (tabFlipAnimations.get(item) === animation) tabFlipAnimations.delete(item);
+				};
+				animation.addEventListener("finish", clear, { once: true });
+				animation.addEventListener("cancel", clear, { once: true });
+			}
+		}
+
+		function onTabListScroll() {
+			const current = tabList.scrollLeft;
+			const overflow = tabOverflow();
+			if (overflow > 2) {
+				if (lastTabScrollLeft > 1 && current <= 1) triggerTabScrollBounce("left");
+				else if (lastTabScrollLeft < overflow - 1 && overflow - current <= 1) triggerTabScrollBounce("right");
+			}
+			lastTabScrollLeft = current;
+			updateTabFade();
+		}
+
+		// Map vertical wheel to horizontal travel, and cushion when the wheel pushes into an edge that is already reached.
+		function onTabListWheel(event) {
+			if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+			if (Math.abs(event.deltaX) > 0 || !event.deltaY) return;
+			const maxScroll = tabOverflow();
+			if (maxScroll <= 0) return;
+			const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? tabList.clientWidth : 1;
+			const delta = event.deltaY * scale;
+			const before = tabList.scrollLeft;
+			if ((delta < 0 && before <= 0) || (delta > 0 && before >= maxScroll - 1)) {
+				triggerTabScrollBounce(delta < 0 ? "left" : "right");
+				return;
+			}
+			tabList.scrollLeft = Math.min(maxScroll, Math.max(0, before + delta));
+			if (tabList.scrollLeft !== before) event.preventDefault();
+		}
+
+		function tabLabelText(item) {
+			return item?.querySelector(".tab-label")?.textContent?.trim() || "tab";
+		}
+
 		function disarmAllCloses(exceptBtn) {
 			for (const closeBtn of tabList.querySelectorAll('.tab-close[data-armed="true"]')) {
 				if (closeBtn === exceptBtn) continue;
 				closeBtn.dataset.armed = "false";
 				closeBtn.textContent = "×";
+				closeBtn.setAttribute("aria-label", `Close ${tabLabelText(closeBtn.closest(".tab-item"))}`);
 			}
 		}
 
@@ -343,17 +459,54 @@
 				const isCurrent = li === item;
 				li.dataset.current = String(isCurrent);
 				const btn = li.querySelector(".tab-btn");
-				if (btn) btn.setAttribute("aria-selected", String(isCurrent));
+				if (btn) {
+					if (isCurrent) btn.setAttribute("aria-current", "true");
+					else btn.removeAttribute("aria-current");
+				}
 			}
 			delete item.dataset.attention;
 			delete item.dataset.pulse;
 			disarmAllCloses(null);
 		}
 
-		tabList.addEventListener("scroll", updateTabFade, { passive: true });
+		tabList.addEventListener("scroll", onTabListScroll, { passive: true });
+		tabList.addEventListener("wheel", onTabListWheel, { passive: false });
+		tabList.addEventListener("keydown", function (event) {
+			const target = event.target instanceof Element ? event.target : null;
+			if (event.repeat && (event.key === "Enter" || event.key === " ") && target?.closest(".tab-close")) {
+				event.preventDefault();
+				return;
+			}
+			if (event.key === "Escape") {
+				const armed = tabList.querySelector('.tab-close[data-armed="true"]');
+				if (armed) {
+					event.preventDefault();
+					disarmAllCloses(null);
+				}
+			}
+		});
+		tabList.addEventListener("focusout", function (event) {
+			const next = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+			if (!next || !next.closest('.tab-close[data-armed="true"]')) {
+				disarmAllCloses(null);
+			}
+		});
+		const clearBounceAttr = function (event) {
+			if (event.target === tabList) clearTabScrollBounce();
+		};
+		tabList.addEventListener("animationend", clearBounceAttr);
+		tabList.addEventListener("animationcancel", clearBounceAttr);
 		window.addEventListener("resize", updateTabFade);
+		reducedMotionQuery?.addEventListener?.("change", function () {
+			if (prefersReducedMotion()) {
+				clearTabScrollBounce();
+				cancelTabFlipAnimations();
+				tabList.scrollLeft = tabList.scrollLeft;
+			}
+		});
 		updateTabFade();
 
+		let lastArmAt = 0;
 		tabList.addEventListener("click", function (event) {
 			const target = event.target instanceof Element ? event.target : null;
 			if (!target) return;
@@ -362,18 +515,36 @@
 				const item = closeBtn.closest(".tab-item");
 				if (!item) return;
 				if (closeBtn.dataset.armed === "true") {
+					if (event.detail > 1 || performance.now() - lastArmAt < 250) return;
 					const wasCurrent = item.dataset.current === "true";
+					const next = item.nextElementSibling || item.previousElementSibling;
+					const beforeLefts = snapshotTabLefts();
+					beforeLefts?.delete(item);
+					cancelTabFlipAnimations();
 					item.remove();
-					if (wasCurrent) {
-						const next = tabList.querySelector(".tab-item");
-						if (next) selectTab(next);
-					}
+					if (wasCurrent && next) selectTab(next);
+					const nextBtn = next?.querySelector(".tab-btn");
+					if (nextBtn) nextBtn.focus({ preventScroll: true });
+					else tabAddBtn.focus({ preventScroll: true });
+					animateTabFlip(beforeLefts);
+					lastTabScrollLeft = tabList.scrollLeft;
 					updateTabFade();
 					return;
 				}
 				disarmAllCloses(closeBtn);
 				closeBtn.dataset.armed = "true";
-				closeBtn.textContent = "Stop?";
+				closeBtn.textContent = "Confirm close";
+				closeBtn.setAttribute("aria-label", `Confirm close ${tabLabelText(item)}`);
+				closeBtn.focus({ preventScroll: true });
+				const listRect = tabList.getBoundingClientRect();
+				const btnRect = closeBtn.getBoundingClientRect();
+				if (btnRect.right > listRect.right - 8) {
+					tabList.scrollLeft += btnRect.right - (listRect.right - 8);
+				} else if (btnRect.left < listRect.left + 8) {
+					tabList.scrollLeft -= listRect.left + 8 - btnRect.left;
+				}
+				updateTabFade();
+				lastArmAt = performance.now();
 				return;
 			}
 			const tabBtn = target.closest(".tab-btn");
@@ -383,6 +554,18 @@
 			}
 		});
 
+		const tabPauseBtn = document.getElementById("demo-tab-pause");
+		const tabStripEl = document.getElementById("demo-tab-strip");
+		if (tabPauseBtn && tabStripEl) {
+			let tabsPaused = false;
+			tabPauseBtn.addEventListener("click", function () {
+				tabsPaused = !tabsPaused;
+				tabStripEl.classList.toggle("is-paused", tabsPaused);
+				tabPauseBtn.setAttribute("aria-pressed", String(tabsPaused));
+				tabPauseBtn.textContent = tabsPaused ? "Resume live dots" : "Pause live dots";
+			});
+		}
+
 		tabAddBtn.addEventListener("click", function () {
 			const label = `task-${tabCounter}`;
 			const status = statuses[tabCounter % statuses.length];
@@ -390,13 +573,18 @@
 
 			const li = document.createElement("li");
 			li.className = "tab-item";
-			li.dataset.entering = "true";
+			if (!prefersReducedMotion()) {
+				li.dataset.entering = "true";
+				const clearEntering = function (event) {
+					if (event.target === li) delete li.dataset.entering;
+				};
+				li.addEventListener("animationend", clearEntering);
+				li.addEventListener("animationcancel", clearEntering);
+			}
 
 			const btn = document.createElement("button");
 			btn.type = "button";
 			btn.className = "tab-btn";
-			btn.setAttribute("role", "tab");
-			btn.setAttribute("aria-selected", "false");
 
 			const dot = document.createElement("span");
 			dot.className = "tab-dot";
@@ -417,18 +605,44 @@
 			close.textContent = "×";
 
 			li.append(btn, close);
-			li.addEventListener(
-				"animationend",
-				function () {
-					delete li.dataset.entering;
-				},
-				{ once: true },
-			);
 			tabList.append(li);
 			selectTab(li);
-			li.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+			tabList.scrollTo({ left: tabList.scrollWidth, behavior: prefersReducedMotion() ? "auto" : "smooth" });
 			requestAnimationFrame(updateTabFade);
 		});
+
+		// Deterministic shuffle that always changes the order, so every press shows a FLIP slide.
+		if (tabReorderBtn) {
+			let reorderStep = 0;
+			tabReorderBtn.addEventListener("click", function () {
+				const items = [...tabList.children];
+				if (items.length < 2) return;
+				reorderStep += 1;
+				const reordered =
+					reorderStep % 2 === 1
+						? [...items.filter((_, i) => i % 2 === 1), ...items.filter((_, i) => i % 2 === 0)]
+						: [items[items.length - 1], ...items.slice(0, -1)];
+				const beforeLefts = snapshotTabLefts();
+				const scrollLeft = tabList.scrollLeft;
+				cancelTabFlipAnimations();
+				tabList.append(...reordered);
+				if (tabList.scrollLeft !== scrollLeft) tabList.scrollLeft = scrollLeft;
+				lastTabScrollLeft = tabList.scrollLeft;
+				animateTabFlip(beforeLefts);
+				updateTabFade();
+			});
+		}
+
+		// Glide to the far edge (right first, then back left) so the scroll handler lands it in the matching cushion.
+		if (tabBounceBtn) {
+			tabBounceBtn.addEventListener("click", function () {
+				const overflow = tabOverflow();
+				if (overflow <= 2) return;
+				const behavior = prefersReducedMotion() ? "auto" : "smooth";
+				const atRight = overflow - tabList.scrollLeft <= 1;
+				tabList.scrollTo({ left: atRight ? 0 : overflow, behavior });
+			});
+		}
 	}
 
 	const replaySquishBtn = document.getElementById("replay-squish-btn");

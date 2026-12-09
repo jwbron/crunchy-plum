@@ -631,26 +631,112 @@ function checkComponentRecipes() {
 		"@keyframes cp-pill-pop",
 		"@keyframes cp-spring-land",
 		"@keyframes cp-tab-pop",
-		"@keyframes cp-arm-pop",
+		"@keyframes tab-scroll-cushion-left",
+		"@keyframes tab-scroll-cushion-right",
+		"@keyframes working-wave",
+		"@keyframes cp-working-reduced-step",
 		"@keyframes cp-attention-squish",
 		"@keyframes cp-dot-live",
 		".enter-squish",
 		".is-spring-landing",
-		".is-armed-pop",
 	]) {
 		if (!motionCss.includes(token)) {
-			fail(`css/motion.css missing bouncy motion rule ${token}`);
+			fail(`css/motion.css missing motion rule ${token}`);
 		}
 	}
+	for (const retired of ["cp-arm-pop", ".is-armed-pop", "cp-working-hop-coral", "cp-working-hop-butter", "cp-working-hop-peri"]) {
+		if (motionCss.includes(retired)) {
+			fail(`css/motion.css still references retired motion ${retired} (hover, click, and armed states stay crisp)`);
+		}
+	}
+
+	// Dense rubber lives only in movement: entry glaze, scroll-edge cushions, and the staggered working wave.
+	const motionNoComments = stripCssComments(motionCss);
+	const noPref = [...motionNoComments.matchAll(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{([\s\S]*?)\n\t\}/g)]
+		.map((m) => m[1])
+		.join("\n");
+	const expectRule = (selector, prop, value, label) => {
+		const got = lastDecl(ruleBody(noPref, selector, "\t\t"), prop);
+		if (got !== value) {
+			fail(`css/motion.css ${label ?? selector} must set ${prop}: ${value} inside prefers-reduced-motion: no-preference (got ${got ?? "missing"})`);
+		}
+	};
+	expectRule('.tab-strip-list[data-scroll-bounce="left"]', "animation", "tab-scroll-cushion-left 380ms linear");
+	expectRule('.tab-strip-list[data-scroll-bounce="left"]', "transform-origin", "left center");
+	expectRule('.tab-strip-list[data-scroll-bounce="right"]', "animation", "tab-scroll-cushion-right 380ms linear");
+	expectRule('.tab-strip-list[data-scroll-bounce="right"]', "transform-origin", "right center");
+	expectRule('.tab-item[data-entering="true"]', "animation", "cp-tab-pop 360ms linear");
+	expectRule(".working-s1", "animation", "working-wave 1.84s linear 0s infinite");
+	expectRule(".working-s2", "animation", "working-wave 1.84s linear 0.2s infinite");
+	expectRule(".working-s3", "animation", "working-wave 1.84s linear 0.4s infinite");
+
+	// Hover and click stay crisp: no scale() squash, --ease-squish overshoot, or keyframe pops on tab controls.
+	const tabRuleRe = /\n\t+([^{}@]*\.tab-(?:item|close|add)[^{}@]*)\{([^}]*)\}/g;
+	for (const match of motionNoComments.matchAll(tabRuleRe)) {
+		const selector = match[1].replace(/\s+/g, " ").trim();
+		const body = match[2];
+		if (/\.tab-dot\b/.test(selector)) continue;
+		const parts = selector.split(",").map((part) => part.trim());
+		const interactive = parts.some((part) => /\.tab-(?:item|close|add)\b[^ ]*:(?:hover|active)|:has\([^)]*:active\)/.test(part));
+		const baseOrArmed = parts.some((part) => /^\.tab-(?:item|close|add)$/.test(part) || /\.tab-close\[data-armed/.test(part));
+		if ((interactive || baseOrArmed) && /\bscale[XY]?\(/.test(body)) {
+			fail(`css/motion.css ${selector} must not use scale() (hover and click stay crisp)`);
+		}
+		if ((interactive || baseOrArmed) && /var\(--ease-squish\)/.test(body)) {
+			fail(`css/motion.css ${selector} must not use --ease-squish (overshoot is reserved for movement)`);
+		}
+		if ((interactive || parts.some((part) => /\.tab-close\[data-armed/.test(part))) && /\banimation\s*:/.test(body) && !/animation\s*:\s*none/.test(body)) {
+			fail(`css/motion.css ${selector} must not animate on hover, click, or armed states`);
+		}
+	}
+	const pressSel = ".tab-item:not([data-dragging=\"true\"]):has(.tab-btn:active)";
+	if (lastDecl(ruleBody(noPref, pressSel, "\t\t"), "transform") !== "translate(1px, 1px)") {
+		fail(`css/motion.css ${pressSel} must press with a crisp translate(1px, 1px)`);
+	}
+
 	const reducedMatch = motionCss.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)\}\s*\n\}/);
 	if (!reducedMatch) {
 		fail("css/motion.css missing prefers-reduced-motion: reduce block");
 	} else {
-		for (const sel of [".enter-squish", ".is-spring-landing", ".is-armed-pop", ".tab-item", ".tab-close", ".tab-add"]) {
+		for (const sel of [
+			".enter-squish",
+			".is-spring-landing",
+			".tab-strip-list[data-scroll-bounce]",
+			'.tab-item[data-entering="true"]',
+			".tab-item",
+			".tab-close",
+			".tab-add",
+		]) {
 			if (!reducedMatch[1].includes(sel)) {
 				fail(`css/motion.css prefers-reduced-motion: reduce block missing ${sel}`);
 			}
 		}
+		const reduced = stripCssComments(reducedMatch[1]);
+		const haltsBounce = [...reduced.matchAll(/([^{}]*)\{([^}]*)\}/g)].some(
+			(m) => m[1].includes(".tab-strip-list[data-scroll-bounce]") && /animation\s*:\s*none/.test(m[2]),
+		);
+		if (!haltsBounce) {
+			fail("css/motion.css prefers-reduced-motion: reduce must set animation: none on .tab-strip-list[data-scroll-bounce]");
+		}
+		if (!/\.working-shape\s*\{\s*animation:\s*cp-working-reduced-step 1\.8s/.test(reduced)) {
+			fail("css/motion.css prefers-reduced-motion: reduce must keep the calm cp-working-reduced-step 1.8s cadence");
+		}
+		for (const [n, delay] of [
+			[1, "0s"],
+			[2, "0.6s"],
+			[3, "1.2s"],
+		]) {
+			if (lastDecl(ruleBody(reduced, `.working-s${n}`, "\t\t"), "animation-delay") !== delay) {
+				fail(`css/motion.css prefers-reduced-motion: reduce .working-s${n} must use animation-delay: ${delay}`);
+			}
+		}
+	}
+	if (!/\.is-paused \.working-shape\s*\{\s*animation-play-state:\s*paused;/.test(motionCss)) {
+		fail("css/motion.css must keep .is-paused .working-shape { animation-play-state: paused; }");
+	}
+	const workingShape = ruleBody(stripCssComments(componentsCss), ".working-shape");
+	if (lastDecl(workingShape, "transform-origin") !== "50% 85%" || lastDecl(workingShape, "transform-box") !== "fill-box") {
+		fail("css/components.css .working-shape must use transform-box: fill-box and transform-origin: 50% 85%");
 	}
 	if (!/\.pill-secondary\s*\{[^}]*border:\s*1\.5px\s+solid\s+var\(--line-c\)/m.test(componentsCss)) {
 		fail("css/components.css secondary/directory pills must use 1.5px solid var(--line-c)");

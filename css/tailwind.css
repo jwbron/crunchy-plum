@@ -78,7 +78,7 @@
 	--font-sans: var(--font-body);
 	--font-mono: var(--font-mono);
 
-	/* Motion: fast to click, soft to arrive, bouncy in movement */
+	/* Motion: crisp to hover and click, dense studio rubber in movement, thick-ink gloop-glaze settles */
 	--ease-spring: var(--ease-spring);
 	--ease-squish: var(--ease-squish);
 	--ease-arrive: var(--ease-arrive);

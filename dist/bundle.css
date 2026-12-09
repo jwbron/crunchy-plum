@@ -67,15 +67,16 @@
 		--gutter: 16px;
 		--hit: 44px;
 
-		/* Motion: fast to click, soft to arrive, bouncy in movement */
+		/* Motion: crisp to hover and click, dense studio rubber in movement, thick-ink gloop-glaze settles.
+		   --ease-squish is a heavy, low-overshoot curve: one weighted push past rest, then a viscous settle (no double bounce). */
 		--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
-		--ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1);
+		--ease-squish: cubic-bezier(0.28, 1.32, 0.42, 1);
 		--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1);
 		--duration-press: 110ms;
 		--duration-hover: 220ms;
 		--duration-lift: var(--duration-hover);
-		--duration-squish: 260ms;
-		--duration-land: 280ms;
+		--duration-squish: 340ms;
+		--duration-land: 380ms;
 		--duration-enter: 320ms;
 		--duration-sheet: 320ms;
 		--duration-theme: 250ms;
@@ -476,7 +477,7 @@
 		stroke-width: 2;
 		stroke-linejoin: round;
 		transform-box: fill-box;
-		transform-origin: center;
+		transform-origin: 50% 85%;
 	}
 
 	.working-brand {
@@ -2063,58 +2064,37 @@
 		animation-iteration-count: infinite;
 	}
 
-	/* Working indicator trio */
+	/* Working indicator trio: one cohesive dense-rubber wave, staggered so the glaze rolls left to right.
+	   Shapes pivot near their base (transform-origin 50% 85%) so each crouch, rise, and land reads as weight. */
 
-	@keyframes cp-working-hop-coral {
-		0%,
-		68%,
-		100% {
-			transform: translate(0, 0) scale(1, 1);
-		}
-		12% {
-			transform: translate(0, 1.5px) scale(1.08, 0.92);
-		}
-		34% {
-			transform: translate(0, -6px) scale(0.94, 1.07);
-		}
-		54% {
-			transform: translate(0, 1px) scale(1.05, 0.95);
-		}
-	}
-
-	@keyframes cp-working-hop-butter {
+	@keyframes working-wave {
 		0% {
-			transform: translate(0, 0) rotate(0deg) scale(1, 1);
+			transform: translateY(0) scale(1, 1);
+			animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 		}
-		12% {
-			transform: translate(0, 1.5px) rotate(-6deg) scale(1.05, 0.94);
+		11% {
+			transform: translateY(0.8px) scale(1.11, 0.9);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
 		}
-		36% {
-			transform: translate(0, -6.5px) rotate(50deg) scale(1.02, 1.02);
+		23% {
+			transform: translateY(-2.6px) scale(0.91, 1.1);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
 		}
-		56% {
-			transform: translate(0, 1px) rotate(94deg) scale(1.04, 0.96);
+		35% {
+			transform: translateY(-5.6px) scale(0.98, 1.02);
+			animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
 		}
-		70%,
+		50% {
+			transform: translateY(1.1px) scale(1.14, 0.87);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+		}
+		63% {
+			transform: translateY(-0.4px) scale(0.97, 1.03);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+		}
+		75%,
 		100% {
-			transform: translate(0, 0) rotate(90deg) scale(1, 1);
-		}
-	}
-
-	@keyframes cp-working-hop-peri {
-		0%,
-		68%,
-		100% {
-			transform: translate(0, 0) rotate(0deg) scale(1, 1);
-		}
-		12% {
-			transform: translate(0, 1.5px) rotate(-5deg) scale(1.06, 0.93);
-		}
-		34% {
-			transform: translate(0, -6px) rotate(10deg) scale(0.96, 1.05);
-		}
-		54% {
-			transform: translate(0, 1px) rotate(-3deg) scale(1.04, 0.96);
+			transform: translateY(0) scale(1, 1);
 		}
 	}
 
@@ -2130,16 +2110,18 @@
 		}
 	}
 
-	.working-s1 {
-		animation: cp-working-hop-coral 1.15s cubic-bezier(0.34, 1.25, 0.64, 1) infinite;
-	}
+	@media (prefers-reduced-motion: no-preference) {
+		.working-s1 {
+			animation: working-wave 1.84s linear 0s infinite;
+		}
 
-	.working-s2 {
-		animation: cp-working-hop-butter 1.15s cubic-bezier(0.34, 1.25, 0.64, 1) 0.16s infinite;
-	}
+		.working-s2 {
+			animation: working-wave 1.84s linear 0.2s infinite;
+		}
 
-	.working-s3 {
-		animation: cp-working-hop-peri 1.15s cubic-bezier(0.34, 1.25, 0.64, 1) 0.32s infinite;
+		.working-s3 {
+			animation: working-wave 1.84s linear 0.4s infinite;
+		}
 	}
 
 	/* Micro-animations and entrances */
@@ -2236,30 +2218,65 @@
 		}
 	}
 
-	@keyframes cp-tab-pop {
+	/* Horizontal scroll-edge cushion: the strip sinks into the edge it hit, then glazes back to rest. */
+
+	@keyframes tab-scroll-cushion-left {
 		0% {
-			opacity: 0;
-			transform: scale(0.84, 0.76) translateY(3px);
+			transform: translateX(0) scaleX(1);
+			animation-timing-function: cubic-bezier(0.22, 0.84, 0.34, 1);
 		}
-		64% {
-			opacity: 1;
-			transform: scale(1.04, 0.95) translateY(-1.5px);
+		34% {
+			transform: translateX(6.5px) scaleX(0.982);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.52, 1);
+		}
+		70% {
+			transform: translateX(-1.2px) scaleX(1.004);
+			animation-timing-function: cubic-bezier(0.32, 0, 0.56, 1);
 		}
 		100% {
-			opacity: 1;
-			transform: none;
+			transform: translateX(0) scaleX(1);
 		}
 	}
 
-	@keyframes cp-arm-pop {
+	@keyframes tab-scroll-cushion-right {
 		0% {
-			transform: scale(0.84, 1.14);
+			transform: translateX(0) scaleX(1);
+			animation-timing-function: cubic-bezier(0.22, 0.84, 0.34, 1);
 		}
-		60% {
-			transform: scale(1.06, 0.94);
+		34% {
+			transform: translateX(-6.5px) scaleX(0.982);
+			animation-timing-function: cubic-bezier(0.42, 0, 0.52, 1);
+		}
+		70% {
+			transform: translateX(1.2px) scaleX(1.004);
+			animation-timing-function: cubic-bezier(0.32, 0, 0.56, 1);
 		}
 		100% {
-			transform: scale(1);
+			transform: translateX(0) scaleX(1);
+		}
+	}
+
+	/* Tab entry glaze: one weighted push past rest, a faint counter-settle, then still (no double overshoot). */
+
+	@keyframes cp-tab-pop {
+		0% {
+			opacity: 0;
+			transform: translateY(calc(var(--tab-rest-y, 0px) + 4px)) scale(0.88, 0.8);
+			animation-timing-function: cubic-bezier(0.22, 0.86, 0.34, 1);
+		}
+		58% {
+			opacity: 1;
+			transform: translateY(calc(var(--tab-rest-y, 0px) - 1px)) scale(1.035, 0.965);
+			animation-timing-function: cubic-bezier(0.38, 0, 0.56, 1);
+		}
+		82% {
+			opacity: 1;
+			transform: translateY(calc(var(--tab-rest-y, 0px) + 0.25px)) scale(0.994, 1.006);
+			animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(var(--tab-rest-y, 0px));
 		}
 	}
 
@@ -2302,15 +2319,7 @@
 		animation-iteration-count: infinite;
 	}
 
-	.is-paused .working-shape,
-	.is-paused .hero-shape,
-	.is-paused .hero-shadow,
-	.badge[data-live="true"].is-paused::before,
-	.is-paused .tab-dot {
-		animation-play-state: paused;
-	}
-
-	/* Soft, unhurried arrivals (260-340ms with gentle overshoot) */
+	/* Soft, unhurried arrivals (320-380ms with gentle overshoot) */
 
 	.md-copy[data-copied="true"] {
 		animation: cp-copy-pop var(--duration-hover) var(--ease-spring);
@@ -2341,30 +2350,38 @@
 		animation: cp-spring-land var(--duration-land) var(--ease-spring);
 	}
 
-	.is-armed-pop {
-		animation: cp-arm-pop var(--duration-squish) var(--ease-squish);
-	}
-
-	/* Squishy tab-strip movement and live indicators */
+	/* Tab strip: crisp, restrained hover and click (ease-out, no squash), viscous rubber reserved for movement.
+	   Entry glazes in, scroll edges cushion, and FLIP reorders or closes ride --ease-squish from script. */
 
 	@media (prefers-reduced-motion: no-preference) {
+		.tab-strip-list[data-scroll-bounce="left"] {
+			transform-origin: left center;
+			animation: tab-scroll-cushion-left 380ms linear;
+		}
+
+		.tab-strip-list[data-scroll-bounce="right"] {
+			transform-origin: right center;
+			animation: tab-scroll-cushion-right 380ms linear;
+		}
+
 		.tab-item {
 			transition:
-				transform var(--duration-squish) var(--ease-squish),
+				transform var(--duration-hover) ease-out,
 				background-color var(--duration-hover) ease,
 				border-color var(--duration-hover) ease,
 				color var(--duration-hover) ease,
-				box-shadow var(--duration-squish) var(--ease-squish),
+				box-shadow var(--duration-hover) ease-out,
 				opacity var(--duration-hover) ease;
 		}
 
 		.tab-item[data-entering="true"] {
-			animation: cp-tab-pop var(--duration-enter) var(--ease-squish);
+			animation: cp-tab-pop 360ms linear;
 		}
 
 		.tab-item[data-current="true"],
 		.tab-item[data-attention="waiting"] {
-			transform: translateY(-1.5px);
+			--tab-rest-y: -1px;
+			transform: translateY(var(--tab-rest-y, 0px));
 		}
 
 		.tab-item[data-attention="waiting"][data-pulse="true"] .tab-dot {
@@ -2381,45 +2398,55 @@
 
 		.tab-close {
 			transition:
-				transform var(--duration-hover) var(--ease-squish),
+				transform var(--duration-hover) ease-out,
 				background-color var(--duration-hover) ease,
 				color var(--duration-hover) ease,
 				border-color var(--duration-hover) ease;
 		}
 
-		.tab-close[data-armed="true"] {
-			animation: cp-arm-pop var(--duration-squish) var(--ease-squish);
-		}
-
 		.tab-add {
 			transition:
-				transform var(--duration-squish) var(--ease-squish),
+				transform var(--duration-hover) ease-out,
 				background-color var(--duration-hover) ease,
 				border-color var(--duration-hover) ease,
-				box-shadow var(--duration-squish) var(--ease-squish);
+				box-shadow var(--duration-hover) ease-out;
+		}
+
+		.tab-item:not([data-dragging="true"]):has(.tab-btn:active) {
+			transform: translate(1px, 1px);
+			transition-duration: var(--duration-press);
+			transition-timing-function: ease-out;
+		}
+
+		.tab-item[data-current="true"]:not([data-dragging="true"]):has(.tab-btn:active),
+		.tab-item[data-attention="waiting"]:not([data-dragging="true"]):has(.tab-btn:active) {
+			box-shadow: var(--shadow-press);
+		}
+
+		.tab-close:active {
+			transform: translateY(1px);
+			transition-duration: var(--duration-press);
+			transition-timing-function: ease-out;
+		}
+
+		.tab-add:active {
+			transform: translate(1px, 1px);
+			box-shadow: var(--shadow-press);
+			transition-duration: var(--duration-press);
+			transition-timing-function: ease-out;
 		}
 	}
 
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.tab-item:not([data-current="true"]):not([data-attention="waiting"]):hover {
-			transform: translateY(-1.5px) scale(1.02, 0.98);
+		.tab-item[data-current="true"]:not([data-dragging="true"]):hover:not(:has(button:active)),
+		.tab-item[data-attention="waiting"]:not([data-dragging="true"]):hover:not(:has(button:active)) {
+			transform: translate(-1px, -2px);
+			box-shadow: 3.5px 3.5px 0 var(--line-c);
 		}
 
-		.tab-add:hover {
-			transform: translate(-1px, -1px) scale(1.05, 0.96);
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.tab-item:active {
-			transform: translateY(1px) scale(1.04, 0.93);
-			transition-duration: var(--duration-press);
-		}
-
-		.tab-add:active {
-			transform: translate(1px, 1px) scale(1.06, 0.92);
-			box-shadow: none;
-			transition-duration: var(--duration-press);
+		.tab-add:hover:not(:active) {
+			transform: translate(-1px, -1px);
+			box-shadow: 3px 3px 0 var(--line-c);
 		}
 	}
 
@@ -2480,6 +2507,16 @@
 		}
 	}
 
+	.is-paused .working-shape,
+	.is-paused .hero-shape,
+	.is-paused .hero-shadow,
+	.badge[data-live="true"].is-paused::before,
+	.is-paused .tab-dot,
+	.is-paused .tab-item:not([data-attention="waiting"]) .tab-dot[data-status],
+	.is-paused .tab-item[data-attention="waiting"][data-pulse="true"] .tab-dot {
+		animation-play-state: paused;
+	}
+
 	/* Reduced motion: halt spatial movement, preserve calm non-moving opacity cadence */
 
 	@media (prefers-reduced-motion: reduce) {
@@ -2492,14 +2529,20 @@
 		.enter-pop,
 		.enter-squish,
 		.is-spring-landing,
-		.is-armed-pop,
+		.tab-strip-list[data-scroll-bounce],
 		.tab-item[data-entering="true"],
 		.tab-item[data-attention="waiting"][data-pulse="true"] .tab-dot,
 		.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="running"],
 		.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="starting"],
-		.tab-close[data-armed="true"],
 		.md-copy[data-copied="true"] {
 			animation: none;
+		}
+
+		.tab-strip-list[data-scroll-bounce],
+		.tab-item,
+		.tab-close,
+		.tab-add {
+			transform: none;
 		}
 
 		.working-shape {
@@ -2533,6 +2576,7 @@
 		.half-disc,
 		.md-copy,
 		.disclosure > summary::after,
+		.tab-strip-list,
 		.tab-item,
 		.tab-close,
 		.tab-add {

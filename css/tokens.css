@@ -64,15 +64,16 @@
 		--gutter: 16px;
 		--hit: 44px;
 
-		/* Motion: fast to click, soft to arrive, bouncy in movement */
+		/* Motion: crisp to hover and click, dense studio rubber in movement, thick-ink gloop-glaze settles.
+		   --ease-squish is a heavy, low-overshoot curve: one weighted push past rest, then a viscous settle (no double bounce). */
 		--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
-		--ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1);
+		--ease-squish: cubic-bezier(0.28, 1.32, 0.42, 1);
 		--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1);
 		--duration-press: 110ms;
 		--duration-hover: 220ms;
 		--duration-lift: var(--duration-hover);
-		--duration-squish: 260ms;
-		--duration-land: 280ms;
+		--duration-squish: 340ms;
+		--duration-land: 380ms;
 		--duration-enter: 320ms;
 		--duration-sheet: 320ms;
 		--duration-theme: 250ms;
