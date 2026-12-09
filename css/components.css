@@ -840,6 +840,290 @@
 		background: color-mix(in srgb, #000 72%, transparent);
 	}
 
+	/* Edge-fade horizontal scroll mask: hides scrollbars and softens clipped ends. */
+
+	.scroll-fade,
+	.tab-strip-list {
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scroll-padding-inline: 24px;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.scroll-fade::-webkit-scrollbar,
+	.tab-strip-list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.scroll-fade[data-fade-left="true"][data-fade-right="true"],
+	.tab-strip-list[data-fade-left="true"][data-fade-right="true"] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			#000 28px,
+			#000 calc(100% - 28px),
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			#000 28px,
+			#000 calc(100% - 28px),
+			transparent 100%
+		);
+	}
+
+	.scroll-fade[data-fade-left="true"]:not([data-fade-right="true"]),
+	.tab-strip-list[data-fade-left="true"]:not([data-fade-right="true"]) {
+		-webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+		mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+	}
+
+	.scroll-fade[data-fade-right="true"]:not([data-fade-left="true"]),
+	.tab-strip-list[data-fade-right="true"]:not([data-fade-left="true"]) {
+		-webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+		mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+	}
+
+	/* Unified squishy tab strip: Quiet idle pills, Loud current tab, butter waiting state, and two-step armed close. */
+
+	.tab-strip {
+		--tab-active-bg: color-mix(in srgb, var(--violet-fill) 16%, var(--card));
+		--tab-idle-bg: color-mix(in srgb, var(--card) 58%, transparent);
+		display: flex;
+		flex: none;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		align-items: center;
+		gap: 8px;
+		padding-inline: var(--gutter);
+		background: var(--bg-2);
+		border-bottom: var(--border-hairline);
+		overflow: clip;
+	}
+
+	@media (prefers-color-scheme: light) {
+		:root:not([data-theme="dark"]) .tab-strip {
+			--tab-active-bg: var(--card);
+			--tab-idle-bg: color-mix(in srgb, var(--card) 62%, transparent);
+		}
+	}
+
+	:root[data-theme="light"] .tab-strip {
+		--tab-active-bg: var(--card);
+		--tab-idle-bg: color-mix(in srgb, var(--card) 62%, transparent);
+	}
+
+	.tab-strip-list {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		display: flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		gap: 8px;
+		list-style: none;
+		margin: 0;
+		padding: 7px 8px 9px;
+	}
+
+	.tab-item {
+		flex: none;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		max-inline-size: 20rem;
+		border: 1.5px solid var(--line-subtle);
+		border-radius: var(--radius-pill);
+		background: var(--tab-idle-bg);
+		color: var(--ink-2);
+		box-shadow: 0 0 0 transparent;
+		transform-origin: 50% 65%;
+	}
+
+	.tab-item[data-current="true"] {
+		border: 2px solid var(--line-c);
+		background: var(--tab-active-bg);
+		color: var(--ink);
+		box-shadow: 2.5px 2.5px 0 var(--line-c);
+	}
+
+	.tab-item[data-attention="waiting"] {
+		border: 2px solid var(--on-accent);
+		background: var(--butter-fill);
+		color: var(--on-accent);
+		box-shadow: 2.5px 2.5px 0 var(--line-c);
+	}
+
+	.tab-item[data-attention="waiting"][data-current="true"] {
+		box-shadow: var(--shadow);
+	}
+
+	.tab-btn {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 16rem;
+		min-block-size: 36px;
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		margin: 0;
+		padding: 0 4px 0 12px;
+		border: 0;
+		border-radius: var(--radius-pill) 4px 4px var(--radius-pill);
+		background: transparent;
+		color: inherit;
+		box-shadow: none;
+		font: 600 0.8125rem / 1.25 var(--font-body);
+		white-space: nowrap;
+		user-select: none;
+		cursor: pointer;
+	}
+
+	.tab-label {
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tab-item[data-current="true"] .tab-label {
+		font-weight: 700;
+	}
+
+	.tab-dot {
+		flex: none;
+		inline-size: 8px;
+		block-size: 8px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--ink-2);
+		transform-origin: 50% 75%;
+	}
+
+	.tab-dot[data-status="idle"] {
+		background: var(--mint-text);
+	}
+
+	.tab-dot[data-status="running"] {
+		color: var(--peri-text);
+		background: currentColor;
+	}
+
+	.tab-dot[data-status="starting"] {
+		color: var(--violet-text);
+		background: currentColor;
+	}
+
+	.tab-dot[data-status="dormant"] {
+		border: 2px solid var(--ink-2);
+		background: transparent;
+	}
+
+	.tab-item[data-attention="waiting"] .tab-dot {
+		border: 0;
+		background: var(--on-accent);
+	}
+
+	.tab-close {
+		flex: none;
+		display: grid;
+		place-items: center;
+		min-block-size: 28px;
+		min-inline-size: 28px;
+		margin: 0 4px 0 0;
+		padding: 0 4px;
+		border: 1.5px solid transparent;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--ink-2);
+		box-shadow: none;
+		font: 700 0.75rem / 1 var(--font-body);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.tab-close[data-armed="false"]:not([aria-busy="true"]) {
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		line-height: 1;
+	}
+
+	.tab-item[data-current="true"] .tab-close:not([data-armed="true"]),
+	.tab-item[data-attention="waiting"] .tab-close:not([data-armed="true"]),
+	.tab-item:focus-within .tab-close:not([data-armed="true"]) {
+		color: inherit;
+	}
+
+	.tab-close[aria-busy="true"] {
+		cursor: progress;
+	}
+
+	.tab-close[data-armed="true"] {
+		min-inline-size: auto;
+		block-size: 26px;
+		padding: 0 9px;
+		border: 1.5px solid var(--on-accent);
+		background: var(--coral-fill);
+		color: var(--on-accent);
+		font-weight: 700;
+	}
+
+	.tab-add {
+		flex: none;
+		display: grid;
+		place-items: center;
+		inline-size: 36px;
+		block-size: 36px;
+		margin: 0;
+		padding: 0;
+		border: 1.5px solid var(--line-muted);
+		border-radius: var(--radius-pill);
+		background: var(--card);
+		color: var(--ink);
+		box-shadow: 0 0 0 transparent;
+		font: 700 1.125rem / 1 var(--font-mono);
+		transform-origin: 50% 60%;
+		cursor: pointer;
+	}
+
+	.tab-strip button:focus-visible {
+		outline: 3px solid var(--cobalt);
+		outline-offset: -3px;
+	}
+
+	.tab-add:focus-visible {
+		outline-offset: 2px;
+	}
+
+	.tab-item[data-attention="waiting"] button:focus-visible,
+	.tab-close[data-armed="true"]:focus-visible {
+		outline-color: var(--on-accent);
+	}
+
+	@media (hover: hover) {
+		.tab-item:not([data-current="true"]):not([data-attention="waiting"]):hover {
+			border-color: var(--line-muted);
+			background: var(--card);
+			color: var(--ink);
+		}
+
+		.tab-item:hover .tab-close:not([data-armed="true"]) {
+			color: inherit;
+		}
+
+		.tab-close:not([data-armed="true"]):hover {
+			background: color-mix(in srgb, currentColor 14%, transparent);
+		}
+
+		.tab-add:hover {
+			border-color: var(--line-c);
+			background: var(--tab-active-bg);
+			box-shadow: 2px 2px 0 var(--line-c);
+		}
+	}
+
 	/* Speckled matte glaze on filled controls and status banners (labels and short status copy, never reading prose).
 	   Cobalt primary stays unglazed: its dark-theme 4.96:1 label contrast has no headroom.
 	   Listed after every fill rule so the background shorthand above cannot reset it. */

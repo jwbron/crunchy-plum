@@ -230,12 +230,15 @@ function checkTokens() {
 		}
 	}
 
-	// Two-speed motion tokens ("Fast to click, soft to arrive")
+	// Motion tokens ("Fast to click, soft to arrive, bouncy in movement")
 	const formatBezier = (arr) => (Array.isArray(arr) && arr.length === 4 ? `cubic-bezier(${arr.join(", ")})` : "");
 	assertScopeDecl("dark :root", scopes.dark, "--ease-spring", formatBezier(tokens.motion?.easeSpring?.$value));
+	assertScopeDecl("dark :root", scopes.dark, "--ease-squish", formatBezier(tokens.motion?.easeSquish?.$value));
 	assertScopeDecl("dark :root", scopes.dark, "--ease-arrive", formatBezier(tokens.motion?.easeArrive?.$value));
 	assertScopeDecl("dark :root", scopes.dark, "--duration-press", tokens.motion?.durationPress?.$value ?? "");
 	assertScopeDecl("dark :root", scopes.dark, "--duration-hover", tokens.motion?.durationHover?.$value ?? "");
+	assertScopeDecl("dark :root", scopes.dark, "--duration-squish", tokens.motion?.durationSquish?.$value ?? "");
+	assertScopeDecl("dark :root", scopes.dark, "--duration-land", tokens.motion?.durationLand?.$value ?? "");
 	assertScopeDecl("dark :root", scopes.dark, "--duration-enter", tokens.motion?.durationEnter?.$value ?? "");
 	assertScopeDecl("dark :root", scopes.dark, "--duration-sheet", tokens.motion?.durationSheet?.$value ?? "");
 
@@ -258,7 +261,17 @@ function checkTailwindAliases() {
 	if (/--shadow-quiet\s*:/i.test(twCss)) {
 		fail("css/tailwind.css must not expose --shadow-quiet (Quiet tier is shadow-free)");
 	}
-	for (const prop of ["--ease-spring:", "--ease-arrive:", "--duration-press:", "--duration-hover:", "--duration-enter:", "--duration-sheet:"]) {
+	for (const prop of [
+		"--ease-spring:",
+		"--ease-squish:",
+		"--ease-arrive:",
+		"--duration-press:",
+		"--duration-hover:",
+		"--duration-squish:",
+		"--duration-land:",
+		"--duration-enter:",
+		"--duration-sheet:",
+	]) {
 		if (!twCss.includes(prop)) {
 			fail(`css/tailwind.css missing motion token ${prop.slice(0, -1)}`);
 		}
@@ -603,9 +616,40 @@ function checkComponentRecipes() {
 		".search-field",
 		".pill-secondary",
 		".instrument-panel",
+		".scroll-fade",
+		".tab-strip",
+		".tab-item",
+		".tab-close",
+		".tab-add",
 	]) {
 		if (!componentsCss.includes(sel)) {
 			fail(`css/components.css missing canonical recipe selector ${sel}`);
+		}
+	}
+	const motionCss = readFileSync(join(ROOT, "css", "motion.css"), "utf8");
+	for (const token of [
+		"@keyframes cp-pill-pop",
+		"@keyframes cp-spring-land",
+		"@keyframes cp-tab-pop",
+		"@keyframes cp-arm-pop",
+		"@keyframes cp-attention-squish",
+		"@keyframes cp-dot-live",
+		".enter-squish",
+		".is-spring-landing",
+		".is-armed-pop",
+	]) {
+		if (!motionCss.includes(token)) {
+			fail(`css/motion.css missing bouncy motion rule ${token}`);
+		}
+	}
+	const reducedMatch = motionCss.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)\}\s*\n\}/);
+	if (!reducedMatch) {
+		fail("css/motion.css missing prefers-reduced-motion: reduce block");
+	} else {
+		for (const sel of [".enter-squish", ".is-spring-landing", ".is-armed-pop", ".tab-item", ".tab-close", ".tab-add"]) {
+			if (!reducedMatch[1].includes(sel)) {
+				fail(`css/motion.css prefers-reduced-motion: reduce block missing ${sel}`);
+			}
 		}
 	}
 	if (!/\.pill-secondary\s*\{[^}]*border:\s*1\.5px\s+solid\s+var\(--line-c\)/m.test(componentsCss)) {

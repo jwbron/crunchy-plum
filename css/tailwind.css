@@ -78,11 +78,14 @@
 	--font-sans: var(--font-body);
 	--font-mono: var(--font-mono);
 
-	/* Motion: fast to click, soft to arrive */
+	/* Motion: fast to click, soft to arrive, bouncy in movement */
 	--ease-spring: var(--ease-spring);
+	--ease-squish: var(--ease-squish);
 	--ease-arrive: var(--ease-arrive);
 	--duration-press: var(--duration-press);
 	--duration-hover: var(--duration-hover);
+	--duration-squish: var(--duration-squish);
+	--duration-land: var(--duration-land);
 	--duration-enter: var(--duration-enter);
 	--duration-sheet: var(--duration-sheet);
 }

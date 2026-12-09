@@ -91,12 +91,13 @@ Both pages run from the repo with zero build. Clone it and serve the folder (`np
 
 ## Surface and Motion
 
-### Fast to click, soft to arrive
+### Fast to click, soft to arrive, bouncy in movement
 
-Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and status banners carry a faint speckled texture because they are the surfaces you touch. Quiet and Hairline surfaces stay flat. Pressing a Loud control has short, weighted travel. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity through a two-speed grammar:
+Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and status banners carry a faint speckled texture because they are the surfaces you touch. Quiet and Hairline surfaces stay flat. Pressing a Loud control has short, weighted travel. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity: crisp porcelain at rest, elastic and bouncy in transit:
 
 - **Mechanical interactions (press, toggle, dismiss)**: **firm and tactile** (`--duration-press: 110ms`) with weighted travel as the shadow collapses, rather than a harsh teleport.
 - **Content arrivals, slides, hover lifts, and sheets**: **soft, squishy, and unhurried** (`220 ms` hover lifts via `--duration-hover`, `320 ms` arrivals via `--duration-enter` and `--duration-sheet`) using a gentle overshoot curve `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` alongside `--ease-spring`, so prompts glide up and cards settle without feeling harsh or frantic.
+- **Bouncy movement (squash-and-stretch in transit)**: elastic motion for floating pills (`.enter-squish`), cushioned spring landings (`.is-spring-landing`, `--duration-land: 280ms`), unified squishy tab strips (`.tab-strip` with `.scroll-fade` edge masks), and two-step armed pops (`.is-armed-pop`, `.tab-close[data-armed="true"]`) driven by `--ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1)` and `--duration-squish: 260ms`.
 - **Idle and working choreography**: calm breathing rhythm (`2.4–3.6 s` wave) that halts all spatial movement under `prefers-reduced-motion: reduce` while keeping a non-moving opacity cadence on `.working-indicator`.
 
 ### Asymmetry levels
@@ -210,9 +211,9 @@ All core CSS ships inside explicit `@layer cp.tokens, cp.base, cp.components, cp
 | `crunchy-plum/tokens.json` | `tokens.json` | Canonical W3C Design Tokens (surfaces, inks, pastels, syntax, 16-slot ANSI) |
 | `crunchy-plum/tokens.css` | `css/tokens.css` | Dark/light custom properties, two-token pastels, three border tiers |
 | `crunchy-plum/base.css` | `css/base.css` | Reset, surface defaults, focus ring, text and border helpers |
-| `crunchy-plum/components.css` | `css/components.css` | Topbar recipes (`.topbar`, `.nav-link`, `.brand`, `.search-field`), buttons, secondary pills, cards, `.instrument-panel`, inputs, banners, toasts, modal drawer/sheet, marks |
+| `crunchy-plum/components.css` | `css/components.css` | Topbar recipes (`.topbar`, `.nav-link`, `.brand`, `.search-field`), buttons, secondary pills, cards, `.instrument-panel`, `.tab-strip`, `.scroll-fade`, inputs, banners, toasts, modal drawer/sheet, marks |
 | `crunchy-plum/syntax.css` | `css/syntax.css` | `.prose` markdown, shadow-free fenced code, `kanagawa-vivid` syntax, diffs |
-| `crunchy-plum/motion.css` | `css/motion.css` | Two-speed "fast to click, soft to arrive" physics, mark hops, reduced-motion cadence |
+| `crunchy-plum/motion.css` | `css/motion.css` | Fast-to-click, soft-to-arrive, bouncy-in-movement physics (`--ease-squish`, `.enter-squish`, `.is-spring-landing`, `.tab-strip` motion), mark hops, reduced-motion cadence |
 | `crunchy-plum/motifs.css` | `css/motifs.css` | Opt-in Level 2 Accent and Level 3 Provocation motifs (`@layer cp.motifs`, excluded from `bundle.css`) |
 | `crunchy-plum/tailwind.css` | `css/tailwind.css` | Tailwind v4 `@theme inline` tokens and `border-loud`/`quiet`/`hairline` utilities |
 | `crunchy-plum/bundle.css` | `dist/bundle.css` | Single-file core bundle (`tokens + base + components + syntax + motion`, excludes opt-in `motifs.css`) |
