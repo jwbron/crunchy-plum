@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="crunchy-plum motion specimen (light theme): Loud tile lift and press, squishy pill arrival, unified squishy tab strip, and cushioned spring landing">
+	<defs>
+		<pattern id="glaze-light" width="14" height="14" patternUnits="userSpaceOnUse">
+			<circle cx="4" cy="5" r="0.7" fill="#261d38" fill-opacity="0.08"/>
+			<circle cx="10" cy="3" r="0.6" fill="#261d38" fill-opacity="0.08"/>
+			<circle cx="7" cy="11" r="0.8" fill="#261d38" fill-opacity="0.08"/>
+		</pattern>
+		<clipPath id="land-clip-light">
+			<rect x="520" y="274" width="388" height="122" rx="10"/>
+		</clipPath>
+		<style>
+			@keyframes tile-move {
+				0%, 14%, 100% { transform: translate(0px, 0px); }
+				26%, 44% { transform: translate(-2px, -2px); }
+				54%, 64% { transform: translate(2px, 2px); }
+				76% { transform: translate(-0.5px, -0.5px); }
+			}
+			@keyframes tile-shadow {
+				0%, 14%, 100% { transform: translate(3.5px, 3.5px); }
+				26%, 44% { transform: translate(5.5px, 5.5px); }
+				54%, 64% { transform: translate(1.5px, 1.5px); }
+				76% { transform: translate(3.5px, 3.5px); }
+			}
+			@keyframes pill-pop {
+				0%, 10% { opacity: 0; transform: translateY(18px) scale(0.84, 1.14); }
+				24% { opacity: 1; transform: translateY(-4px) scale(1.06, 0.93); }
+				32% { opacity: 1; transform: translateY(1.5px) scale(0.98, 1.02); }
+				40%, 82% { opacity: 1; transform: translateY(0px) scale(1, 1); }
+				92%, 100% { opacity: 0; transform: translateY(6px) scale(0.94, 0.96); }
+			}
+			@keyframes tab-pop {
+				0%, 8% { opacity: 0; transform: translateY(5px) scale(0.84, 0.76); }
+				22% { opacity: 1; transform: translateY(-2px) scale(1.04, 0.95); }
+				32%, 86% { opacity: 1; transform: translateY(0px) scale(1, 1); }
+				95%, 100% { opacity: 0; transform: translateY(3px) scale(0.92, 0.9); }
+			}
+			@keyframes dot-live {
+				0%, 100% { transform: scale(1, 1); }
+				45% { transform: scale(1.24, 0.88); }
+				72% { transform: scale(0.92, 1.12); }
+			}
+			@keyframes dot-halo {
+				0%, 100% { opacity: 0; transform: scale(1); }
+				45% { opacity: 0.28; transform: scale(1.9); }
+				72% { opacity: 0.12; transform: scale(1.35); }
+			}
+			@keyframes arm-pop {
+				0%, 28%, 100% { transform: scale(1, 1); }
+				36% { transform: scale(0.84, 1.14); }
+				44% { transform: scale(1.06, 0.94); }
+				52% { transform: scale(1, 1); }
+			}
+			@keyframes wait-squish {
+				0%, 60%, 100% { transform: scale(1, 1); }
+				22% { transform: scale(1.3, 0.78); }
+				40% { transform: scale(0.92, 1.15); }
+			}
+			@keyframes spring-land {
+				0%, 12% { transform: translateY(-18px) scaleY(1.015); }
+				34% { transform: translateY(0px) scaleY(1); }
+				46% { transform: translateY(-6px) scaleY(0.992); }
+				58% { transform: translateY(2px) scaleY(1.004); }
+				68%, 92% { transform: translateY(0px) scaleY(1); }
+				100% { transform: translateY(-18px) scaleY(1.015); }
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				.anim-tile { animation: tile-move 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
+				.anim-tile-shadow { animation: tile-shadow 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
+				.anim-pill { transform-box: fill-box; transform-origin: center center; animation: pill-pop 3.4s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
+				.anim-tab-enter { transform-box: fill-box; transform-origin: 50% 65%; animation: tab-pop 4.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+				.anim-dot { transform-box: fill-box; transform-origin: center center; animation: dot-live 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+				.anim-halo { transform-box: fill-box; transform-origin: center center; animation: dot-halo 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+				.anim-arm { transform-box: fill-box; transform-origin: center center; animation: arm-pop 3.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+				.anim-wait { transform-box: fill-box; transform-origin: 50% 75%; animation: wait-squish 2.4s ease-in-out infinite; }
+				.anim-land { transform-box: fill-box; transform-origin: center bottom; animation: spring-land 3.6s cubic-bezier(0.34, 1.35, 0.64, 1) infinite; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.anim-tile, .anim-tile-shadow, .anim-pill, .anim-tab-enter, .anim-dot, .anim-halo, .anim-arm, .anim-wait, .anim-land {
+					animation: none;
+				}
+			}
+		</style>
+	</defs>
+
+	<rect x="2" y="2" width="956" height="436" rx="18" fill="#f1ecf7" stroke="#261d38" stroke-width="2.5"/>
+
+	<g id="panel-press-light">
+		<rect x="24" y="24" width="444" height="186" rx="14" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+		<circle cx="46" cy="46" r="5" fill="#f2a28c" stroke="#261d38" stroke-width="1.5"/>
+		<rect x="60" y="42" width="76" height="8" rx="4" fill="#261d38" opacity="0.88"/>
+		<rect x="144" y="42" width="46" height="8" rx="4" fill="#8b7fa6"/>
+		<line x1="24" y1="66" x2="468" y2="66" stroke="#d6cde6" stroke-width="1"/>
+
+		<rect x="146" y="102" width="200" height="62" rx="12" fill="#f1ecf7" stroke="#8b7fa6" stroke-width="1.5" stroke-dasharray="5 4"/>
+		<g class="anim-tile-shadow">
+			<rect x="146" y="102" width="200" height="62" rx="12" fill="#261d38"/>
+		</g>
+		<g class="anim-tile">
+			<rect x="146" y="102" width="200" height="62" rx="12" fill="#f2a28c" stroke="#261d38" stroke-width="2.5"/>
+			<rect x="146" y="102" width="200" height="62" rx="12" fill="url(#glaze-light)"/>
+			<circle cx="182" cy="133" r="8" fill="#261d38"/>
+			<rect x="200" y="128" width="112" height="10" rx="5" fill="#261d38"/>
+		</g>
+	</g>
+
+	<g id="panel-pill-light">
+		<rect x="492" y="24" width="444" height="186" rx="14" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+		<circle cx="514" cy="46" r="5" fill="#f2d58c" stroke="#261d38" stroke-width="1.5"/>
+		<rect x="528" y="42" width="84" height="8" rx="4" fill="#261d38" opacity="0.88"/>
+		<rect x="620" y="42" width="52" height="8" rx="4" fill="#8b7fa6"/>
+		<line x1="492" y1="66" x2="936" y2="66" stroke="#d6cde6" stroke-width="1"/>
+
+		<rect x="524" y="84" width="380" height="104" rx="10" fill="#e6def2" stroke="#d6cde6" stroke-width="1"/>
+		<rect x="544" y="100" width="180" height="10" rx="5" fill="#8b7fa6" opacity="0.5"/>
+		<rect x="544" y="118" width="260" height="8" rx="4" fill="#8b7fa6" opacity="0.35"/>
+
+		<g class="anim-pill">
+			<rect x="633" y="136" width="162" height="38" rx="19" fill="#261d38" transform="translate(3 3)"/>
+			<rect x="633" y="136" width="162" height="38" rx="19" fill="#f2d58c" stroke="#261d38" stroke-width="2.5"/>
+			<rect x="633" y="136" width="162" height="38" rx="19" fill="url(#glaze-light)"/>
+			<path d="M658 151 L664 159 L670 151" fill="none" stroke="#261d38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+			<rect x="680" y="151" width="92" height="8" rx="4" fill="#261d38"/>
+		</g>
+	</g>
+
+	<g id="panel-tabs-light">
+		<rect x="24" y="230" width="444" height="186" rx="14" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+		<circle cx="46" cy="252" r="5" fill="#93a6ee" stroke="#261d38" stroke-width="1.5"/>
+		<rect x="60" y="248" width="88" height="8" rx="4" fill="#261d38" opacity="0.88"/>
+		<rect x="156" y="248" width="48" height="8" rx="4" fill="#8b7fa6"/>
+		<line x1="24" y1="272" x2="468" y2="272" stroke="#d6cde6" stroke-width="1"/>
+
+		<rect x="40" y="314" width="412" height="60" rx="12" fill="#e6def2" stroke="#d6cde6" stroke-width="1"/>
+
+		<g id="tab-active-light">
+			<rect x="52" y="327" width="110" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
+			<rect x="52" y="327" width="110" height="34" rx="17" fill="#fcf9ff" stroke="#261d38" stroke-width="2"/>
+			<circle class="anim-halo" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
+			<circle class="anim-dot" cx="70" cy="344" r="4.5" fill="#2c4cc4"/>
+			<rect x="82" y="340" width="52" height="8" rx="4" fill="#261d38"/>
+			<path d="M144 340 L151 347 M151 340 L144 347" stroke="#5d5373" stroke-width="1.8" stroke-linecap="round"/>
+		</g>
+
+		<g class="anim-tab-enter">
+			<rect x="172" y="328" width="96" height="34" rx="17" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+			<circle cx="189" cy="345" r="4" fill="#1a6b60"/>
+			<rect x="200" y="341" width="46" height="8" rx="4" fill="#5d5373"/>
+		</g>
+
+		<g id="tab-waiting-light">
+			<rect x="278" y="327" width="122" height="34" rx="17" fill="#261d38" transform="translate(2.5 2.5)"/>
+			<rect x="278" y="327" width="122" height="34" rx="17" fill="#f2d58c" stroke="#261d38" stroke-width="2"/>
+			<circle class="anim-wait" cx="295" cy="344" r="4.5" fill="#261d38"/>
+			<rect x="306" y="340" width="44" height="8" rx="4" fill="#261d38"/>
+			<g class="anim-arm">
+				<rect x="357" y="332" width="38" height="24" rx="12" fill="#f2a28c" stroke="#261d38" stroke-width="1.5"/>
+				<rect x="365" y="341" width="22" height="6" rx="3" fill="#261d38"/>
+			</g>
+		</g>
+
+		<circle cx="428" cy="344" r="16" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+		<path d="M428 338 L428 350 M422 344 L434 344" stroke="#261d38" stroke-width="2" stroke-linecap="round"/>
+	</g>
+
+	<g id="panel-land-light">
+		<rect x="492" y="230" width="444" height="186" rx="14" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+		<circle cx="514" cy="252" r="5" fill="#9fd6c0" stroke="#261d38" stroke-width="1.5"/>
+		<rect x="528" y="248" width="94" height="8" rx="4" fill="#261d38" opacity="0.88"/>
+		<rect x="630" y="248" width="44" height="8" rx="4" fill="#8b7fa6"/>
+		<line x1="492" y1="272" x2="936" y2="272" stroke="#d6cde6" stroke-width="1"/>
+
+		<rect x="520" y="274" width="388" height="122" rx="10" fill="#e6def2" stroke="#d6cde6" stroke-width="1"/>
+		<g clip-path="url(#land-clip-light)">
+			<g class="anim-land">
+				<rect x="536" y="288" width="356" height="28" rx="8" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+				<rect x="550" y="298" width="140" height="8" rx="4" fill="#5d5373" opacity="0.8"/>
+				<rect x="536" y="324" width="356" height="28" rx="8" fill="#fcf9ff" stroke="#8b7fa6" stroke-width="1.5"/>
+				<rect x="550" y="334" width="210" height="8" rx="4" fill="#5d5373" opacity="0.8"/>
+				<rect x="536" y="360" width="356" height="28" rx="8" fill="#9fd6c0" stroke="#261d38" stroke-width="2"/>
+				<rect x="536" y="360" width="356" height="28" rx="8" fill="url(#glaze-light)"/>
+				<rect x="550" y="370" width="164" height="8" rx="4" fill="#261d38"/>
+			</g>
+		</g>
+	</g>
+</svg>

@@ -27,6 +27,7 @@
 				<a class="nav-link" href="#contrast">Pastels</a>
 				<a class="nav-link" href="#palette">Surfaces</a>
 				<a class="nav-link" href="#components">Components</a>
+				<a class="nav-link" href="#motion">Motion</a>
 				<a class="nav-link" href="#syntax">Syntax</a>
 				<a class="nav-link" href="#marks">Marks</a>
 				<a class="nav-link" href="#motifs">Motifs</a>
@@ -406,6 +407,82 @@
 						<span class="mono spec-ticket-code">ADMIT ONE</span>
 						<button type="button" class="btn btn-small" id="stamp-ticket-btn">Stamp Ticket</button>
 					</div>
+				</div>
+			</section>
+
+			<!-- 8. Bouncy Movement & Squishy Tab Strip -->
+			<section class="spec-section" id="motion">
+				<div class="spec-section-head">
+					<h2 class="display">Bouncy Movement</h2>
+					<p>Crisp porcelain at rest, elastic squash-and-stretch in transit, halted under reduced motion</p>
+				</div>
+
+				<div class="card-quiet spec-motion-tabs-card">
+					<div class="card-head">
+						<h3 class="card-title">Unified Squishy Tab Strip</h3>
+						<span class="pill" data-tone="peri">.tab-strip + .scroll-fade</span>
+					</div>
+					<p class="text-muted">Click a tab to switch, click <code>+</code> to pop in a new pill, or click <code>×</code> twice to test the two-step armed close pop.</p>
+					<div class="tab-strip spec-motion-strip" id="demo-tab-strip">
+						<ul class="tab-strip-list" id="demo-tab-list" role="tablist" aria-label="Demo session tabs">
+							<li class="tab-item" data-current="true">
+								<button type="button" class="tab-btn" role="tab" aria-selected="true">
+									<span class="tab-dot" data-status="running" aria-hidden="true"></span>
+									<span class="tab-label">deploy-api</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close deploy-api">×</button>
+							</li>
+							<li class="tab-item">
+								<button type="button" class="tab-btn" role="tab" aria-selected="false">
+									<span class="tab-dot" data-status="idle" aria-hidden="true"></span>
+									<span class="tab-label">docs-pass</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close docs-pass">×</button>
+							</li>
+							<li class="tab-item" data-attention="waiting" data-pulse="true">
+								<button type="button" class="tab-btn" role="tab" aria-selected="false">
+									<span class="tab-dot" data-status="idle" aria-hidden="true"></span>
+									<span class="tab-label">review-pr</span>
+								</button>
+								<button type="button" class="tab-close" data-armed="false" aria-label="Close review-pr">×</button>
+							</li>
+						</ul>
+						<button type="button" class="tab-add" id="demo-tab-add" aria-label="Add demo tab">+</button>
+					</div>
+				</div>
+
+				<div class="spec-grid-2">
+					<article class="card-quiet spec-stack">
+						<div class="card-head">
+							<h3 class="card-title">Squishy Pill Arrival</h3>
+							<span class="pill" data-tone="butter">.enter-squish</span>
+						</div>
+						<p class="text-muted">Stretches vertically on entry, squashes on overshoot, and settles cleanly.</p>
+						<div class="spec-motion-stage">
+							<span class="btn btn-small btn-warn enter-squish" id="demo-squish-pill">↓ Jump to latest</span>
+						</div>
+						<div class="card-foot">
+							<button type="button" class="btn btn-small" id="replay-squish-btn">Replay pop-in</button>
+						</div>
+					</article>
+
+					<article class="card-quiet spec-stack">
+						<div class="card-head">
+							<h3 class="card-title">Cushioned Spring Landing</h3>
+							<span class="pill" data-tone="mint">.is-spring-landing</span>
+						</div>
+						<p class="text-muted">Subtle bottom-anchored cushion bounce when a scrolling pane lands at rest.</p>
+						<div class="spec-motion-stage spec-land-frame">
+							<div class="spec-land-stack" id="demo-land-stack">
+								<div class="spec-land-row">Build bundle.css · 0.08s</div>
+								<div class="spec-land-row">Check AA contrast · 4.85:1+</div>
+								<div class="spec-land-row spec-land-row-accent">Ready to ship</div>
+							</div>
+						</div>
+						<div class="card-foot">
+							<button type="button" class="btn btn-small" id="replay-land-btn">Replay landing</button>
+						</div>
+					</article>
 				</div>
 			</section>
 		</main>

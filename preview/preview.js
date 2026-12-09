@@ -315,4 +315,142 @@
 			copyBtn.textContent = "Copy";
 		}, 1400);
 	});
+
+	// Interactive Motion section: squishy tab strip, scroll-fade masks, pill pop-in, and spring landing
+	const tabList = document.getElementById("demo-tab-list");
+	const tabAddBtn = document.getElementById("demo-tab-add");
+	if (tabList && tabAddBtn) {
+		const statuses = ["running", "idle", "starting", "dormant"];
+		let tabCounter = 4;
+
+		function updateTabFade() {
+			const left = tabList.scrollLeft > 4;
+			const right = tabList.scrollLeft + tabList.clientWidth < tabList.scrollWidth - 4;
+			tabList.dataset.fadeLeft = String(left);
+			tabList.dataset.fadeRight = String(right);
+		}
+
+		function disarmAllCloses(exceptBtn) {
+			for (const closeBtn of tabList.querySelectorAll('.tab-close[data-armed="true"]')) {
+				if (closeBtn === exceptBtn) continue;
+				closeBtn.dataset.armed = "false";
+				closeBtn.textContent = "×";
+			}
+		}
+
+		function selectTab(item) {
+			for (const li of tabList.querySelectorAll(".tab-item")) {
+				const isCurrent = li === item;
+				li.dataset.current = String(isCurrent);
+				const btn = li.querySelector(".tab-btn");
+				if (btn) btn.setAttribute("aria-selected", String(isCurrent));
+			}
+			delete item.dataset.attention;
+			delete item.dataset.pulse;
+			disarmAllCloses(null);
+		}
+
+		tabList.addEventListener("scroll", updateTabFade, { passive: true });
+		window.addEventListener("resize", updateTabFade);
+		updateTabFade();
+
+		tabList.addEventListener("click", function (event) {
+			const target = event.target instanceof Element ? event.target : null;
+			if (!target) return;
+			const closeBtn = target.closest(".tab-close");
+			if (closeBtn instanceof HTMLButtonElement) {
+				const item = closeBtn.closest(".tab-item");
+				if (!item) return;
+				if (closeBtn.dataset.armed === "true") {
+					const wasCurrent = item.dataset.current === "true";
+					item.remove();
+					if (wasCurrent) {
+						const next = tabList.querySelector(".tab-item");
+						if (next) selectTab(next);
+					}
+					updateTabFade();
+					return;
+				}
+				disarmAllCloses(closeBtn);
+				closeBtn.dataset.armed = "true";
+				closeBtn.textContent = "Stop?";
+				return;
+			}
+			const tabBtn = target.closest(".tab-btn");
+			if (tabBtn) {
+				const item = tabBtn.closest(".tab-item");
+				if (item) selectTab(item);
+			}
+		});
+
+		tabAddBtn.addEventListener("click", function () {
+			const label = `task-${tabCounter}`;
+			const status = statuses[tabCounter % statuses.length];
+			tabCounter += 1;
+
+			const li = document.createElement("li");
+			li.className = "tab-item";
+			li.dataset.entering = "true";
+
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "tab-btn";
+			btn.setAttribute("role", "tab");
+			btn.setAttribute("aria-selected", "false");
+
+			const dot = document.createElement("span");
+			dot.className = "tab-dot";
+			dot.dataset.status = status;
+			dot.setAttribute("aria-hidden", "true");
+
+			const span = document.createElement("span");
+			span.className = "tab-label";
+			span.textContent = label;
+
+			btn.append(dot, span);
+
+			const close = document.createElement("button");
+			close.type = "button";
+			close.className = "tab-close";
+			close.dataset.armed = "false";
+			close.setAttribute("aria-label", `Close ${label}`);
+			close.textContent = "×";
+
+			li.append(btn, close);
+			li.addEventListener(
+				"animationend",
+				function () {
+					delete li.dataset.entering;
+				},
+				{ once: true },
+			);
+			tabList.append(li);
+			selectTab(li);
+			li.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+			requestAnimationFrame(updateTabFade);
+		});
+	}
+
+	const replaySquishBtn = document.getElementById("replay-squish-btn");
+	const demoSquishPill = document.getElementById("demo-squish-pill");
+	if (replaySquishBtn && demoSquishPill) {
+		replaySquishBtn.addEventListener("click", function () {
+			demoSquishPill.classList.remove("enter-squish");
+			void demoSquishPill.offsetWidth;
+			demoSquishPill.classList.add("enter-squish");
+		});
+	}
+
+	const replayLandBtn = document.getElementById("replay-land-btn");
+	const demoLandStack = document.getElementById("demo-land-stack");
+	if (replayLandBtn && demoLandStack) {
+		replayLandBtn.addEventListener("click", function () {
+			demoLandStack.classList.remove("is-spring-landing");
+			void demoLandStack.offsetWidth;
+			demoLandStack.classList.add("is-spring-landing");
+		});
+		demoLandStack.addEventListener("animationend", function () {
+			demoLandStack.classList.remove("is-spring-landing");
+		});
+	}
 })();

@@ -390,7 +390,7 @@ function checkPreviewCspAndAssets() {
 				fail(`assets/${file} contains invalid XML double-hyphen inside comment`);
 			}
 		}
-		if ((file.startsWith("hero") || file === "specimen-preview.svg") && /<text\b/i.test(content)) {
+		if ((file.startsWith("hero") || file.startsWith("motion") || file === "specimen-preview.svg") && /<text\b/i.test(content)) {
 			fail(`assets/${file} contains <text> elements that degrade under GitHub <img> rendering`);
 		}
 	}

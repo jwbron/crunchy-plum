@@ -91,6 +91,12 @@ Both pages run from the repo with zero build. Clone it and serve the folder (`np
 
 ## Surface and Motion
 
+<p align="center">
+  <a href="https://jwbron.github.io/crunchy-plum/preview/#motion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/motion-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/motion-light.svg"><img src="./assets/motion-dark.svg" alt="Animated motion specimen: Loud tile hover lift and socket press, squishy pill arrival, unified squishy tab strip with live dot and armed close pop, and cushioned spring landing" width="960"></picture></a>
+</p>
+
+**Top-left:** Loud tile hover lift (`--ease-spring`) and `110ms` weighted socket press. **Top-right:** `.enter-squish` pill pop-in. **Bottom-left:** `.tab-strip` with live `.tab-dot`, popping tab (`cp-tab-pop`), butter waiting pulse, and armed close (`cp-arm-pop`). **Bottom-right:** `.is-spring-landing` cushioned scroll settle. All animations halt automatically under `prefers-reduced-motion: reduce`. [Try them live in the specimen.](https://jwbron.github.io/crunchy-plum/preview/#motion)
+
 ### Fast to click, soft to arrive, bouncy in movement
 
 Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and status banners carry a faint speckled texture because they are the surfaces you touch. Quiet and Hairline surfaces stay flat. Pressing a Loud control has short, weighted travel. Motion mirrors **crunchy-plum**'s **soft and squishy meets harsh and sharp** polarity: crisp porcelain at rest, elastic and bouncy in transit:
