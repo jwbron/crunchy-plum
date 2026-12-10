@@ -631,8 +631,6 @@ function checkComponentRecipes() {
 		"@keyframes cp-pill-pop",
 		"@keyframes cp-spring-land",
 		"@keyframes cp-tab-pop",
-		"@keyframes tab-scroll-cushion-left",
-		"@keyframes tab-scroll-cushion-right",
 		"@keyframes working-wave",
 		"@keyframes cp-working-reduced-step",
 		"@keyframes cp-attention-squish",
@@ -644,13 +642,22 @@ function checkComponentRecipes() {
 			fail(`css/motion.css missing motion rule ${token}`);
 		}
 	}
-	for (const retired of ["cp-arm-pop", ".is-armed-pop", "cp-working-hop-coral", "cp-working-hop-butter", "cp-working-hop-peri"]) {
+	for (const retired of [
+		"cp-arm-pop",
+		".is-armed-pop",
+		"cp-working-hop-coral",
+		"cp-working-hop-butter",
+		"cp-working-hop-peri",
+		"tab-scroll-cushion-left",
+		"tab-scroll-cushion-right",
+		".tab-strip-list[data-scroll-bounce",
+	]) {
 		if (motionCss.includes(retired)) {
-			fail(`css/motion.css still references retired motion ${retired} (hover, click, and armed states stay crisp)`);
+			fail(`css/motion.css still references retired motion ${retired}`);
 		}
 	}
 
-	// Dense rubber lives only in movement: entry glaze, scroll-edge cushions, and the staggered working wave.
+	// Viscous give lives only in movement and limits: entry glaze, per-tab scroll-edge stretch (in JS), and the staggered working wave.
 	const motionNoComments = stripCssComments(motionCss);
 	const noPref = [...motionNoComments.matchAll(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{([\s\S]*?)\n\t\}/g)]
 		.map((m) => m[1])
@@ -661,14 +668,23 @@ function checkComponentRecipes() {
 			fail(`css/motion.css ${label ?? selector} must set ${prop}: ${value} inside prefers-reduced-motion: no-preference (got ${got ?? "missing"})`);
 		}
 	};
-	expectRule('.tab-strip-list[data-scroll-bounce="left"]', "animation", "tab-scroll-cushion-left 380ms linear");
-	expectRule('.tab-strip-list[data-scroll-bounce="left"]', "transform-origin", "left center");
-	expectRule('.tab-strip-list[data-scroll-bounce="right"]', "animation", "tab-scroll-cushion-right 380ms linear");
-	expectRule('.tab-strip-list[data-scroll-bounce="right"]', "transform-origin", "right center");
 	expectRule('.tab-item[data-entering="true"]', "animation", "cp-tab-pop 360ms linear");
+	expectRule('.tab-item[data-attention="waiting"][data-pulse="true"] .tab-dot', "animation", "cp-attention-squish 2.4s ease-in-out 2");
+	expectRule('.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="running"]', "animation", "cp-dot-live 2s ease-in-out infinite");
+	expectRule('.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="starting"]', "animation", "cp-dot-live 1.4s ease-in-out infinite");
 	expectRule(".working-s1", "animation", "working-wave 1.84s linear 0s infinite");
 	expectRule(".working-s2", "animation", "working-wave 1.84s linear 0.2s infinite");
 	expectRule(".working-s3", "animation", "working-wave 1.84s linear 0.4s infinite");
+
+	// Tab status dot pulses stay calm and uniform (single-axis scale, no side-to-side scale(x, y) wobble).
+	for (const kf of ["cp-dot-live", "cp-attention-squish"]) {
+		const start = motionNoComments.indexOf(`@keyframes ${kf} {`);
+		const end = start === -1 ? -1 : motionNoComments.indexOf("\n\t}\n", start);
+		const block = start === -1 || end === -1 ? "" : motionNoComments.slice(start, end);
+		if (/scale\([^)]*,/.test(block)) {
+			fail(`css/motion.css @keyframes ${kf} must use uniform single-axis scale() instead of scale(x, y)`);
+		}
+	}
 
 	// Hover and click stay crisp: no scale() squash, --ease-squish overshoot, or keyframe pops on tab controls.
 	const tabRuleRe = /\n\t+([^{}@]*\.tab-(?:item|close|add)[^{}@]*)\{([^}]*)\}/g;
@@ -701,7 +717,6 @@ function checkComponentRecipes() {
 		for (const sel of [
 			".enter-squish",
 			".is-spring-landing",
-			".tab-strip-list[data-scroll-bounce]",
 			'.tab-item[data-entering="true"]',
 			".tab-item",
 			".tab-close",
@@ -712,12 +727,6 @@ function checkComponentRecipes() {
 			}
 		}
 		const reduced = stripCssComments(reducedMatch[1]);
-		const haltsBounce = [...reduced.matchAll(/([^{}]*)\{([^}]*)\}/g)].some(
-			(m) => m[1].includes(".tab-strip-list[data-scroll-bounce]") && /animation\s*:\s*none/.test(m[2]),
-		);
-		if (!haltsBounce) {
-			fail("css/motion.css prefers-reduced-motion: reduce must set animation: none on .tab-strip-list[data-scroll-bounce]");
-		}
 		if (!/\.working-shape\s*\{\s*animation:\s*cp-working-reduced-step 1\.8s/.test(reduced)) {
 			fail("css/motion.css prefers-reduced-motion: reduce must keep the calm cp-working-reduced-step 1.8s cadence");
 		}

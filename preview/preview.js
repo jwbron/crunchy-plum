@@ -316,7 +316,7 @@
 		}, 1400);
 	});
 
-	// Interactive Motion section: crisp tab strip, FLIP rubber movement, scroll-edge cushion, pill pop-in, and spring landing
+	// Interactive Motion section: crisp tab strip, FLIP rubber movement, per-tab scroll-edge stretch, pill pop-in, and spring landing
 	const tabList = document.getElementById("demo-tab-list");
 	const tabAddBtn = document.getElementById("demo-tab-add");
 	const tabReorderBtn = document.getElementById("demo-tab-reorder");
@@ -329,9 +329,18 @@
 		const TAB_FLIP_DURATION_MS = 340;
 		const TAB_SQUISH_EASING = "cubic-bezier(0.28, 1.32, 0.42, 1)";
 		const TAB_SCROLL_BOUNCE_COOLDOWN_MS = 420;
+		const TAB_SCROLL_STRETCH_DURATION_MS = 540;
+		// Distance-attenuated, time-staggered viscous pull profile for tabs nearest a hit scroll edge.
+		const TAB_SCROLL_STRETCH_PROFILE = [
+			{ shift: 10, scaleX: 1.045, scaleY: 0.988, delay: 0 },
+			{ shift: 5.5, scaleX: 1.028, scaleY: 0.993, delay: 28 },
+			{ shift: 2.5, scaleX: 1.014, scaleY: 0.997, delay: 56 },
+			{ shift: 1, scaleX: 1.005, scaleY: 0.999, delay: 84 },
+		];
 		const reducedMotionQuery = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 		const prefersReducedMotion = () => Boolean(reducedMotionQuery?.matches);
 		const tabFlipAnimations = new WeakMap();
+		const tabScrollStretchAnimations = new WeakMap();
 		let lastTabScrollLeft = tabList.scrollLeft;
 		let lastTabScrollBounceAt = -Infinity;
 
@@ -346,8 +355,18 @@
 			return Math.max(0, tabList.scrollWidth - tabList.clientWidth);
 		}
 
+		function cancelTabScrollStretch() {
+			for (const node of tabList.children) {
+				const active = tabScrollStretchAnimations.get(node);
+				if (!active) continue;
+				tabScrollStretchAnimations.delete(node);
+				if (node.style) node.style.transformOrigin = active.prevOrigin;
+				active.animation.cancel();
+			}
+		}
+
 		function clearTabScrollBounce() {
-			delete tabList.dataset.scrollBounce;
+			cancelTabScrollStretch();
 		}
 
 		function cancelTabFlipAnimations() {
@@ -359,15 +378,61 @@
 			}
 		}
 
-		// Restart the cushion keyframes on the list (data-scroll-bounce="left" | "right"), rate-limited so edges never chatter.
+		// Gradual, non-uniform per-tab viscous stretch on the 4 tabs nearest a hit scroll edge, rate-limited so edges never chatter.
 		function triggerTabScrollBounce(direction) {
 			if (prefersReducedMotion() || tabOverflow() <= 2) return;
 			const now = performance.now();
 			if (now - lastTabScrollBounceAt < TAB_SCROLL_BOUNCE_COOLDOWN_MS) return;
 			lastTabScrollBounceAt = now;
-			clearTabScrollBounce();
-			void tabList.offsetWidth;
-			tabList.dataset.scrollBounce = direction;
+			const items = [...tabList.children];
+			if (!items.length) return;
+			const ordered = direction === "left" ? items : items.slice().reverse();
+			const dirSign = direction === "left" ? -1 : 1;
+			const origin = direction === "left" ? "right center" : "left center";
+			const count = Math.min(TAB_SCROLL_STRETCH_PROFILE.length, ordered.length);
+			for (let i = 0; i < count; i += 1) {
+				const node = ordered[i];
+				if (node.isConnected === false || typeof node.animate !== "function") continue;
+				const existing = tabScrollStretchAnimations.get(node);
+				if (existing) {
+					tabScrollStretchAnimations.delete(node);
+					if (node.style) node.style.transformOrigin = existing.prevOrigin;
+					existing.animation.cancel();
+				}
+				const step = TAB_SCROLL_STRETCH_PROFILE[i];
+				const prevOrigin = node.style ? node.style.transformOrigin : "";
+				if (node.style) node.style.transformOrigin = origin;
+				const animation = node.animate(
+					[
+						{
+							transform: "translateX(0px) scale(1, 1)",
+							easing: "cubic-bezier(0.22, 0.86, 0.32, 1)",
+						},
+						{
+							offset: 0.34,
+							transform: `translateX(${dirSign * step.shift}px) scale(${step.scaleX}, ${step.scaleY})`,
+							easing: "cubic-bezier(0.24, 0.94, 0.38, 1)",
+						},
+						{
+							transform: "translateX(0px) scale(1, 1)",
+						},
+					],
+					{
+						duration: TAB_SCROLL_STRETCH_DURATION_MS,
+						delay: step.delay,
+						composite: "add",
+					},
+				);
+				tabScrollStretchAnimations.set(node, { animation, prevOrigin });
+				const restore = function () {
+					if (tabScrollStretchAnimations.get(node)?.animation === animation) {
+						tabScrollStretchAnimations.delete(node);
+						if (node.style) node.style.transformOrigin = prevOrigin;
+					}
+				};
+				animation.addEventListener("finish", restore, { once: true });
+				animation.addEventListener("cancel", restore, { once: true });
+			}
 		}
 
 		function snapshotTabLefts() {
@@ -491,11 +556,6 @@
 				disarmAllCloses(null);
 			}
 		});
-		const clearBounceAttr = function (event) {
-			if (event.target === tabList) clearTabScrollBounce();
-		};
-		tabList.addEventListener("animationend", clearBounceAttr);
-		tabList.addEventListener("animationcancel", clearBounceAttr);
 		window.addEventListener("resize", updateTabFade);
 		reducedMotionQuery?.addEventListener?.("change", function () {
 			if (prefersReducedMotion()) {
@@ -520,6 +580,7 @@
 					const next = item.nextElementSibling || item.previousElementSibling;
 					const beforeLefts = snapshotTabLefts();
 					beforeLefts?.delete(item);
+					cancelTabScrollStretch();
 					cancelTabFlipAnimations();
 					item.remove();
 					if (wasCurrent && next) selectTab(next);
@@ -624,6 +685,7 @@
 						: [items[items.length - 1], ...items.slice(0, -1)];
 				const beforeLefts = snapshotTabLefts();
 				const scrollLeft = tabList.scrollLeft;
+				cancelTabScrollStretch();
 				cancelTabFlipAnimations();
 				tabList.append(...reordered);
 				if (tabList.scrollLeft !== scrollLeft) tabList.scrollLeft = scrollLeft;

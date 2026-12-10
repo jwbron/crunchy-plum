@@ -2218,44 +2218,6 @@
 		}
 	}
 
-	/* Horizontal scroll-edge cushion: the strip sinks into the edge it hit, then glazes back to rest. */
-
-	@keyframes tab-scroll-cushion-left {
-		0% {
-			transform: translateX(0) scaleX(1);
-			animation-timing-function: cubic-bezier(0.22, 0.84, 0.34, 1);
-		}
-		34% {
-			transform: translateX(6.5px) scaleX(0.982);
-			animation-timing-function: cubic-bezier(0.42, 0, 0.52, 1);
-		}
-		70% {
-			transform: translateX(-1.2px) scaleX(1.004);
-			animation-timing-function: cubic-bezier(0.32, 0, 0.56, 1);
-		}
-		100% {
-			transform: translateX(0) scaleX(1);
-		}
-	}
-
-	@keyframes tab-scroll-cushion-right {
-		0% {
-			transform: translateX(0) scaleX(1);
-			animation-timing-function: cubic-bezier(0.22, 0.84, 0.34, 1);
-		}
-		34% {
-			transform: translateX(-6.5px) scaleX(0.982);
-			animation-timing-function: cubic-bezier(0.42, 0, 0.52, 1);
-		}
-		70% {
-			transform: translateX(1.2px) scaleX(1.004);
-			animation-timing-function: cubic-bezier(0.32, 0, 0.56, 1);
-		}
-		100% {
-			transform: translateX(0) scaleX(1);
-		}
-	}
-
 	/* Tab entry glaze: one weighted push past rest, a faint counter-settle, then still (no double overshoot). */
 
 	@keyframes cp-tab-pop {
@@ -2285,28 +2247,25 @@
 		70%,
 		100% {
 			transform: scale(1);
+			box-shadow: 0 0 0 0 transparent;
 		}
-		26% {
-			transform: scale(1.3, 0.78);
-		}
-		46% {
-			transform: scale(0.92, 1.15);
+		35% {
+			transform: scale(1.18);
+			box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 24%, transparent);
 		}
 	}
 
 	@keyframes cp-dot-live {
 		0%,
 		100% {
+			opacity: 1;
 			transform: scale(1);
 			box-shadow: 0 0 0 0 transparent;
 		}
-		45% {
-			transform: scale(1.24, 0.88);
+		50% {
+			opacity: 0.72;
+			transform: scale(0.86);
 			box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 24%, transparent);
-		}
-		72% {
-			transform: scale(0.92, 1.12);
-			box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent);
 		}
 	}
 
@@ -2350,20 +2309,10 @@
 		animation: cp-spring-land var(--duration-land) var(--ease-spring);
 	}
 
-	/* Tab strip: crisp, restrained hover and click (ease-out, no squash), viscous rubber reserved for movement.
-	   Entry glazes in, scroll edges cushion, and FLIP reorders or closes ride --ease-squish from script. */
+	/* Tab strip: crisp, restrained hover and click (ease-out, no squash), viscous give reserved for movement and limits.
+	   Entry glazes in, scroll edges stretch per-tab from script, and FLIP reorders or closes ride --ease-squish. */
 
 	@media (prefers-reduced-motion: no-preference) {
-		.tab-strip-list[data-scroll-bounce="left"] {
-			transform-origin: left center;
-			animation: tab-scroll-cushion-left 380ms linear;
-		}
-
-		.tab-strip-list[data-scroll-bounce="right"] {
-			transform-origin: right center;
-			animation: tab-scroll-cushion-right 380ms linear;
-		}
-
 		.tab-item {
 			transition:
 				transform var(--duration-hover) ease-out,
@@ -2389,11 +2338,11 @@
 		}
 
 		.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="running"] {
-			animation: cp-dot-live 1.8s var(--ease-squish) infinite;
+			animation: cp-dot-live 2s ease-in-out infinite;
 		}
 
 		.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="starting"] {
-			animation: cp-dot-live 1.3s var(--ease-squish) infinite;
+			animation: cp-dot-live 1.4s ease-in-out infinite;
 		}
 
 		.tab-close {
@@ -2529,7 +2478,6 @@
 		.enter-pop,
 		.enter-squish,
 		.is-spring-landing,
-		.tab-strip-list[data-scroll-bounce],
 		.tab-item[data-entering="true"],
 		.tab-item[data-attention="waiting"][data-pulse="true"] .tab-dot,
 		.tab-item:not([data-attention="waiting"]) .tab-dot[data-status="running"],
@@ -2538,7 +2486,6 @@
 			animation: none;
 		}
 
-		.tab-strip-list[data-scroll-bounce],
 		.tab-item,
 		.tab-close,
 		.tab-add {
