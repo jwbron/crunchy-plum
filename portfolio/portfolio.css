@@ -1992,9 +1992,6 @@
 	border: 2px solid var(--line-c);
 	border-radius: var(--radius-xs);
 	background-color: var(--coral-fill);
-	background-image: var(--glaze);
-	background-size: var(--glaze-size);
-	background-position: var(--glaze-position);
 	color: var(--on-accent);
 	box-shadow: var(--shadow);
 	font-family: var(--font-display);

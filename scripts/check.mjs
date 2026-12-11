@@ -952,7 +952,7 @@ function lastDecl(body, prop) {
 
 const SIGNATURE_RADIUS = "var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))";
 
-function checkAsymmetryAndGlaze(tokens, scopes) {
+function checkAsymmetryAndFlatMatte(tokens, scopes) {
 	const dark = scopes.dark;
 	assertScopeDecl("dark :root", dark, "--radius-cut", tokens.radius?.cut?.$value ?? "");
 	assertScopeDecl("dark :root", dark, "--radius-crisp", tokens.radius?.crisp?.$value ?? "");
@@ -974,64 +974,21 @@ function checkAsymmetryAndGlaze(tokens, scopes) {
 		}
 	}
 
-	// Glaze: tokens and CSS agree exactly, three speck layers, intended selectors, cobalt excluded, ordered after fills
-	const alpha = tokens.texture?.glaze?.speckAlpha?.$value;
-	const speck = tokens.texture?.glaze?.speckColor?.$value;
-	const gridSizes = tokens.texture?.glaze?.gridSizes?.$value;
-	if (typeof alpha !== "number" || !HEX_RE.test(speck ?? "") || typeof gridSizes !== "string") {
-		fail("tokens.json texture.glaze.speckAlpha, speckColor and gridSizes are required");
-		return null;
+	// Flat and matte surfaces: no static speckled glaze tokens or overlays
+	if (tokens.texture?.glaze) {
+		fail("tokens.json must not define texture.glaze (surfaces stay flat and matte)");
 	}
-	const speckDecl = dark.get("--glaze-speck") ?? "";
-	const speckMatch = speckDecl.match(/^color-mix\(in srgb,\s*(#[0-9a-f]{6})\s+(\d+(?:\.\d+)?)%,\s*transparent\)$/);
-	if (!speckMatch || speckMatch[1] !== speck.toLowerCase() || Number(speckMatch[2]) / 100 !== alpha) {
-		fail(`css/tokens.css --glaze-speck (${speckDecl}) must be color-mix(in srgb, ${speck} ${alpha * 100}%, transparent) exactly`);
-	}
-	const glazeDecl = dark.get("--glaze") ?? "";
-	const layers = glazeDecl.match(/radial-gradient\(/g)?.length ?? 0;
-	const speckRefs = glazeDecl.match(/var\(--glaze-speck\)/g)?.length ?? 0;
-	if (layers !== 3 || speckRefs !== 3 || /#[0-9a-f]{3,8}|rgba?\(/i.test(glazeDecl)) {
-		fail(`css/tokens.css --glaze must be exactly three radial-gradient layers painted only with var(--glaze-speck) (found ${layers} layers, ${speckRefs} refs)`);
-	}
-	if ((dark.get("--glaze-size") ?? "") !== gridSizes.toLowerCase()) {
-		fail(`css/tokens.css --glaze-size must match tokens.json texture.glaze.gridSizes (${gridSizes})`);
-	}
-	const glazeRule = componentsCss.match(/\n\t:is\(([^)]*)\):not\(\.btn-primary\)\s*\{([^}]*)\}/);
-	if (!glazeRule || lastDecl(glazeRule[2], "background-image") !== "var(--glaze)") {
-		fail("css/components.css glaze rule must be :is(...):not(.btn-primary) { background-image: var(--glaze) }");
-	} else {
-		const sels = glazeRule[1].split(",").map((x) => x.trim());
-		for (const want of [".btn", ".icon-btn", ".theme-toggle", ".banner", ".banner[data-tone]"]) {
-			if (!sels.includes(want)) fail(`css/components.css glaze rule must include ${want}`);
-		}
-		const lastFill = Math.max(componentsCss.indexOf("\n\t.btn-sakura {"), componentsCss.indexOf('\n\t.banner[data-tone="violet"] {'));
-		if (glazeRule.index < lastFill) {
-			fail("css/components.css glaze rule must come after every fill rule so background shorthands cannot reset it");
+	for (const token of ["--glaze", "--glaze-speck", "--glaze-size", "--glaze-position"]) {
+		if (dark.has(token)) {
+			fail(`css/tokens.css must not define ${token} (surfaces stay flat and matte)`);
 		}
 	}
-	const tokensCss = stripCssComments(readFileSync(join(ROOT, "css", "tokens.css"), "utf8"));
-	if (!/@media\s*\(prefers-contrast:\s*more\)\s*\{\s*:root\s*\{\s*--glaze:\s*none;/.test(tokensCss)) {
-		fail("css/tokens.css must set --glaze: none under prefers-contrast: more");
-	}
-
-	// Contrast: plain fill and worst case (three specks stacked on one pixel) against each label ink
-	const stacked = 1 - (1 - alpha) ** 3;
-	const lines = [];
-	for (const mode of ["dark", "light"]) {
-		const onAccent = tokens.color.ink[mode]["on-accent"].$value;
-		for (const accent of ACCENTS) {
-			const fill = tokens.color.accent[accent].fill.$value;
-			for (const [label, pct] of [["plain", alpha * 100], ["stacked", stacked * 100]]) {
-				const r = checkContrast(`glaze ${mode} ${accent} ${label} speck vs on-accent`, onAccent, compositeSrgb(speck, pct, fill));
-				if (mode === "dark" && label === "stacked") lines.push(`${accent} ${r?.toFixed(2)}`);
-			}
-		}
-		const card = tokens.color.surface[mode].card.$value;
-		for (const [label, pct] of [["plain", alpha * 100], ["stacked", stacked * 100]]) {
-			checkContrast(`glaze ${mode} neutral .btn ${label} speck vs ink`, tokens.color.ink[mode].primary.$value, compositeSrgb(speck, pct, card));
+	for (const rel of ["css/components.css", "css/motifs.css", "portfolio/portfolio.css"]) {
+		const css = stripCssComments(readFileSync(join(ROOT, rel), "utf8"));
+		if (/var\(--glaze(?:-size|-position|-speck)?\)/.test(css)) {
+			fail(`${rel} must not reference --glaze tokens (surfaces stay flat and matte)`);
 		}
 	}
-	return `  - glaze worst case (${(stacked * 100).toFixed(1)}% stacked speck) vs on-accent: ${lines.join(", ")}`;
 }
 
 function checkAsymmetryMotifs(tokens) {
@@ -1097,7 +1054,7 @@ checkMotifs(tokenResult?.tokens);
 if (tokenResult) checkThemesAligned(tokenResult.tokens);
 checkAsymmetryMotifs(tokenResult?.tokens);
 const contrastLines = tokenResult ? checkAllContrasts(tokenResult.tokens, tokenResult.scopes) : [];
-const glazeLine = tokenResult ? checkAsymmetryAndGlaze(tokenResult.tokens, tokenResult.scopes) : null;
+if (tokenResult) checkAsymmetryAndFlatMatte(tokenResult.tokens, tokenResult.scopes);
 
 if (failures.length > 0) {
 	console.error("crunchy-plum check FAILED:");
@@ -1121,5 +1078,4 @@ console.log("  - WCAG AA contrast (>= 4.5:1) verified across all 6 pastel pairs,
 for (const line of contrastLines) {
 	console.log(line);
 }
-console.log("  - Asymmetry Level 1 signature cut resolved per Loud container, Level 2/3 motifs opt-in, Level 3 hidden under prefers-contrast: more");
-if (glazeLine) console.log(glazeLine);
+console.log("  - Asymmetry Level 1 signature cut resolved per Loud container, surfaces flat and matte (no speckled glaze), Level 2/3 motifs opt-in, Level 3 hidden under prefers-contrast: more");

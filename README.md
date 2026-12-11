@@ -26,7 +26,7 @@ Twelve plates, one language, all for a fictional deploy tool called Dispatch. Ea
 
 ### 01 · Landing page · Level 2 Accent
 
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Dispatch landing page: big Unbounded headline, a cobalt primary button beside a speckled secondary button, and a release card with one coral sticker"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-01"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-01-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-01-light.png"><img src="./docs/portfolio/plate-01-dark.png" alt="Dispatch landing page: big Unbounded headline, a cobalt primary button beside a flat matte secondary button, and a release card with one coral sticker"></picture></a>
 
 Big type does the talking. A single coral sticker on the release card is the one accent. Copy and controls stay on calm, square-set ground.
 
@@ -34,7 +34,7 @@ Big type does the talking. A single coral sticker on the release card is the one
 
 <a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-02"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-02-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-02-light.png"><img src="./docs/portfolio/plate-02-dark.png" alt="Dispatch deploys dashboard: status badges, an instrument panel bar chart with a Daily counts disclosure, Quiet stat cards and a hairline table"></picture></a>
 
-The app spends nothing beyond Level 1. One Loud instrument panel, speckled controls, Quiet stat cards, and a hairline table.
+The app spends nothing beyond Level 1. One Loud instrument panel, flat matte controls, Quiet stat cards, and a hairline table.
 
 ### 03 · Essay and 04 · Title slide
 
@@ -48,7 +48,7 @@ Swiss calm for the reading column, with the sweep-corner pull quote as its one a
 ### 05 · Mobile release and 06 · Poster
 
 <p>
-<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-05"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-05-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-05-light.png"><img src="./docs/portfolio/plate-05-dark.png" alt="Dispatch mobile release screen in a phone frame with a speckled banner and a promote button" width="49%"></picture></a>
+<a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-05"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-05-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-05-light.png"><img src="./docs/portfolio/plate-05-dark.png" alt="Dispatch mobile release screen in a phone frame with a matte banner and a promote button" width="49%"></picture></a>
 <a href="https://jwbron.github.io/crunchy-plum/portfolio/#plate-06"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/portfolio/plate-06-dark.png"><source media="(prefers-color-scheme: light)" srcset="./docs/portfolio/plate-06-light.png"><img src="./docs/portfolio/plate-06-dark.png" alt="Poster Boring Ops: a coral circle bleeds off the top-right corner and the title runs into it on paper plates" width="49%"></picture></a>
 </p>
 
@@ -99,7 +99,7 @@ Both pages run from the repo with zero build. Clone it and serve the folder (`np
 
 ### Restrained on hover and click, viscous in movement and scroll
 
-Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and status banners carry a faint speckled glaze because they are the surfaces you touch. Quiet and Hairline surfaces stay flat. Motion sits somewhere between dense studio rubber, thick ink or paint, and a potter working with gloop glazes: weighty, cohesive, viscous, and damped rather than whippy plastic springs or twitchy overshoot:
+Surfaces are flat and matte (never speckled, glossy, chrome, or frosted glass). They only carry "texture" through stretching and morphing with motion. Motion sits somewhere between dense studio rubber, thick ink or paint, and a potter working with gloop glazes: weighty, cohesive, viscous, and damped rather than whippy plastic springs or twitchy overshoot:
 
 - **Hover and click interactions (press, toggle, dismiss)**: **restrained, crisp, and tactile** (`--duration-press: 110ms`, `--duration-hover: 220ms`) with clean `ease-out` and `ease` timing as Loud tiles lift slightly and seat into their socket. Hover and click never use `scale()` squash-and-stretch or armed-close pops (`cp-arm-pop` is removed).
 - **Content arrivals, slides, and sheets**: **unhurried and damped** (`320 ms` arrivals via `--duration-enter` and `--duration-sheet`) pairing `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` with `--ease-spring`, so prompts glide up and sheets settle with real mass.
@@ -110,7 +110,7 @@ Surfaces are matte (never glossy, chrome, or frosted glass). Filled controls and
 
 Asymmetry comes in three levels with fixed budgets:
 
-- **Level 1 Signature** (core CSS, always on): the signature cut (`14px 22px 14px 8px`) on Loud containers and the speckled texture on filled controls and banners, AA-verified by `npm run check`.
+- **Level 1 Signature** (core CSS, always on): the signature cut (`14px 22px 14px 8px`) on Loud containers, verified by `npm run check`.
 - **Level 2 Accent** (`css/motifs.css`, at most one per view): tilt, sticker, squiggle rule, corner sweeps, highlight, and the other motifs.
 - **Level 3 Provocation** (`css/motifs.css`, at most one per page, landing and editorial surfaces only): the stacked tile and the bleed shape.
 

@@ -55,14 +55,6 @@
 		--radius-cut: 22px;
 		--radius-crisp: 8px;
 
-		/* Speckled matte glaze: three coprime dot grids at 6% plum ink on filled controls and status banners. */
-		--glaze-speck: color-mix(in srgb, #261d38 6%, transparent);
-		--glaze:
-			radial-gradient(circle at 30% 40%, var(--glaze-speck) 0 0.7px, transparent 1.1px),
-			radial-gradient(circle at 70% 20%, var(--glaze-speck) 0 0.6px, transparent 1px),
-			radial-gradient(circle at 50% 80%, var(--glaze-speck) 0 0.8px, transparent 1.2px);
-		--glaze-size: 7px 7px, 11px 13px, 17px 19px;
-		--glaze-position: 0 0, 3px 5px, 6px 2px;
 		--gap: 12px;
 		--gutter: 16px;
 		--hit: 44px;
@@ -81,7 +73,7 @@
 		--duration-sheet: 320ms;
 		--duration-theme: 250ms;
 
-		/* Default dark theme: warm plum-ink surfaces and powdery glaze accents. */
+		/* Default dark theme: warm plum-ink surfaces and flat matte pastel accents. */
 		--bg: #251e37;
 		--bg-2: #2d2542;
 		--card: #322a4b;
@@ -247,13 +239,6 @@
 			--gutter: 24px;
 		}
 	}
-
-	/* Glaze is texture, never information: drop it when the user asks for more contrast. */
-	@media (prefers-contrast: more) {
-		:root {
-			--glaze: none;
-		}
-	}
 }
 
 /* === css/base.css === */
@@ -376,7 +361,7 @@
 
 /* === css/components.css === */
 /* crunchy-plum framework-agnostic UI primitives, overlays, and geometric marks.
-   Loud containers carry the signature cut (Asymmetry Level 1). Filled controls carry the speckled glaze. */
+   Loud containers carry the signature cut (Asymmetry Level 1). Surfaces stay flat and matte. */
 @layer cp.components {
 	/* Brand lockup and three-shape mark (circle, diamond, triangle) */
 
@@ -1497,16 +1482,6 @@
 			background: var(--tab-active-bg);
 			box-shadow: 2px 2px 0 var(--line-c);
 		}
-	}
-
-	/* Speckled matte glaze on filled controls and status banners (labels and short status copy, never reading prose).
-	   Cobalt primary stays unglazed: its dark-theme 4.96:1 label contrast has no headroom.
-	   Listed after every fill rule so the background shorthand above cannot reset it. */
-
-	:is(.btn, .icon-btn, .theme-toggle, .banner, .banner[data-tone]):not(.btn-primary) {
-		background-image: var(--glaze);
-		background-size: var(--glaze-size);
-		background-position: var(--glaze-position);
 	}
 
 	@media (min-width: 760px) {

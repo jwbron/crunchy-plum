@@ -434,9 +434,6 @@
 		border: var(--border-loud);
 		border-radius: var(--radius-pill);
 		background-color: var(--butter-fill);
-		background-image: var(--glaze);
-		background-size: var(--glaze-size);
-		background-position: var(--glaze-position);
 		color: var(--on-accent);
 		box-shadow: var(--shadow);
 		font-family: var(--font-display);
@@ -552,9 +549,6 @@
 		border: var(--border-loud);
 		border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp));
 		background-color: var(--motif-stack-fill);
-		background-image: var(--glaze);
-		background-size: var(--glaze-size);
-		background-position: var(--glaze-position);
 		transform-origin: 0 100%;
 		transform: rotate(var(--motif-stack-tilt));
 		pointer-events: none;

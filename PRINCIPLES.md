@@ -2,7 +2,7 @@
 
 Crunchy borders belong on things you press. Quiet borders belong on things you read.
 
-**crunchy-plum** is an imaginary ideal of scientific porcelain: laser-cut tiles with a perfect fit, finished in matte speckled glazes, arranged with restrained Memphis asymmetry. One language covers web apps, slide decks, architecture diagrams, charts, printed artifacts, native mobile apps, and developer terminals.
+**crunchy-plum** is an imaginary ideal of scientific porcelain: laser-cut tiles with a perfect fit, finished in flat matte fills, arranged with restrained Memphis asymmetry. One language covers web apps, slide decks, architecture diagrams, charts, printed artifacts, native mobile apps, and developer terminals.
 
 ---
 
@@ -10,17 +10,17 @@ Crunchy borders belong on things you press. Quiet borders belong on things you r
 
 ### The Material: Precision Porcelain
 
-Every surface is a tile cut from an imaginary scientific porcelain. The tiles are laser-cut, so every edge is exact and every tile fits its neighbor and its socket with no gap and no slop. Fills are finished in artisan **matte** glazes with a subtle speckle, like a speckled stoneware glaze. The material is never glossy, never chrome, never frosted glass, and never toy plastic.
+Every surface is a tile cut from an imaginary scientific porcelain. The tiles are laser-cut, so every edge is exact and every tile fits its neighbor and its socket with no gap and no slop. Surfaces are **flat and matte** with no static speckle or grain. The material is never glossy, never chrome, never frosted glass, and never toy plastic. Surfaces only gain tactile "texture" through stretching and morphing with motion.
 
 - **The ink is the cut.** Crisp `2.5px` ink borders (`--line-c`) trace the laser cut around every Loud tile.
 - **The shadow is the slab edge.** The hard zero-blur offset (`3px 3px 0 var(--line-c)`) is not a drop shadow. It is the visible side wall of a cut porcelain slab, its thickness, seen from one fixed angle. That is why it never blurs, always points down and to the right, and collapses on press: the tile seats into its socket.
-- **Glazed surfaces are the ones you touch.** Filled controls and status banners carry the speckled glaze (`--glaze`). Quiet and Hairline surfaces stay flat, like unglazed bisque.
+- **Flat and matte across every surface.** Controls, banners, Quiet cards, and Hairline surfaces all stay flat and matte with no surface speckle. Tactile "texture" lives only in motion, when elements stretch and morph in transit or at scroll limits.
 
 ### Lineage: Restrained Memphis
 
 The lineage is Memphis, held back. Ettore Sottsass, who founded Memphis, worked in ceramics his whole career, so the porcelain and the postmodern forms share a root. On top of that sits a light, modernized nod to 1990s Nickelodeon irreverence: pastel tiles, a squiggle rule, a sticker that overhangs its card. Postmodern asymmetry is there to wake the viewer up. It can be borderline, but it is never off-putting.
 
-**Thesis: Memphis on the things you touch, Swiss calm on the things you read.** The three border tiers (Loud, Quiet, Hairline, see section 3) are the restraint mechanism. Loud tiles get the signature cut and the slab edge, and filled controls get the glaze. Quiet and Hairline surfaces stay flat and aligned so long reading never fights the decoration.
+**Thesis: Memphis on the things you touch, Swiss calm on the things you read.** The three border tiers (Loud, Quiet, Hairline, see section 3) are the restraint mechanism. Loud tiles get the signature cut and the slab edge. Quiet and Hairline surfaces stay flat and aligned so long reading never fights the decoration.
 
 ### The Core Rule
 
@@ -35,7 +35,7 @@ Section 4 sets the three asymmetry levels and how often each may appear.
 
 The name still carries the polarity.
 
-- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender (`#f1ecf7`) surfaces, powdery pastel glazes, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
+- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender (`#f1ecf7`) surfaces, flat matte pastel fills, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
 - **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur slab-edge shadows (`3px 3px 0`), firm press travel, and tighter `8px` corners set against wider `22px` curves.
 - **Joyful precision**: the three-shape mark (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
 
@@ -129,37 +129,21 @@ A loud language breaks down when every nested box screams at maximum stroke weig
 
 | Level | Budget | Ships in | Allowed on | Never on |
 | :--- | :--- | :--- | :--- | :--- |
-| **Level 1: Signature** | Always on | Core (`css/tokens.css`, `css/components.css`, `dist/bundle.css`) | Loud containers, filled controls, status banners | Quiet and Hairline surfaces, reading prose |
+| **Level 1: Signature** | Always on | Core (`css/tokens.css`, `css/components.css`, `dist/bundle.css`) | Loud containers | Quiet and Hairline surfaces, reading prose |
 | **Level 2: Accent** | At most one per view | `css/motifs.css` (opt-in) | One focal badge, card, figure, divider, pullout, or announcement | Form fields, table rows, navigation rails, logs, dense app chrome |
 | **Level 3: Provocation** | At most one per page | `css/motifs.css` (opt-in) | Landing pages and editorial surfaces (heroes, essays, posters, slides) | App chrome, forms, tables, body copy |
 
 ### Level 1: Signature (core, always on)
 
 - **Signature cut**: Loud containers (`.card-loud`, `.sheet`, `.lightbox`, `.instrument-panel`) use `border-radius: var(--shape-signature, var(--radius) var(--radius-cut) var(--radius) var(--radius-crisp))`. With the default tokens that is `14px 22px 14px 8px`: a wider top-right corner and a tighter bottom-left corner. The difference is meant to be felt more than seen. The value resolves on each element, so a scoped `--radius` override still applies. Set `--shape-signature` on an element to replace the whole shape. Never set `--shape-signature` on `:root`, because it would freeze `--radius` before scoped overrides can apply (`npm run check` fails if it is).
-- **Speckled glaze**: filled controls and status banners carry `--glaze`. That covers every `.btn` variant except `.btn-primary`, plus `.icon-btn`, `.theme-toggle`, and `.banner`. The glaze is three coprime dot grids (`7px 7px`, `11px 13px`, `17px 19px`) painted in `--glaze-speck`, plum ink `#261d38` at 6%. The Level 2 sticker and the Level 3 stacked tile reuse the same glaze.
-- **Cobalt stays unglazed**: `.btn-primary` keeps a flat cobalt fill. Its dark-theme label contrast is 4.96:1, which leaves no headroom for speckle.
-
-### Glaze Contrast Guarantee
-
-Glaze is texture, never information, and it never sits under reading prose. The worst case is three specks stacked on one pixel: `1 - 0.94^3`, about 16.9% plum ink. `npm run check` composites both the single 6% speck and the 16.9% stack over every pastel fill against `--on-accent` ink, and over `--card` against `--ink`, in both themes, and fails anything under 4.5:1.
-
-| Accent | Worst stacked glaze vs `--on-accent` |
-| :--- | :--- |
-| **coral** | 5.81:1 |
-| **butter** | 8.09:1 |
-| **mint** | 7.18:1 |
-| **sakura** | 6.57:1 |
-| **peri** | 5.14:1 (worst case) |
-| **violet** | 5.30:1 |
-
-Under `prefers-contrast: more`, `--glaze` resolves to `none` and every glazed surface falls back to its flat fill.
+- **Flat matte fills**: every filled control, status banner, sticker, and tile uses a solid flat matte fill with no static speckle or dot-grid overlay. Surfaces get their "texture" only from stretching and morphing in motion.
 
 ### Level 2: Accent (`css/motifs.css`, at most one per view)
 
 One accent per view, on a focal element. The new accents are:
 
 - **Tilt** (`.tilt`): a static `-2.5deg` rotation on one badge, card, or figure. `data-tilt="right"` turns it `2.5deg`, `data-tilt="slight"` turns it `-1.25deg`. Rotation is static, not motion, so it holds under reduced motion. Never tilt form fields or table rows.
-- **Sticker** (`.sticker` inside `.has-sticker`): a glazed Loud pastel seal that overhangs the top-right edge of its parent at `6deg`. `data-tone` picks the pastel (butter by default), `data-side="left"` moves it to the top-left at `-6deg`. Decorative or a short label only.
+- **Sticker** (`.sticker` inside `.has-sticker`): a flat matte Loud pastel seal that overhangs the top-right edge of its parent at `6deg`. `data-tone` picks the pastel (butter by default), `data-side="left"` moves it to the top-left at `-6deg`. Decorative or a short label only.
 - **Squiggle rule** (`.squiggle`): a laser-cut wave divider masked from the same-origin `assets/squiggle.svg`, so it survives `img-src 'self'`. Without mask support, and in forced colors, it falls back to a plain `2.5px` rule. `data-tone` takes `coral`, `peri`, `mint`, or `muted`, and `data-length="short"` cuts it to `96px`. Decorative: use it on `<hr>` or with `aria-hidden="true"`.
 
 The existing motifs (corner sweeps, highlight, geometric list markers, stripe edge, polka dots, and ticket) also count as Level 2 accents. Section 8 lists them all.
@@ -168,7 +152,7 @@ The existing motifs (corner sweeps, highlight, geometric list markers, stripe ed
 
 Landing and editorial surfaces only. Never in app chrome, forms, tables, or body copy.
 
-- **Stacked tile** (`.stack-tile` wrapper): seats a second glazed pastel tile behind its child card. The tile pivots on the card's bottom-left corner, so it slips out to the right and down only, never left or up. The wrapper reserves `16px` (`12px` under `600px`) so the slip never causes horizontal scrolling. The tilt is `2deg` (`1.25deg` under `600px`). `data-tone` picks the pastel (peri by default), and `data-tilt="left"` mirrors it. The tile edge is inked and casts no shadow, so there is still only one shadow direction.
+- **Stacked tile** (`.stack-tile` wrapper): seats a second flat matte pastel tile behind its child card. The tile pivots on the card's bottom-left corner, so it slips out to the right and down only, never left or up. The wrapper reserves `16px` (`12px` under `600px`) so the slip never causes horizontal scrolling. The tilt is `2deg` (`1.25deg` under `600px`). `data-tone` picks the pastel (peri by default), and `data-tilt="left"` mirrors it. The tile edge is inked and casts no shadow, so there is still only one shadow direction.
 - **Bleed** (`.bleed` container): an oversized inked circle (coral by default) cropped by its container edge. It is painted as a gradient on a decoration layer that clips itself, so the container never needs `overflow: hidden` and child Loud shadows and focus outlines stay intact. `data-shape="half"` drops it to a half disc on the bottom edge, and `data-tone` picks the pastel.
 - **Bleed label** (`.bleed-label`): any text that overlaps a bleed shape **must** sit in `.bleed-label`, an opaque `--bg` plate with `--ink` type, so it holds AA over the shape.
 
@@ -221,13 +205,13 @@ The signature **crunchy-plum** mark is the three-shape mark (the triad): three e
 
 ### Two Palettes: Pastels vs `kanagawa-vivid` Syntax
 
-Pastels are for glazed fills you can touch. The `kanagawa-vivid` syntax inks are for type on the code recess.
+Pastels are for flat matte fills you can touch. The `kanagawa-vivid` syntax inks are for type on the code recess.
 
 Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mode (`comment #918f87` at 5.32:1, `keyword #957fb8`, `function #7e9cd8`, `string #98bb6c`, `number #d27e99`, `type #7aa89f`, `operator #9cabca`, `property #7fb4ca`) and AA-tuned print inks on `#f4effa` in light mode (`comment #6e6a7a`, `keyword #6f42c1`, `function #2c58b8`, `string #2a6b31`, `number #b03060`, `type #1d7569`, `operator #56607d`, `property #1f6282`).
 
 ### Motion and Material Feel: Hard Surface, Soft Touch
 
-**Hard surface, soft touch.** Surfaces stay flat matte porcelain tiles finished in a **matte speckled glaze**, like speckled stoneware, with no glossy sheen, no chrome, no frosted glass, and no textural gloop additions. The hard offset shadow is the **slab edge**: the tile's own side wall, seen from one fixed angle, so it never blurs and always falls down and to the right. Each Loud tile sits in a socket cut to its exact size. Pressing it seats the tile with a short, tangible travel that stops firmly. Viscous, funky give is reserved strictly for hitting limits (scroll edges) or moving elements (entry, FLIP reorder), where motion feels weighted and damped rather than whippy or twitchy.
+**Hard surface, soft touch.** Surfaces stay **flat and matte** porcelain tiles with no speckle, no static surface grain, no glossy sheen, no chrome, no frosted glass, and no textural gloop additions. Surfaces only carry "texture" through stretching and morphing with motion. The hard offset shadow is the **slab edge**: the tile's own side wall, seen from one fixed angle, so it never blurs and always falls down and to the right. Each Loud tile sits in a socket cut to its exact size. Pressing it seats the tile with a short, tangible travel that stops firmly. Viscous, funky give is reserved strictly for hitting limits (scroll edges) or moving elements (entry, FLIP reorder), where motion feels weighted and damped rather than whippy or twitchy.
 
 - **Hover and click interactions (press, toggle, dismiss)**: **crisp, tangible, and restrained** (`--duration-press: 110ms`, `--duration-hover: 220ms`) driven by clean `ease-out` and `ease` curves. Under `@media (prefers-reduced-motion: no-preference)`, Loud controls rise slightly out of their socket on `@media (hover: hover)` (`(-1.5px, -1.5px)`, showing a `4.5px 4.5px 0 var(--line-c)` slab edge) and travel smoothly down `(2px, 2px)` on press as the slab edge collapses to `1px 1px 0 var(--line-c)`. Hover and click **never** use `scale()` squash-and-stretch deformation or armed-close pops.
 - **Content arrivals, slides, and sheets**: **unhurried and damped** (`320 ms` via `--duration-enter` and `--duration-sheet`). Entrances and floating sheets pair `--ease-arrive: cubic-bezier(0.22, 1.25, 0.36, 1)` with `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)` so drawers, sheets, and cards glide in with real mass and settle cleanly without feeling frantic.
@@ -310,9 +294,9 @@ flowchart LR
 | Motif | Level | Classes | Craft and Contrast Guarantee |
 | :--- | :--- | :--- | :--- |
 | **Tilt** | 2 Accent | `.tilt` (optional `data-tilt="right"` or `data-tilt="slight"`) | Static `-2.5deg` rotation (`2.5deg` right, `-1.25deg` slight) on one badge, card, or figure. Not motion, so it holds under reduced motion. Never on form fields or table rows. |
-| **Sticker** | 2 Accent | `.sticker` inside `.has-sticker` (optional `data-tone`, `data-side="left"`) | Glazed Loud pastel seal overhanging the parent's top-right corner at `6deg` (`-6deg` top-left with `data-side="left"`). `--on-accent` ink on every pastel fill, covered by the glaze contrast check. |
+| **Sticker** | 2 Accent | `.sticker` inside `.has-sticker` (optional `data-tone`, `data-side="left"`) | Flat matte Loud pastel seal overhanging the parent's top-right corner at `6deg` (`-6deg` top-left with `data-side="left"`). `--on-accent` ink on every pastel fill. |
 | **Squiggle rule** | 2 Accent | `.squiggle` (optional `data-tone="coral"`, `"peri"`, `"mint"`, `"muted"`, `data-length="short"`) | Laser-cut wave masked from same-origin `assets/squiggle.svg`. Falls back to a plain `2.5px` rule without mask support and in forced colors. Decorative only. |
-| **Stacked tile** | 3 Provocation | `.stack-tile` wrapper (optional `data-tone`, `data-tilt="left"`) | Glazed pastel tile seated behind the child card, pivoted on its bottom-left corner so it slips right and down only. Reserves `16px`, tilts `2deg` (`1.25deg` under `600px`). Inked edge, no shadow. Hidden under `prefers-contrast: more`. |
+| **Stacked tile** | 3 Provocation | `.stack-tile` wrapper (optional `data-tone`, `data-tilt="left"`) | Flat matte pastel tile seated behind the child card, pivoted on its bottom-left corner so it slips right and down only. Reserves `16px`, tilts `2deg` (`1.25deg` under `600px`). Inked edge, no shadow. Hidden under `prefers-contrast: more`. |
 | **Bleed** | 3 Provocation | `.bleed` container (optional `data-shape="half"`, `data-tone`), `.bleed-label` | Oversized inked circle painted as a self-clipped gradient layer, no overflow clipping. Text over the shape must sit in `.bleed-label` (opaque `--bg` plate, `--ink` type) to hold AA. Hidden under `prefers-contrast: more`. |
 | **Asymmetric corners** | 2 Accent | `.corner-sweep-tr`, `.corner-sweep-tl`, `.corner-sweep-br`, `.corner-sweep-bl` | Mixes crisp `4px` (`--motif-crisp`) corners with one sweeping `32px` (`--motif-sweep`) corner on editorial or feature cards. |
 | **Expressive links** | Not counted (link style, no asymmetry) | `.link-expressive` | Primary `--ink` copy with a permanent `2px` `--cobalt` underline (`>= 4.16:1` dark, `>= 4.56:1` light) that flips to `--coral-text` (`>= 5.02:1` in both themes) on hover and focus. Shifts downward on pointer hover only when `prefers-reduced-motion: no-preference`. |

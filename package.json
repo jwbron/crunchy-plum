@@ -1,7 +1,7 @@
 {
 	"name": "crunchy-plum",
 	"version": "0.2.0",
-	"description": "Precision-porcelain design language: matte glazed fills, inked laser-cut edges, hard slab shadows, and restrained Memphis asymmetry.",
+	"description": "Precision-porcelain design language: flat matte fills, inked laser-cut edges, hard slab shadows, and restrained Memphis asymmetry.",
 	"license": "MIT",
 	"type": "module",
 	"exports": {

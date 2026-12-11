@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="crunchy-plum motion specimen (dark theme): restrained Loud tile lift and socket press, viscous pill arrival, unified tab strip with glaze entry and horizontal scroll-edge cushion, and cushioned spring landing">
 	<defs>
-		<pattern id="glaze-dark" width="14" height="14" patternUnits="userSpaceOnUse">
-			<circle cx="4" cy="5" r="0.7" fill="#261d38" fill-opacity="0.08"/>
-			<circle cx="10" cy="3" r="0.6" fill="#261d38" fill-opacity="0.08"/>
-			<circle cx="7" cy="11" r="0.8" fill="#261d38" fill-opacity="0.08"/>
-		</pattern>
 		<clipPath id="strip-clip">
 			<rect x="41" y="315" width="368" height="58" rx="11"/>
 		</clipPath>
@@ -96,7 +91,6 @@
 		</g>
 		<g class="anim-tile">
 			<rect x="146" y="102" width="200" height="62" rx="12" fill="#f2a28c" stroke="#ece4cd" stroke-width="2.5"/>
-			<rect x="146" y="102" width="200" height="62" rx="12" fill="url(#glaze-dark)"/>
 			<circle cx="182" cy="133" r="8" fill="#261d38"/>
 			<rect x="200" y="128" width="112" height="10" rx="5" fill="#261d38"/>
 		</g>
@@ -116,7 +110,6 @@
 		<g class="anim-pill">
 			<rect x="633" y="136" width="162" height="38" rx="19" fill="#ece4cd" transform="translate(3 3)"/>
 			<rect x="633" y="136" width="162" height="38" rx="19" fill="#f2d58c" stroke="#ece4cd" stroke-width="2.5"/>
-			<rect x="633" y="136" width="162" height="38" rx="19" fill="url(#glaze-dark)"/>
 			<path d="M658 151 L664 159 L670 151" fill="none" stroke="#261d38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 			<rect x="680" y="151" width="92" height="8" rx="4" fill="#261d38"/>
 		</g>
@@ -180,7 +173,6 @@
 				<rect x="536" y="324" width="356" height="28" rx="8" fill="#322a4b" stroke="#6c618a" stroke-width="1.5"/>
 				<rect x="550" y="334" width="210" height="8" rx="4" fill="#b9afcb" opacity="0.85"/>
 				<rect x="536" y="360" width="356" height="28" rx="8" fill="#9fd6c0" stroke="#ece4cd" stroke-width="2"/>
-				<rect x="536" y="360" width="356" height="28" rx="8" fill="url(#glaze-dark)"/>
 				<rect x="550" y="370" width="164" height="8" rx="4" fill="#261d38"/>
 			</g>
 		</g>
