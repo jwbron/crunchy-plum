@@ -35,7 +35,7 @@ Section 4 sets the three asymmetry levels and how often each may appear.
 
 The name still carries the polarity.
 
-- **Soft and squishy**: warm plum-ink (`#251e37`) and lavender (`#f1ecf7`) surfaces, flat matte pastel fills, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
+- **Soft and squishy**: warm plum-ink (`#1e1830`) and lavender (`#eae2f5`) surfaces, flat matte pastel fills, generous pill curves, felt-tip highlights, and spring motion that settles with a cushioned give.
 - **Harsh and sharp**: crisp `2.5px` high-contrast ink borders (`--line-c`), zero-blur slab-edge shadows (`3px 3px 0`), firm press travel, and tighter `8px` corners set against wider `22px` curves.
 - **Joyful precision**: the three-shape mark (circle, diamond, triangle) and spring-physics lift and press transitions give every control an unmistakable physical click without disturbing calm reading ergonomics.
 
@@ -43,11 +43,11 @@ The name still carries the polarity.
 
 | Role | Token | Dark Value | Light Value | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| Canvas | `--bg` | `#251e37` | `#f1ecf7` | Primary page or slide background |
-| Chrome | `--bg-2` | `#2d2542` | `#e6def2` | Top bars, drawers, sheets, quiet containers |
-| Card | `--card` | `#322a4b` | `#fcf9ff` | Interactive controls, loud cards, inputs |
+| Canvas | `--bg` | `#1e1830` | `#eae2f5` | Primary page or slide background |
+| Chrome | `--bg-2` | `#2a2240` | `#e2d8f0` | Top bars, drawers, sheets, quiet containers |
+| Card | `--card` | `#362c52` | `#fcf9ff` | Interactive controls, loud cards, inputs |
 | Code recess | `--code-bg` | `#1d182b` | `#f4effa` | Fenced code blocks, logs, and diff gutters |
-| Primary ink | `--ink` | `#ece4cd` | `#261d38` | Headlines, body prose, primary icons |
+| Primary ink | `--ink` | `#f4ecda` | `#261d38` | Headlines, body prose, primary icons |
 | Secondary ink | `--ink-2` | `#b9afcb` | `#5d5373` | Captions, metadata, timestamps, muted labels |
 | On-accent ink | `--on-accent` | `#261d38` | `#261d38` | Text and dots sitting on any pastel `--<accent>-fill` |
 | Primary action | `--cobalt` | `#6f86ff` | `#3a52e6` | Primary CTA fill and `3px` keyboard focus ring |
@@ -207,7 +207,7 @@ The signature **crunchy-plum** mark is the three-shape mark (the triad): three e
 
 Pastels are for flat matte fills you can touch. The `kanagawa-vivid` syntax inks are for type on the code recess.
 
-Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mode (`comment #918f87` at 5.32:1, `keyword #957fb8`, `function #7e9cd8`, `string #98bb6c`, `number #d27e99`, `type #7aa89f`, `operator #9cabca`, `property #7fb4ca`) and AA-tuned print inks on `#f4effa` in light mode (`comment #6e6a7a`, `keyword #6f42c1`, `function #2c58b8`, `string #2a6b31`, `number #b03060`, `type #1d7569`, `operator #56607d`, `property #1f6282`).
+Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mode (`comment #918f87` at 5.32:1, `keyword #957fb8`, `function #7e9cd8`, `string #98bb6c`, `number #d27e99`, `type #7aa89f`, `operator #9cabca`, `property #7fb4ca`) and AA-tuned print inks on `#f4effa` in light mode (`comment #646070`, `keyword #6f42c1`, `function #2c58b8`, `string #2a6b31`, `number #b03060`, `type #186d61`, `operator #56607d`, `property #1f6282`).
 
 ### Motion and Material Feel: Hard Surface, Soft Touch
 
@@ -228,7 +228,7 @@ Code blocks use an AA-verified `kanagawa-vivid` palette on `#1d182b` in dark mod
 
 ### Slide Decks (1920x1080)
 
-- Default to dark plum (`#251e37`) for dimly lit talks and switch to light lavender (`#f1ecf7`) for bright rooms or printed handouts.
+- Default to dark plum (`#1e1830`) for dimly lit talks and switch to light lavender (`#eae2f5`) for bright rooms or printed handouts.
 - Use `S = 4px` from the ratio table: one focal Loud card per slide (`4px` `--line-c` stroke, `5px 5px 0` shadow), with supporting material in Quiet cards (`2.5px` `--line-muted`, no shadow) and Hairline dividers (`1.5px`).
 - **Slide type scale**: `Unbounded` Bold at `64px` for slide titles (`36px` section subheads), `Schibsted Grotesk` at `28px` for body text (`20px` captions), `Monaspace Neon` at `22px` for code.
 - **Title slide mark placement**: place the three-shape mark at the bottom-left with at least `0.5x` circle-diameter clearspace from both edges.
@@ -248,12 +248,12 @@ When a diagram, map, network graph, or multi-series chart needs all six pastels 
 
 ### Architecture Diagrams (Mermaid, Excalidraw, Draw.io, SVG)
 
-- Set the diagram canvas to `#251e37` (dark) or `#f1ecf7` (light) with optional `16px` dot grids (`#3a3056` dark, `#d6cde6` light).
+- Set the diagram canvas to `#1e1830` (dark) or `#eae2f5` (light) with optional `16px` dot grids (`#3a3056` dark, `#d6cde6` light).
 - Draw system boundaries with Tier 2 Quiet strokes (`0.6S`) and `14px` corner radius. Reserve Tier 1 Loud strokes (`1.0S` + `1.2S` hard shadow) for primary actors, gateways, or the active flow step.
 - Drop-in dark and light Mermaid configurations ship in [themes/mermaid.json](./themes/mermaid.json). Paste the init block directly into any Markdown Mermaid fence:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'background': '#251e37', 'primaryColor': '#322a4b', 'primaryTextColor': '#ece4cd', 'primaryBorderColor': '#ece4cd', 'secondaryColor': '#2d2542', 'secondaryBorderColor': '#6c618a', 'lineColor': '#6c618a', 'textColor': '#ece4cd', 'fontFamily': 'Schibsted Grotesk, system-ui, sans-serif'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1830', 'primaryColor': '#362c52', 'primaryTextColor': '#ece4cd', 'primaryBorderColor': '#ece4cd', 'secondaryColor': '#2a2240', 'secondaryBorderColor': '#6c618a', 'lineColor': '#6c618a', 'textColor': '#ece4cd', 'fontFamily': 'Schibsted Grotesk, system-ui, sans-serif'}}}%%
 flowchart LR
   User([Caller]) --> Gate[Loud Gateway]
   Gate --> Store[(Quiet Store)]
@@ -261,7 +261,7 @@ flowchart LR
 
 ### Print and Stationery (Posters, Zines, Stickers, Business Cards)
 
-- Use uncoated warm off-white or lavender-tinted stock (`#fcf9ff` to `#f1ecf7`) with rich deep plum ink (`#261d38`, approximate CMYK `76, 86, 36, 48`) instead of flat 100% K black.
+- Use uncoated warm off-white or lavender-tinted stock (`#fcf9ff` to `#eae2f5`) with rich deep plum ink (`#261d38`, approximate CMYK `76, 86, 36, 48`) instead of flat 100% K black.
 - Use `S = 1pt` from the ratio table (Loud `1pt` + `1.2pt` offset, Quiet `0.6pt`, Hairline `0.4pt`).
 - Print accent text exclusively with the light-mode `--<accent>-text` ink set (`#a8361c`, `#7a5a00`, `#1a6b60`, `#9d2758`, `#2c4cc4`, `#6941a8`). Use pastel fills only as solid color blocks bordered in `#261d38`.
 
@@ -273,7 +273,7 @@ flowchart LR
 
 ### CLI and Terminal Themes
 
-- `tokens.json` defines all 16 ANSI slots for both dark and light modes under `color.ansi.dark` and `color.ansi.light`, every foreground slot verified at WCAG AA (>= 4.5:1) against `#251e37` (dark) and `#f1ecf7` (light).
+- `tokens.json` defines all 16 ANSI slots for both dark and light modes under `color.ansi.dark` and `color.ansi.light`, every foreground slot verified at WCAG AA (>= 4.5:1) against `#1e1830` (dark) and `#eae2f5` (light).
 - Ready-to-use Ghostty themes ship in [themes/ghostty-dark](./themes/ghostty-dark) and [themes/ghostty-light](./themes/ghostty-light).
 - Pair with `Monaspace Neon` and `calt`, `liga`, `cv11` font features so terminal output, diffs, and web code blocks share one continuous visual vocabulary.
 

@@ -1,7 +1,7 @@
 (function () {
 	const SVG_NS = "http://www.w3.org/2000/svg";
 	const STORAGE_KEY = "crunchy-plum.preview.theme";
-	const THEME_COLORS = { dark: "#251e37", light: "#f1ecf7" };
+	const THEME_COLORS = { dark: "#1e1830", light: "#eae2f5" };
 
 	const ACCENTS = [
 		{ name: "coral", fill: "#f2a28c", darkText: "#f2a28c", lightText: "#a8361c", fillRatio: "7.85:1", darkRatio: "6.58-7.82:1", lightRatio: "5.02-6.27:1" },

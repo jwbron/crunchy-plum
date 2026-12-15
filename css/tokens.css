@@ -69,26 +69,35 @@
 		--duration-enter: 320ms;
 		--duration-sheet: 320ms;
 		--duration-theme: 250ms;
+		--duration-color: 300ms;
 
 		/* Default dark theme: warm plum-ink surfaces and flat matte pastel accents. */
-		--bg: #251e37;
-		--bg-2: #2d2542;
-		--card: #322a4b;
+		--bg: #1e1830;
+		--bg-2: #2a2240;
+		--card: #362c52;
+		--gauge-track: #2a2240;
 		--code-bg: #1d182b;
 		--inline-code-bg: #362d52;
 		--pending-bg: #49443c;
 		--error-bg: #43242b;
 
-		--ink: #ece4cd;
+		--ink: #f4ecda;
 		--ink-2: #b9afcb;
 		--on-accent: #261d38;
 		--cobalt: #6f86ff;
+		--cobalt-hover: #899cff;
 		--contrast-fg: #261d38;
 		--warning: #f2d58c;
 
 		--line-c: #ece4cd;
-		--line-muted: #6c618a;
-		--line-subtle: #42375f;
+		--line-muted: #8375a8;
+		--line-subtle: #554878;
+		--motif-dots: #42375f;
+
+		/* Tri-color animated icon triad */
+		--tri-c1: #f2a28c;
+		--tri-c2: #f2d58c;
+		--tri-c3: #93a6ee;
 
 		/* Two-token pastel text (dark mode reuses pastels at 5.69:1 to 11.12:1). */
 		--coral-text: #f2a28c;
@@ -131,8 +140,9 @@
 		:root:not([data-theme="dark"]) {
 			color-scheme: light;
 
-			--bg: #f1ecf7;
-			--bg-2: #e6def2;
+			--bg: #eae2f5;
+			--bg-2: #e2d8f0;
+			--gauge-track: #3d3357;
 			--card: #fcf9ff;
 			--code-bg: #f4effa;
 			--inline-code-bg: #e7dff3;
@@ -143,12 +153,17 @@
 			--ink-2: #5d5373;
 			--on-accent: #261d38;
 			--cobalt: #3a52e6;
+		--cobalt-hover: #404feb;
 			--contrast-fg: #ffffff;
 			--warning: #7a5a00;
 
 			--line-c: #261d38;
-			--line-muted: #8b7fa6;
-			--line-subtle: #d6cde6;
+			--line-muted: #766894;
+			--line-subtle: #bfb2d8;
+			--motif-dots: #d6cde6;
+			--tri-c1: #a8361c;
+			--tri-c2: #996e00;
+			--tri-c3: #2c4cc4;
 
 			/* Two-token pastel text (AA-verified dark inks in light mode, 4.85:1 to 7.03:1). */
 			--coral-text: #a8361c;
@@ -158,12 +173,12 @@
 			--peri-text: #2c4cc4;
 			--violet-text: #6941a8;
 
-			--syn-comment: #6e6a7a;
+			--syn-comment: #646070;
 			--syn-keyword: #6f42c1;
 			--syn-function: #2c58b8;
 			--syn-string: #2a6b31;
 			--syn-number: #b03060;
-			--syn-type: #1d7569;
+			--syn-type: #186d61;
 			--syn-operator: #56607d;
 			--syn-property: #1f6282;
 
@@ -184,8 +199,9 @@
 	:root[data-theme="light"] {
 		color-scheme: light;
 
-		--bg: #f1ecf7;
-		--bg-2: #e6def2;
+		--bg: #eae2f5;
+		--bg-2: #e2d8f0;
+		--gauge-track: #3d3357;
 		--card: #fcf9ff;
 		--code-bg: #f4effa;
 		--inline-code-bg: #e7dff3;
@@ -196,12 +212,17 @@
 		--ink-2: #5d5373;
 		--on-accent: #261d38;
 		--cobalt: #3a52e6;
+		--cobalt-hover: #404feb;
 		--contrast-fg: #ffffff;
 		--warning: #7a5a00;
 
 		--line-c: #261d38;
-		--line-muted: #8b7fa6;
-		--line-subtle: #d6cde6;
+		--line-muted: #766894;
+		--line-subtle: #bfb2d8;
+		--motif-dots: #d6cde6;
+		--tri-c1: #a8361c;
+		--tri-c2: #996e00;
+		--tri-c3: #2c4cc4;
 
 		--coral-text: #a8361c;
 		--butter-text: #7a5a00;
@@ -210,12 +231,12 @@
 		--peri-text: #2c4cc4;
 		--violet-text: #6941a8;
 
-		--syn-comment: #6e6a7a;
+		--syn-comment: #646070;
 		--syn-keyword: #6f42c1;
 		--syn-function: #2c58b8;
 		--syn-string: #2a6b31;
 		--syn-number: #b03060;
-		--syn-type: #1d7569;
+		--syn-type: #186d61;
 		--syn-operator: #56607d;
 		--syn-property: #1f6282;
 

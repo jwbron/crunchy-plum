@@ -219,8 +219,8 @@
 
 	.accent-dots {
 		background-image:
-			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px),
-			radial-gradient(circle, var(--line-subtle) 1.5px, transparent 1.75px);
+			radial-gradient(circle, var(--motif-dots) 1.5px, transparent 1.75px),
+			radial-gradient(circle, var(--motif-dots) 1.5px, transparent 1.75px);
 		background-position:
 			0 0,
 			8px 8px;

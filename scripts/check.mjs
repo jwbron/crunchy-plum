@@ -843,8 +843,8 @@ function checkMotifs(tokens) {
 	if (!/\.link-expressive:hover\s*\{[^}]*text-decoration-color:\s*var\(--coral-text\)/.test(motifsCss)) {
 		fail("css/motifs.css .link-expressive:hover missing AA var(--coral-text) underline flip");
 	}
-	if (!/\.accent-dots\s*\{[^}]*var\(--line-subtle\)/.test(motifsCss)) {
-		fail("css/motifs.css .accent-dots must draw tonal dots with var(--line-subtle) for AA text legibility");
+	if (!/\.accent-dots\s*\{[^}]*var\(--motif-dots\)/.test(motifsCss) || /\.accent-dots\s*\{[^}]*var\(--line-subtle\)/.test(motifsCss)) {
+		fail("css/motifs.css .accent-dots must draw tonal dots exclusively with var(--motif-dots) for AA text legibility");
 	}
 	if (!/\.ticket-stub\s+\.text-muted\s*\{[^}]*color:\s*var\(--on-accent\)/.test(motifsCss)) {
 		fail("css/motifs.css missing --on-accent override for .text-muted inside toned .ticket-stub");
@@ -869,7 +869,7 @@ function checkMotifs(tokens) {
 	for (const mode of ["dark", "light"]) {
 		const surf = tokens.color.surface[mode];
 		const ink = tokens.color.ink[mode];
-		const dotPigment = tokens.color.border[mode].hairline.$value;
+		const dotPigment = tokens.color.border[mode]["motif-dots"].$value;
 
 		// Expressive links: cobalt rest underline (>= 3:1 UI non-text) and coral-text hover underline (>= 4.5:1)
 		for (const sKey of ["bg", "bg-2", "card"]) {

@@ -3,12 +3,12 @@
  * Side-effect-free on import. Each host app supplies its own storageKey.
  *
  * Pre-paint anti-flash snippet for <head> (paste before stylesheets, or load as a same-origin script for strict CSP):
- *   <script>(function(){var t;try{t=localStorage.getItem("crunchy-plum.theme");}catch(e){}if(t!=="light"&&t!=="dark"){try{t=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";}catch(e){t="dark";}}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f1ecf7":"#251e37");})();</script>
+ *   <script>(function(){var t;try{t=localStorage.getItem("crunchy-plum.theme");}catch(e){}if(t!=="light"&&t!=="dark"){try{t=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";}catch(e){t="dark";}}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#eae2f5":"#1e1830");})();</script>
  */
 
 export const THEME_COLORS = Object.freeze({
-	dark: "#251e37",
-	light: "#f1ecf7",
+	dark: "#1e1830",
+	light: "#eae2f5",
 });
 
 /**

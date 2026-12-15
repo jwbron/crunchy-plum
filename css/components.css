@@ -1130,4 +1130,240 @@
 			height: 88px;
 		}
 	}
+	/* Editorial close/dismiss button: card -> sakura-blush hover -> coral press */
+
+	.icon-btn-close {
+		color: var(--ink);
+		transition:
+			transform var(--duration-hover) var(--ease-spring),
+			box-shadow var(--duration-hover) var(--ease-spring),
+			background-color var(--duration-color) ease-out,
+			border-color var(--duration-color) ease-out,
+			color var(--duration-color) ease-out;
+	}
+
+	.icon-btn-close svg {
+		stroke: currentColor;
+	}
+
+	@media (hover: hover) {
+		.icon-btn-close:hover:not(:disabled) {
+			background: color-mix(in srgb, var(--sakura-fill) 72%, var(--card));
+			color: var(--on-accent);
+		}
+	}
+
+	.icon-btn-close:active:not(:disabled) {
+		background: var(--coral-fill);
+		color: var(--on-accent);
+	}
+
+	/* Day/night theme-toggle directional color morph */
+
+	.theme-toggle {
+		transition:
+			transform var(--duration-hover) var(--ease-spring),
+			box-shadow var(--duration-hover) var(--ease-spring),
+			background-color var(--duration-color) ease-out,
+			border-color var(--duration-color) ease-out;
+	}
+
+	@media (hover: hover) {
+		.theme-toggle[aria-pressed="false"]:hover:not(:disabled) {
+			background: color-mix(in srgb, var(--butter-fill) 38%, var(--card));
+		}
+
+		.theme-toggle[aria-pressed="true"]:hover:not(:disabled) {
+			background: color-mix(in srgb, var(--violet-fill) 42%, var(--card));
+		}
+	}
+
+	.theme-toggle[aria-pressed="false"]:active:not(:disabled) {
+		background: var(--butter-fill);
+	}
+
+	.theme-toggle[aria-pressed="true"]:active:not(:disabled) {
+		background: var(--violet-fill);
+	}
+
+	.theme-toggle[aria-pressed="false"]:active:not(:disabled) .half-disc,
+	.theme-toggle[aria-pressed="true"]:active:not(:disabled) .half-disc {
+		border-color: var(--on-accent);
+		background: linear-gradient(90deg, var(--on-accent) 50%, #fcf9ff 50%);
+	}
+
+	/* Overlapping ink-rimmed corner flag primitive */
+
+	.corner-flag {
+		position: absolute;
+		top: -8px;
+		right: -7px;
+		z-index: 2;
+		min-width: 20px;
+		height: 20px;
+		padding: 0 5px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid var(--line-c);
+		border-radius: var(--radius-pill);
+		background: var(--butter-fill);
+		color: var(--on-accent);
+		box-shadow: 1.5px 1.5px 0 var(--line-c);
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		font-weight: 900;
+		line-height: 1;
+		pointer-events: none;
+	}
+
+	.corner-flag[data-flag-tone="error"],
+	.corner-flag[data-tone="error"] {
+		background: var(--coral-fill);
+	}
+
+	.corner-flag[data-flag-tone="input"],
+	.corner-flag[data-tone="violet"] {
+		background: var(--violet-fill);
+	}
+
+	.corner-flag[data-flag-tone="turn"],
+	.corner-flag[data-flag-tone="pin"],
+	.corner-flag[data-flag-tone="queue"],
+	.corner-flag[data-tone="warning"] {
+		background: var(--butter-fill);
+	}
+
+	.corner-flag[data-flag-tone="done"],
+	.corner-flag[data-tone="success"] {
+		background: var(--mint-fill);
+	}
+
+	.corner-flag[data-flag-tone="live"],
+	.corner-flag[data-flag-tone="running"],
+	.corner-flag[data-tone="info"] {
+		background: var(--peri-fill);
+	}
+
+	/* Pure-CSS 20-step gradual conic-gradient pie dial (zero inline styles) */
+
+	.ctx-pie {
+		--pie-color: var(--mint-fill);
+		--pie-angle: 0deg;
+		width: 20px;
+		height: 20px;
+		flex: none;
+		display: inline-block;
+		border-radius: 50%;
+		border: 2px solid var(--line-c);
+		background: conic-gradient(var(--pie-color) 0 var(--pie-angle), var(--gauge-track) var(--pie-angle) 360deg);
+	}
+
+	.ctx-pie-sm {
+		width: 16px;
+		height: 16px;
+		border-width: 1.5px;
+	}
+
+	.ctx-pie[data-surface="accent"] {
+		border-color: var(--on-accent);
+		background: conic-gradient(var(--pie-color) 0 var(--pie-angle), var(--on-accent) var(--pie-angle) 360deg);
+	}
+
+	.ctx-pie[data-step="1"] { --pie-angle: 18deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="2"] { --pie-angle: 36deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="3"] { --pie-angle: 54deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="4"] { --pie-angle: 72deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="5"] { --pie-angle: 90deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="6"] { --pie-angle: 108deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="7"] { --pie-angle: 126deg; --pie-color: var(--mint-fill); }
+	.ctx-pie[data-step="8"] { --pie-angle: 144deg; --pie-color: color-mix(in srgb, var(--mint-fill) 80%, var(--butter-fill)); }
+	.ctx-pie[data-step="9"] { --pie-angle: 162deg; --pie-color: color-mix(in srgb, var(--mint-fill) 60%, var(--butter-fill)); }
+	.ctx-pie[data-step="10"] { --pie-angle: 180deg; --pie-color: color-mix(in srgb, var(--mint-fill) 40%, var(--butter-fill)); }
+	.ctx-pie[data-step="11"] { --pie-angle: 198deg; --pie-color: color-mix(in srgb, var(--mint-fill) 20%, var(--butter-fill)); }
+	.ctx-pie[data-step="12"] { --pie-angle: 216deg; --pie-color: color-mix(in srgb, var(--mint-fill) 10%, var(--butter-fill)); }
+	.ctx-pie[data-step="13"] { --pie-angle: 234deg; --pie-color: var(--butter-fill); }
+	.ctx-pie[data-step="14"] { --pie-angle: 252deg; --pie-color: var(--butter-fill); }
+	.ctx-pie[data-step="15"] { --pie-angle: 270deg; --pie-color: var(--butter-fill); }
+	.ctx-pie[data-step="16"] { --pie-angle: 288deg; --pie-color: color-mix(in srgb, var(--butter-fill) 65%, var(--coral-fill)); }
+	.ctx-pie[data-step="17"] { --pie-angle: 306deg; --pie-color: color-mix(in srgb, var(--butter-fill) 35%, var(--coral-fill)); }
+	.ctx-pie[data-step="18"] { --pie-angle: 324deg; --pie-color: var(--coral-fill); }
+	.ctx-pie[data-step="19"] { --pie-angle: 342deg; --pie-color: var(--coral-fill); }
+	.ctx-pie[data-step="20"] { --pie-angle: 360deg; --pie-color: var(--coral-fill); }
+
+	/* Three-color animated hamburger and ellipsis icon primitives */
+
+	.tri-hamburger,
+	.tri-dots {
+		--c1: var(--tri-c1);
+		--c2: var(--tri-c2);
+		--c3: var(--tri-c3);
+	}
+
+	.tri-hamburger[data-color-phase="1"],
+	.tri-dots[data-color-phase="1"] {
+		--c1: var(--tri-c2);
+		--c2: var(--tri-c3);
+		--c3: var(--tri-c1);
+	}
+
+	.tri-hamburger[data-color-phase="2"],
+	.tri-dots[data-color-phase="2"] {
+		--c1: var(--tri-c3);
+		--c2: var(--tri-c1);
+		--c3: var(--tri-c2);
+	}
+
+	.tri-hamburger svg {
+		overflow: visible;
+	}
+
+	.tri-hamburger .ham-line {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition:
+			stroke var(--duration-color) ease-out,
+			transform 240ms var(--ease-spring);
+	}
+
+	.tri-hamburger .ham-1 { stroke: var(--c1); }
+	.tri-hamburger .ham-2 { stroke: var(--c2); }
+	.tri-hamburger .ham-3 { stroke: var(--c3); }
+
+	.tri-dots {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+	}
+
+	.tri-dots .menu-dot {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		transition: background-color var(--duration-color) ease-out;
+	}
+
+	.tri-dots .menu-dot-1 { background: var(--c1); }
+	.tri-dots .menu-dot-2 { background: var(--c2); }
+	.tri-dots .menu-dot-3 { background: var(--c3); }
+
+	.tri-dots[data-on-accent="true"] {
+		gap: 3.5px;
+	}
+
+	.tri-dots[data-on-accent="true"] .menu-dot {
+		box-shadow: 0 0 0 1px var(--on-accent);
+	}
+
+	/* Mobile 16px input floor prevents iOS/mobile browser auto-zoom */
+	@media (max-width: 719px), (pointer: coarse) {
+		.text-input,
+		.textarea,
+		.select,
+		.search-field input {
+			font-size: 16px;
+		}
+	}
+
 }

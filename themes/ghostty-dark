@@ -1,12 +1,12 @@
 # crunchy-plum (dark plum) theme for Ghostty
 # Drop into ~/.config/ghostty/themes/crunchy-plum-dark and set: theme = crunchy-plum-dark
 
-background = 251e37
-foreground = ece4cd
+background = 1e1830
+foreground = f4ecda
 cursor-color = f2a28c
 cursor-text = 261d38
-selection-background = 322a4b
-selection-foreground = ece4cd
+selection-background = 362c52
+selection-foreground = f4ecda
 
 palette = 0=#1d182b
 palette = 1=#ef7885
